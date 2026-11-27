@@ -155,16 +155,16 @@ function setupClubFestivalFormsAndDashboard() {
   );
 
   // ---------------------------------------------------------
-  // 5. [동아리별_최종통계] 대시보드 시트 생성
+  // 5. [동아리별_최종통계] 대시보드 시트 생성 (학생 65% + 교사 35% 자동 합산)
   // ---------------------------------------------------------
   var statsSheet = ss.insertSheet("동아리별_최종통계");
   var headers = [[
     "연번", "동아리명", "발표유형",
-    "학생 유효득표", "학생 득표율", "학생 순위",
+    "학생 하트수", "학생 득표율", "학생 순위", "학생 환산(65%)",
     "심사위원 수", "관련성(20)", "완성도(20)", "참여도(20)", "지속성(20)", "호응도(20)",
-    "교사평가 총점(100)", "교사 순위", "최종 참고 순위"
+    "교사 원점수(100)", "교사 환산(35%)", "최종 총점(100)", "최종 순위", "예상 수상(TOP5)"
   ]];
-  statsSheet.getRange("A1:O1").setValues(headers)
+  statsSheet.getRange("A1:R1").setValues(headers)
     .setBackground("#312e81").setFontColor("#ffffff").setFontWeight("bold").setHorizontalAlignment("center");
 
   var rows = [];
@@ -178,22 +178,26 @@ function setupClubFestivalFormsAndDashboard() {
       '=ARRAYFORMULA(SUM(IF(ISNUMBER(SEARCH(", "&B' + r + '&", ", ", "&\'학생투표_중복제거\'!$D$2:$D&", ")), 1, 0)))',
       '=IFERROR(D' + r + '/SUM($D$2:$D$26), 0)',
       '=RANK(D' + r + ', $D$2:$D$26, 0)',
+      '=IFERROR((D' + r + '/MAX($D$2:$D$26))*65, 0)',
       '=COUNTIF(\'' + judgeRawSheetName + '\'!$C$2:$C, B' + r + ')',
       '=IFERROR(AVERAGEIF(\'' + judgeRawSheetName + '\'!$C$2:$C, B' + r + ', \'' + judgeRawSheetName + '\'!$D$2:$D), 0)',
       '=IFERROR(AVERAGEIF(\'' + judgeRawSheetName + '\'!$C$2:$C, B' + r + ', \'' + judgeRawSheetName + '\'!$E$2:$E), 0)',
       '=IFERROR(AVERAGEIF(\'' + judgeRawSheetName + '\'!$C$2:$C, B' + r + ', \'' + judgeRawSheetName + '\'!$F$2:$F), 0)',
       '=IFERROR(AVERAGEIF(\'' + judgeRawSheetName + '\'!$C$2:$C, B' + r + ', \'' + judgeRawSheetName + '\'!$G$2:$G), 0)',
       '=IFERROR(AVERAGEIF(\'' + judgeRawSheetName + '\'!$C$2:$C, B' + r + ', \'' + judgeRawSheetName + '\'!$H$2:$H), 0)',
-      '=SUM(H' + r + ':L' + r + ')',
-      '=IF(M' + r + '=0, "-", RANK(M' + r + ', $M$2:$M$26, 0))',
-      '=IF(F' + r + '<=5, "★ 학생 TOP5 ("&F' + r + '&"위)", "")'
+      '=SUM(I' + r + ':M' + r + ')',
+      '=N' + r + '*0.35',
+      '=G' + r + '+O' + r + '',
+      '=RANK(P' + r + ', $P$2:$P$26, 0)',
+      '=IF(P' + r + '=0, "", IF(Q' + r + '=1, "🏆 최우수(15만)", IF(Q' + r + '=2, "🥈 우수(11만)", IF(Q' + r + '<=5, "🥉 장려(8만)", ""))))'
     ]);
   }
-  statsSheet.getRange(2, 1, rows.length, 15).setValues(rows);
+  statsSheet.getRange(2, 1, rows.length, 18).setValues(rows);
   statsSheet.getRange("E2:E26").setNumberFormat("0.0%");
-  statsSheet.getRange("H2:M26").setNumberFormat("0.0");
+  statsSheet.getRange("G2:G26").setNumberFormat("0.00");
+  statsSheet.getRange("I2:P26").setNumberFormat("0.00");
   statsSheet.setFrozenRows(1);
-  statsSheet.autoResizeColumns(1, 15);
+  statsSheet.autoResizeColumns(1, 18);
 
   // ---------------------------------------------------------
   // 6. [학년_반별_참여현황] 시트 생성
