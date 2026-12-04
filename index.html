@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>2026 운양고 동아리 발표회 지도 · 채점</title>
+  <title>2026 운양고 동아리 발표회 청운제 지도 · 채점</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
     :root {
-      --bg-canvas: #F0F0F0;
+      --bg-canvas: #F6F4EE;
       --bg-surface: #FFFFFF;
       --bg-muted: rgba(0, 0, 0, 0.04);
       --bg-active-floor: #EEEEEE;
@@ -19,11 +19,14 @@
       --green-tint: rgba(76, 175, 80, 0.10);
       --blue: #1677FF;
       --blue-tint: rgba(22, 119, 255, 0.10);
+      --festive: #EA580C;
+      --festive-bg: #FFF7ED;
+      --festive-border: #FED7AA;
       --danger: #FF4D4F;
-      --text-primary: rgba(0, 0, 0, 0.88);
-      --text-secondary: rgba(0, 0, 0, 0.65);
-      --text-muted: rgba(0, 0, 0, 0.45);
-      --text-disabled: rgba(0, 0, 0, 0.25);
+      --text-primary: rgba(0, 0, 0, 0.90);
+      --text-secondary: rgba(0, 0, 0, 0.68);
+      --text-muted: rgba(0, 0, 0, 0.48);
+      --text-disabled: rgba(0, 0, 0, 0.28);
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
       --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.12);
       --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
@@ -43,7 +46,7 @@
       background-color: var(--bg-canvas);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      font-size: 15px;
+      font-size: 16px;
       line-height: 1.5;
     }
 
@@ -56,7 +59,10 @@
       width: 100vw;
       height: 100dvh;
       overflow: hidden;
-      background: var(--bg-canvas);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(251, 146, 60, 0.09) 0%, transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(76, 175, 80, 0.08) 0%, transparent 38%),
+        var(--bg-canvas);
     }
 
     #mapViewport {
@@ -68,7 +74,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background-image: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.055) 1px, transparent 0);
+      background-image: radial-gradient(circle at 1.5px 1.5px, rgba(180, 140, 90, 0.16) 1.5px, transparent 0);
       background-size: 28px 28px;
     }
 
@@ -95,7 +101,7 @@
     }
 
     #mapPerspective.is-3d {
-      transform: perspective(1500px) rotateX(28deg) rotateZ(-8deg) scale(0.95);
+      transform: perspective(1500px) rotateX(26deg) rotateZ(-7deg) scale(0.95);
     }
 
     .floor-svg {
@@ -121,7 +127,7 @@
 
     .booth-block.selected .block-top {
       stroke: #1677FF;
-      stroke-width: 3.5;
+      stroke-width: 4;
     }
 
     .facility-block {
@@ -137,17 +143,17 @@
       font-weight: 800;
       paint-order: stroke;
       stroke: rgba(255, 255, 255, 0.96);
-      stroke-width: 5px;
+      stroke-width: 5.5px;
       stroke-linejoin: round;
       pointer-events: none;
     }
 
     .map-sublabel {
       font-family: var(--font-sans);
-      font-weight: 600;
+      font-weight: 700;
       paint-order: stroke;
       stroke: rgba(255, 255, 255, 0.94);
-      stroke-width: 3.5px;
+      stroke-width: 3.8px;
       stroke-linejoin: round;
       pointer-events: none;
     }
@@ -170,12 +176,22 @@
       animation: pinPulse 1.8s ease-out infinite;
     }
 
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+
+    .heart-pop {
+      animation: heartPop 0.3s ease;
+    }
+
     /* Top Floating HUD */
     .top-hud {
       position: fixed;
-      top: 12px;
-      left: 12px;
-      right: 12px;
+      top: 10px;
+      left: 10px;
+      right: 10px;
       z-index: 30;
       pointer-events: none;
       display: flex;
@@ -187,7 +203,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      max-width: 900px;
+      max-width: 920px;
       pointer-events: auto;
     }
 
@@ -204,10 +220,6 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-    }
-
-    .icon-square-btn:hover {
-      background: #FAFAFA;
     }
 
     .search-pill {
@@ -239,7 +251,7 @@
       outline: none;
       background: transparent;
       width: 100%;
-      font-size: 15px;
+      font-size: 15.5px;
       color: var(--text-primary);
     }
 
@@ -270,8 +282,8 @@
       border: 1px solid var(--border-default);
       background: var(--bg-surface);
       color: var(--text-primary);
-      font-size: 13.5px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -306,21 +318,40 @@
       display: none;
     }
 
+    .festive-pill {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 9999px;
+      border: 1px solid var(--festive-border);
+      background: var(--festive-bg);
+      color: #C2410C;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(234, 88, 12, 0.12);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
     .filter-chip {
       height: 36px;
-      padding: 0 15px;
+      padding: 0 14px;
       border-radius: 9999px;
       border: 1px solid var(--border-default);
       background: var(--bg-surface);
       color: var(--text-secondary);
-      font-size: 13.5px;
-      font-weight: 500;
+      font-size: 14px;
+      font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      flex-shrink: 0;
     }
 
     .filter-chip.active {
@@ -346,8 +377,8 @@
     /* Floor Selector (Bottom-Left) */
     .floor-switcher {
       position: fixed;
-      left: 14px;
-      bottom: 18px;
+      left: 12px;
+      bottom: 16px;
       z-index: 25;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -357,27 +388,23 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
-      width: 54px;
+      width: 56px;
     }
 
     .floor-btn {
-      width: 42px;
+      width: 44px;
       height: 40px;
       border: none;
       border-radius: 8px;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 15.5px;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-    }
-
-    .floor-btn:hover {
-      background: rgba(0, 0, 0, 0.04);
     }
 
     .floor-btn.active {
@@ -401,11 +428,11 @@
       display: block;
     }
 
-    /* Bottom-Right Zoom + Compass + 3D Controls */
+    /* Bottom-Right Zoom + Fit + 3D Controls */
     .map-controls {
       position: fixed;
-      right: 14px;
-      bottom: 18px;
+      right: 12px;
+      bottom: 16px;
       z-index: 25;
       display: flex;
       flex-direction: column;
@@ -429,16 +456,12 @@
       border: none;
       background: var(--bg-surface);
       color: var(--text-primary);
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .zoom-btn:hover {
-      background: #F5F5F5;
     }
 
     .zoom-divider {
@@ -458,7 +481,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-secondary);
     }
@@ -514,12 +537,12 @@
       align-items: center;
       justify-content: space-between;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 16px;
     }
 
     .list-close-btn {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
       border: none;
       background: transparent;
@@ -530,11 +553,6 @@
       justify-content: center;
     }
 
-    .list-close-btn:hover {
-      background: var(--bg-muted);
-      color: var(--text-primary);
-    }
-
     .list-body {
       flex: 1;
       overflow-y: auto;
@@ -543,7 +561,7 @@
     }
 
     .list-item {
-      padding: 13px 16px;
+      padding: 14px 16px;
       border-bottom: 1px solid #F3F3F3;
       cursor: pointer;
       display: flex;
@@ -561,21 +579,21 @@
     }
 
     .list-item-code {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-muted);
       font-weight: 500;
       margin-bottom: 2px;
     }
 
     .list-item-title {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 2px;
     }
 
     .list-item-sub {
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--text-secondary);
       display: -webkit-box;
       -webkit-line-clamp: 1;
@@ -590,9 +608,9 @@
 
     .list-badge {
       flex-shrink: 0;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 9999px;
       background: var(--bg-muted);
       color: var(--text-secondary);
@@ -649,14 +667,14 @@
     }
 
     .detail-code {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--text-muted);
-      font-weight: 500;
+      font-weight: 600;
       margin-bottom: 4px;
     }
 
     .detail-title {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 800;
       color: var(--text-primary);
       margin: 0 0 4px;
@@ -664,7 +682,7 @@
     }
 
     .detail-sub {
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--text-secondary);
       margin: 0 0 14px;
     }
@@ -685,23 +703,18 @@
     }
 
     .btn-pill-primary {
-      height: 40px;
+      height: 42px;
       padding: 0 18px;
       border-radius: 9999px;
       border: 1px solid var(--green);
       background: var(--green);
       color: #FFFFFF;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 14.5px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .btn-pill-primary:hover {
-      background: var(--green-hover);
-      border-color: var(--green-hover);
     }
 
     .btn-pill-primary.is-voted {
@@ -710,14 +723,14 @@
     }
 
     .btn-pill-outline {
-      height: 40px;
+      height: 42px;
       padding: 0 15px;
       border-radius: 9999px;
       border: 1px solid var(--green);
       background: var(--bg-surface);
       color: var(--green);
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 14.5px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -725,8 +738,8 @@
     }
 
     .btn-circle-icon {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 1px solid var(--border-default);
       background: var(--bg-surface);
@@ -747,14 +760,14 @@
     }
 
     .detail-section-label {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 6px;
     }
 
     .detail-desc {
-      font-size: 14.5px;
+      font-size: 15px;
       color: var(--text-secondary);
       line-height: 1.65;
       margin: 0;
@@ -767,7 +780,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--text-secondary);
     }
 
@@ -780,10 +793,10 @@
 
     .detail-tag {
       color: var(--blue);
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 13.5px;
+      font-weight: 600;
       background: var(--blue-tint);
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 9999px;
     }
 
@@ -791,7 +804,7 @@
     .vote-tray {
       position: fixed;
       left: 50%;
-      bottom: 18px;
+      bottom: 16px;
       transform: translateX(-50%);
       z-index: 26;
       background: var(--bg-surface);
@@ -810,7 +823,7 @@
     }
 
     .vote-tray-count {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-primary);
       white-space: nowrap;
@@ -829,7 +842,7 @@
     }
 
     .vote-mini-chip {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 9999px;
@@ -841,14 +854,14 @@
     }
 
     .vote-submit-pill {
-      height: 34px;
+      height: 36px;
       padding: 0 14px;
       border-radius: 9999px;
       border: none;
       background: #E5E7EB;
       color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
     }
@@ -864,12 +877,12 @@
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
       z-index: 120;
-      background: rgba(0, 0, 0, 0.84);
+      background: rgba(0, 0, 0, 0.86);
       color: #FFFFFF;
       padding: 10px 18px;
       border-radius: 9999px;
-      font-size: 13.5px;
-      font-weight: 500;
+      font-size: 14px;
+      font-weight: 600;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s, transform 0.2s;
@@ -884,7 +897,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Native <dialog> Styling */
     dialog {
       border: 1px solid var(--border-default);
       border-radius: 14px;
@@ -921,7 +933,7 @@
 
     .dlg-title {
       margin: 0;
-      font-size: 17px;
+      font-size: 17.5px;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -954,14 +966,14 @@
     }
 
     .role-choice-title {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 2px;
     }
 
     .role-choice-desc {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-muted);
     }
 
@@ -978,7 +990,7 @@
     }
 
     .field-label {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text-secondary);
       margin-bottom: 4px;
@@ -987,11 +999,11 @@
 
     .field-input {
       width: 100%;
-      height: 42px;
+      height: 44px;
       padding: 0 12px;
       border-radius: 8px;
       border: 1px solid var(--border-default);
-      font-size: 15px;
+      font-size: 15.5px;
       color: var(--text-primary);
       outline: none;
     }
@@ -1002,7 +1014,7 @@
     }
 
     .field-error {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--danger);
       min-height: 18px;
     }
@@ -1018,7 +1030,7 @@
       border-radius: 9999px;
       border: 1px solid var(--border-default);
       background: var(--bg-surface);
-      font-size: 13px;
+      font-size: 13.5px;
       cursor: pointer;
     }
 
@@ -1029,7 +1041,7 @@
     .judge-row-head {
       display: flex;
       justify-content: space-between;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 600;
       margin-bottom: 4px;
     }
@@ -1051,14 +1063,14 @@
     }
 
     .step-btn {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
       border: 1px solid var(--border-default);
       background: var(--bg-surface);
       cursor: pointer;
       font-weight: 700;
-      font-size: 16px;
+      font-size: 17px;
     }
 
     .judge-total-box {
@@ -1084,15 +1096,15 @@
       justify-content: space-between;
     }
 
-    /* Mobile Responsive Overrides (< 768px) */
+    /* Mobile Vertical Optimization (< 768px) */
     @media (max-width: 767px) {
       .floor-svg {
-        width: 820px;
+        width: 376px;
       }
 
       .role-pill-btn {
-        padding: 0 11px;
-        font-size: 13px;
+        padding: 0 12px;
+        font-size: 13.5px;
       }
 
       .list-drawer {
@@ -1112,8 +1124,8 @@
         right: 0;
         bottom: 0;
         width: 100%;
-        max-height: 58dvh;
-        border-radius: 16px 16px 0 0;
+        max-height: 56dvh;
+        border-radius: 18px 18px 0 0;
         border-left: none;
         border-right: none;
         border-bottom: none;
@@ -1122,7 +1134,7 @@
 
       .sheet-drag-handle {
         display: block;
-        width: 40px;
+        width: 42px;
         height: 4px;
         border-radius: 2px;
         background: #D9D9D9;
@@ -1159,7 +1171,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         </button>
         <div class="search-pill">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input id="searchInput" type="search" placeholder="동아리명, 교실, 체험 검색" aria-label="동아리 검색" oninput="handleSearchInput(this.value)" onfocus="openListDrawer()">
           <button type="button" id="searchClearBtn" class="clear-btn" onclick="clearSearch()" aria-label="검색어 지우기">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
@@ -1172,14 +1184,15 @@
       </div>
 
       <div class="chips-row" id="filterChipsRow" role="tablist" aria-label="분야 필터">
+        <button type="button" class="festive-pill" onclick="openFestivalGuide()">🎉 12.24 청운제</button>
         <button type="button" class="filter-chip active" data-cat="all" onclick="selectCategory('all')">전체 25</button>
-        <button type="button" class="filter-chip" data-cat="stage" onclick="selectCategory('stage')">공연</button>
-        <button type="button" class="filter-chip" data-cat="science" onclick="selectCategory('science')">과학·탐구</button>
-        <button type="button" class="filter-chip" data-cat="food" onclick="selectCategory('food')">체험·예술</button>
-        <button type="button" class="filter-chip" data-cat="game" onclick="selectCategory('game')">게임·체육</button>
-        <button type="button" class="filter-chip" data-cat="horror" onclick="selectCategory('horror')">방탈출·추리</button>
-        <button type="button" class="filter-chip" data-cat="romance" onclick="selectCategory('romance')">인문·경제</button>
-        <button type="button" class="filter-chip" data-cat="voted" onclick="selectCategory('voted')">내 선택</button>
+        <button type="button" class="filter-chip" data-cat="stage" onclick="selectCategory('stage')">🎸 공연</button>
+        <button type="button" class="filter-chip" data-cat="science" onclick="selectCategory('science')">🧪 과학·탐구</button>
+        <button type="button" class="filter-chip" data-cat="food" onclick="selectCategory('food')">🎨 체험·예술</button>
+        <button type="button" class="filter-chip" data-cat="game" onclick="selectCategory('game')">🏆 게임·체육</button>
+        <button type="button" class="filter-chip" data-cat="horror" onclick="selectCategory('horror')">🔐 방탈출·추리</button>
+        <button type="button" class="filter-chip" data-cat="romance" onclick="selectCategory('romance')">☕ 인문·경제</button>
+        <button type="button" class="filter-chip" data-cat="voted" onclick="selectCategory('voted')">❤️ 내 선택</button>
       </div>
     </header>
 
@@ -1220,7 +1233,7 @@
     </aside>
 
     <div id="voteTray" class="vote-tray" aria-label="학생 하트 투표함">
-      <span class="vote-tray-count">하트 <span id="voteCountNum">0</span>/5</span>
+      <span class="vote-tray-count">❤️ <span id="voteCountNum">0</span>/5</span>
       <div id="voteChipsWrap" class="vote-tray-chips"></div>
       <button type="button" id="voteSubmitBtn" class="vote-submit-pill" onclick="submitStudentVoteToForm()">5개 선택 시 제출</button>
     </div>
@@ -1229,7 +1242,7 @@
 
     <dialog id="roleDialog" closedby="any" aria-labelledby="roleDialogTitle">
       <div class="dlg-header">
-        <h2 id="roleDialogTitle" class="dlg-title">참여자 확인 (학생 65% · 교사 35%)</h2>
+        <h2 id="roleDialogTitle" class="dlg-title">🎉 청운제 참여자 확인 (학생 65% · 교사 35%)</h2>
         <button type="button" class="list-close-btn" onclick="document.getElementById('roleDialog').close()" aria-label="닫기">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -1237,11 +1250,11 @@
       <div class="dlg-body">
         <div class="role-grid">
           <button type="button" id="btnChooseStudent" class="role-choice-card" onclick="switchLoginTab('student')">
-            <div class="role-choice-title">학생입니다</div>
+            <div class="role-choice-title">🎓 학생입니다</div>
             <div class="role-choice-desc">하트 5개 투표 (65% 반영)</div>
           </button>
           <button type="button" id="btnChooseTeacher" class="role-choice-card" onclick="switchLoginTab('teacher')">
-            <div class="role-choice-title">교사입니다</div>
+            <div class="role-choice-title">👩‍🏫 교사입니다</div>
             <div class="role-choice-desc">심사위원 채점 (35%) · 참관</div>
           </button>
         </div>
@@ -1300,17 +1313,17 @@
 
     <dialog id="judgeDialog" closedby="any" aria-labelledby="judgeDialogTitle">
       <div class="dlg-header">
-        <h2 id="judgeDialogTitle" class="dlg-title">현장 심사 채점표 (100점 만점)</h2>
+        <h2 id="judgeDialogTitle" class="dlg-title">⚖️ 현장 심사 채점표 (100점 만점)</h2>
         <button type="button" class="list-close-btn" onclick="document.getElementById('judgeDialog').close()" aria-label="닫기">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="dlg-body">
-        <div id="judgeTargetClub" style="font-size:16px; font-weight:700; margin-bottom:12px;"></div>
+        <div id="judgeTargetClub" style="font-size:17px; font-weight:800; margin-bottom:12px;"></div>
         <div id="judgeSlidersWrap"></div>
         <div class="judge-total-box">
           <span>합계 점수 (교사 35% 환산 반영)</span>
-          <span id="judgeTotalVal" style="color:var(--green); font-size:18px;">80점</span>
+          <span id="judgeTotalVal" style="color:var(--green); font-size:19px;">80점</span>
         </div>
         <div style="margin-bottom:12px;">
           <label class="field-label" for="judgeMemoInput">특이사항 (안전·청소 등 메모, 선택)</label>
@@ -1329,2404 +1342,25 @@
       </div>
       <div id="multiBoothBody" class="dlg-body"></div>
     </dialog>
+
+    <dialog id="festivalDialog" closedby="any" aria-labelledby="festDialogTitle">
+      <div class="dlg-header">
+        <h2 id="festDialogTitle" class="dlg-title">🎉 2026 운양고 동아리 발표회(청운제)</h2>
+        <button type="button" class="list-close-btn" onclick="document.getElementById('festivalDialog').close()" aria-label="닫기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="dlg-body" style="font-size:14.5px; color:var(--text-secondary); line-height:1.7;">
+        <p style="margin-top:0;"><strong>📅 운영 일시</strong>: 2026. 12. 24.(목) 09:10 ~ 13:00 (1·2부 A/B팀 교대 운영, 12:10~13:00 정리·분리배출)</p>
+        <p><strong>🏆 우수 동아리 시상 (매점이용권 총 50만 원)</strong><br>• 최우수 1팀 (15만 원) · 우수 1팀 (11만 원) · 장려 3팀 (각 8만 원)<br>• 평가 비율: <strong>학생 온라인 하트 투표 65%</strong> + <strong>교사 현장 심사 35%</strong></p>
+        <p style="margin-bottom:0;"><strong>📸 특별 부스</strong>: 3층 홈베이스 <strong>학부모회 특별 체험관</strong> (인생네컷 무료촬영 · 크리스마스 키링 / 심사 제외)</p>
+      </div>
+    </dialog>
   </div>
 
   <script>
-    const BOOTHS = [
-  {
-    "id": 1,
-    "name": "시퀀스",
-    "topic": "영화 〈일주일간 친구〉 각색 연극 공연",
-    "official_type": "공연형",
-    "cat": "🎸 무대찢는 공연·시네마",
-    "cat_id": "stage",
-    "emoji": "🎬",
-    "room": "시청각실 (1층)",
-    "floor": 1,
-    "teacher": "임채영, 주혜리",
-    "leader": "부장 강** · 차장 심**",
-    "members": "26명",
-    "status": "확정",
-    "desc": "기억이 일주일마다 리셋되는 특별한 우정 이야기! 영화 〈일주일간 친구〉를 운양고 학생들의 시선으로 각색해 무대에 올리는 30분 감동 연극 공연.",
-    "timetable": "• 1회차: 09:40 ~ 10:10 (30분, 1층 시청각실)<br>• 2회차: 11:00 ~ 11:30 (30분, 1층 시청각실)<br>※ 공연 시작 5분 전까지 1층 시청각실 입장 권장",
-    "timetable_lines": [
-      "• 1회차: 09:40 ~ 10:10 (30분, 1층 시청각실)",
-      "• 2회차: 11:00 ~ 11:30 (30분, 1층 시청각실)",
-      "※ 공연 시작 5분 전까지 1층 시청각실 입장 권장"
-    ],
-    "cat_clean": "무대찢는 공연·시네마"
-  },
-  {
-    "id": 2,
-    "name": "밴드부 (UY)",
-    "topic": "청운제 UY 공연",
-    "official_type": "공연형",
-    "cat": "🎸 무대찢는 공연·시네마",
-    "cat_id": "stage",
-    "emoji": "🎸",
-    "room": "대강당 (운양관)",
-    "floor": 2,
-    "teacher": "안효주, 안태일",
-    "leader": "부장 정** · 차장 심**",
-    "members": "11명",
-    "status": "확정",
-    "desc": "가슴을 울리는 드럼 비트와 화려한 일렉기타 사운드! 동아리 친구들과 땀 흘려 일궈낸 운양고 대표 밴드부 UY의 폭발적인 대강당 라이브 콘서트.",
-    "timetable": "• 1부 라이브 본공연: 10:45 ~ 11:30 (45분, 2층 대강당)<br>• 2부 앵콜 라이브: 11:45 ~ 12:10 (25분, 2층 대강당)",
-    "timetable_lines": [
-      "• 1부 라이브 본공연: 10:45 ~ 11:30 (45분, 2층 대강당)",
-      "• 2부 앵콜 라이브: 11:45 ~ 12:10 (25분, 2층 대강당)"
-    ],
-    "cat_clean": "무대찢는 공연·시네마"
-  },
-  {
-    "id": 3,
-    "name": "러쉬온미",
-    "topic": "청운제 K-POP 댄스 공연",
-    "official_type": "공연형",
-    "cat": "🎸 무대찢는 공연·시네마",
-    "cat_id": "stage",
-    "emoji": "💃",
-    "room": "대강당 (운양관)",
-    "floor": 2,
-    "teacher": "박윤주",
-    "leader": "부장 손** · 차장 박**",
-    "members": "14명",
-    "status": "확정",
-    "desc": "1년간 갈고닦은 칼군무와 강렬한 팀워크! 최신 K-POP과 힙합 트렌드를 담아 열정과 개성을 폭발시키는 운양고 댄스부 러쉬온미의 청운제 스페셜 무대.",
-    "timetable": "• 1부 무대: 10:10 ~ 10:30 (약 15~20분, 2층 대강당)<br>• 2부 앵콜 무대: 11:45 ~ 12:05 (약 15~20분, 2층 대강당)",
-    "timetable_lines": [
-      "• 1부 무대: 10:10 ~ 10:30 (약 15~20분, 2층 대강당)",
-      "• 2부 앵콜 무대: 11:45 ~ 12:05 (약 15~20분, 2층 대강당)"
-    ],
-    "cat_clean": "무대찢는 공연·시네마"
-  },
-  {
-    "id": 4,
-    "name": "피에스 (P.S)",
-    "topic": "체대입시부를 이겨라!!",
-    "official_type": "체육활동형",
-    "cat": "⚡ 도파민폭발 게임·배틀",
-    "cat_id": "game",
-    "emoji": "🏃",
-    "room": "대강당 (운양관)",
-    "floor": 2,
-    "teacher": "홍철승",
-    "leader": "부장 성** · 차장 최**",
-    "members": "19명",
-    "status": "확정",
-    "desc": "체대입시부의 자존심을 건 한판 승부! 순발력 게임, 운동 대결, 런닝맨 방울 레이스, 최강 악력 측정 챌린지로 다양한 체육활동을 직접 체험해 보세요!",
-    "timetable": "• 대강당 피지컬 챌린지 상시 운영 (09:10 ~ 12:10)<br>• 매시 정각 '악력왕 & 런닝맨 보스전' 이벤트 진행",
-    "timetable_lines": [
-      "• 대강당 피지컬 챌린지 상시 운영 (09:10 ~ 12:10)",
-      "• 매시 정각 '악력왕 & 런닝맨 보스전' 이벤트 진행"
-    ],
-    "cat_clean": "도파민폭발 게임·배틀"
-  },
-  {
-    "id": 5,
-    "name": "베이킹 메이킹",
-    "topic": "코코아밤 만들기 및 데코레이션",
-    "official_type": "체험/실습형",
-    "cat": "🎨 슬라임·쿠키·DIY공방",
-    "cat_id": "food",
-    "emoji": "☕",
-    "room": "기술가정실 (2층)",
-    "floor": 2,
-    "teacher": "이소희",
-    "leader": "부장 신** · 차장 신**",
-    "members": "15명",
-    "status": "확정",
-    "desc": "불이나 오븐 없이도 쉽고 즐겁게! 동글동글 초콜릿 구 안에 마시멜로와 코코아 파우더를 채우고 디저트 데코까지 직접 꾸미는 달콤 코코아밤 베이킹 공방.",
-    "timetable": "• 상시 운영 (A/B팀 교대)",
-    "timetable_lines": [
-      "• 상시 운영 (A/B팀 교대)"
-    ],
-    "cat_clean": "슬라임·쿠키·DIY공방"
-  },
-  {
-    "id": 6,
-    "name": "알고리즘",
-    "topic": "디지털 방탈출 & 자체 제작 게임 3종",
-    "official_type": "체험/실습형",
-    "cat": "⚡ 도파민폭발 게임·배틀",
-    "cat_id": "game",
-    "emoji": "💻",
-    "room": "정보실 · 컴퓨터실 (2층)",
-    "floor": 2,
-    "teacher": "정선옥",
-    "leader": "부장 윤** · 차장 홍**",
-    "members": "20명",
-    "status": "확정",
-    "desc": "동아리 부원들이 직접 코딩하고 개발한 게임을 플레이하라! 디지털 방탈출과 코딩 게임 체험 후 즉석카메라 폴라로이드 기념사진 촬영까지.",
-    "timetable": "• 상시 운영 (2층 정보실 PC 가동)",
-    "timetable_lines": [
-      "• 상시 운영 (2층 정보실 PC 가동)"
-    ],
-    "cat_clean": "도파민폭발 게임·배틀"
-  },
-  {
-    "id": 7,
-    "name": "소나기 (방송부)",
-    "topic": "음향·조명 미션형 방탈출 (숨겨진 부적 찾기)",
-    "official_type": "방탈출/추리형",
-    "cat": "👻 등골오싹 방탈출·호러",
-    "cat_id": "horror",
-    "emoji": "📻",
-    "room": "방송실 · 방송실 앞 (2층)",
-    "floor": 2,
-    "teacher": "정원양",
-    "leader": "부장 황** · 차장 곽**",
-    "members": "18명",
-    "status": "확정",
-    "desc": "방송부의 음향·조명 연출과 시나리오가 결합된 3분 타임어택 방탈출! 제한 시간 안에 붉은 부적을 모두 찾아 탈출에 성공하면 달콤한 선물이 기다립니다.",
-    "timetable": "• 제한시간 3분 스피드 방탈출 (방송실 및 방송실 앞 상시 순환)",
-    "timetable_lines": [
-      "• 제한시간 3분 스피드 방탈출 (방송실 및 방송실 앞 상시 순환)"
-    ],
-    "cat_clean": "등골오싹 방탈출·호러"
-  },
-  {
-    "id": 8,
-    "name": "도서관 사람들",
-    "topic": "감성 북카페 (장미조화 · 비밀편지 · 슈링클 키링)",
-    "official_type": "체험/실습형",
-    "cat": "💖 감성포토·북카페·힐링",
-    "cat_id": "romance",
-    "emoji": "📚",
-    "room": "도서관 모둠학습실 (2층)",
-    "floor": 2,
-    "teacher": "신보아",
-    "leader": "부장 유** · 차장 이**",
-    "members": "13명",
-    "status": "확정",
-    "desc": "독서와 다채로운 공예가 만나는 힐링 공간! 책 속 구절 뽑기와 도서 추천 릴레이, 미니 편지지 작성 및 나만의 슈링클 책갈피·키링 만들기 체험.",
-    "timetable": "• 상시 운영 (2층 도서관 모둠학습실)",
-    "timetable_lines": [
-      "• 상시 운영 (2층 도서관 모둠학습실)"
-    ],
-    "cat_clean": "감성포토·북카페·힐링"
-  },
-  {
-    "id": 9,
-    "name": "마케팅 허브",
-    "topic": "트랩 미션 체험 & 스릴 어트랙션",
-    "official_type": "방탈출/추리형",
-    "cat": "👻 등골오싹 방탈출·호러",
-    "cat_id": "horror",
-    "emoji": "🕸️",
-    "room": "1-6 (3층)",
-    "floor": 3,
-    "teacher": "신동빈, 김진아",
-    "leader": "부장 남** · 차장 이**",
-    "members": "25명",
-    "status": "확정",
-    "desc": "검은 장막과 출입 금지 테이프가 감싼 1-6반 비밀 구역! 자체 제작 트랩 미션을 통과하며 순위를 겨루고 인증 포토존까지 즐기는 스릴 체험.",
-    "timetable": "• 회차당 약 5~8분 순환 운영",
-    "timetable_lines": [
-      "• 회차당 약 5~8분 순환 운영"
-    ],
-    "cat_clean": "등골오싹 방탈출·호러"
-  },
-  {
-    "id": 10,
-    "name": "다각도",
-    "topic": "폐교 배경 학교폭력 추리 방탈출",
-    "official_type": "방탈출/추리형",
-    "cat": "👻 등골오싹 방탈출·호러",
-    "cat_id": "horror",
-    "emoji": "🏚️",
-    "room": "1-7 · 1-8 (3층)",
-    "floor": 3,
-    "teacher": "김민희, 진보경",
-    "leader": "부장 정** · 차장 이**",
-    "members": "36명",
-    "status": "확정",
-    "desc": "교실 2칸을 연결한 초대형 수사 세트! 폐교를 배경으로 학교폭력 피해와 상처의 진실을 붉은 조명과 형광 단서 속에 추적하는 몰입형 방탈출.",
-    "timetable": "• 회차당 약 15분 소요 (팀 단위 순환 입장)",
-    "timetable_lines": [
-      "• 회차당 약 15분 소요 (팀 단위 순환 입장)"
-    ],
-    "cat_clean": "등골오싹 방탈출·호러"
-  },
-  {
-    "id": 11,
-    "name": "아트시그널",
-    "topic": "크리스마스 DIY 카페 (슬라임·말랑이·캐리커쳐)",
-    "official_type": "문화예술형",
-    "cat": "🎨 슬라임·쿠키·DIY공방",
-    "cat_id": "food",
-    "emoji": "🎨",
-    "room": "1-9 (3층)",
-    "floor": 3,
-    "teacher": "안채옥, 오수정",
-    "leader": "부장 이** · 차장 이**",
-    "members": "34명",
-    "status": "확정",
-    "desc": "전구 트리와 산타 모자가 가득한 크리스마스 공방! 눈꽃 슬라임 & 말랑이 제작부터 금손 부원들의 캐리커쳐, 페이스페인팅까지 한자리에서 체험.",
-    "timetable": "• 상시 운영 (코너별 동시 체험)",
-    "timetable_lines": [
-      "• 상시 운영 (코너별 동시 체험)"
-    ],
-    "cat_clean": "슬라임·쿠키·DIY공방"
-  },
-  {
-    "id": 12,
-    "name": "유아트",
-    "topic": "오싹오싹 귀신까페 & 실종자 찾기 미션",
-    "official_type": "방탈출/추리형",
-    "cat": "👻 등골오싹 방탈출·호러",
-    "cat_id": "horror",
-    "emoji": "🏮",
-    "room": "3-10 (3층)",
-    "floor": 3,
-    "teacher": "홍정화, 이민희",
-    "leader": "부장 권** · 차장 강**",
-    "members": "23명",
-    "status": "확정",
-    "desc": "미술동아리의 홍보·의상·공간·캐릭터 역량을 총동원한 독창적 호러 테마! 귀신 마스코트가 서빙하는 오싹 귀신까페에서 달콤 간식과 미션을 함께 즐기세요.",
-    "timetable": "• 상시 순환 운영 (3학년 10반)",
-    "timetable_lines": [
-      "• 상시 순환 운영 (3학년 10반)"
-    ],
-    "cat_clean": "등골오싹 방탈출·호러"
-  },
-  {
-    "id": 13,
-    "name": "아스클",
-    "topic": "손 끝으로 만나는 생명과학 (화석·DNA키링·탱탱볼)",
-    "official_type": "체험/실습형",
-    "cat": "🧪 신기방기 과학·융합실험",
-    "cat_id": "science",
-    "emoji": "🧬",
-    "room": "화학실 (4층)",
-    "floor": 4,
-    "teacher": "김정현, 최화선",
-    "leader": "부장 이** · 차장 최**",
-    "members": "30명",
-    "status": "확정",
-    "desc": "생명과학 및 의학의 핵심인 연대 측정 화석과 유전자 DNA 키링을 직접 제작하고 온도변화 탱탱볼 원리를 즐겁게 탐구하는 보건·의학 체험 부스.",
-    "timetable": "• 상시 운영 (4층 화학실)",
-    "timetable_lines": [
-      "• 상시 운영 (4층 화학실)"
-    ],
-    "cat_clean": "신기방기 과학·융합실험"
-  },
-  {
-    "id": 14,
-    "name": "화생방",
-    "topic": "화학적 원리를 활용한 천연 비누 및 립밤 제작",
-    "official_type": "체험/실습형",
-    "cat": "🧪 신기방기 과학·융합실험",
-    "cat_id": "science",
-    "emoji": "🧼",
-    "room": "생물실 · 생명실 (4층)",
-    "floor": 4,
-    "teacher": "이재권, 이이라",
-    "leader": "부장 정** · 차장 윤**",
-    "members": "32명",
-    "status": "확정",
-    "desc": "일상에서 쓰는 비누와 립밤 속 비누화·상태 변화 원리를 직접 실험! 천연 오일과 왁스를 녹여 나만의 촉촉한 수제 비누·립밤을 만들어 가는 실생활 과학 공방.",
-    "timetable": "• 상시 운영 (도입 10분 / 제작 70분 순환)",
-    "timetable_lines": [
-      "• 상시 운영 (도입 10분 / 제작 70분 순환)"
-    ],
-    "cat_clean": "신기방기 과학·융합실험"
-  },
-  {
-    "id": 15,
-    "name": "스파크",
-    "topic": "물리를 이용한 롤러코스터 (역학적 에너지 체험)",
-    "official_type": "체험/실습형",
-    "cat": "🧪 신기방기 과학·융합실험",
-    "cat_id": "science",
-    "emoji": "⚡",
-    "room": "물리실 (4층)",
-    "floor": 4,
-    "teacher": "전유진, 손만주",
-    "leader": "부장 박** · 차장 주**",
-    "members": "32명",
-    "status": "확정",
-    "desc": "역학적 에너지 보존 법칙과 위치에너지·운동에너지 전환 원리를 눈으로 확인! 직접 레일을 따라 구르는 MDF 롤러코스터를 체험하고 퀴즈에 도전하세요.",
-    "timetable": "• 상시 운영 (4층 물리실)",
-    "timetable_lines": [
-      "• 상시 운영 (4층 물리실)"
-    ],
-    "cat_clean": "신기방기 과학·융합실험"
-  },
-  {
-    "id": 16,
-    "name": "멘날바",
-    "topic": "쥬라기 월드 (공룡알 왁스볼 · 비즈화석 · 향수)",
-    "official_type": "체험/실습형",
-    "cat": "🧪 신기방기 과학·융합실험",
-    "cat_id": "science",
-    "emoji": "🦖",
-    "room": "지구과학실 (4층)",
-    "floor": 4,
-    "teacher": "김희규, 조자경",
-    "leader": "부장 박** · 차장 선**",
-    "members": "38명",
-    "status": "확정",
-    "desc": "공룡 탈과 함께하는 지질 탐험! 공룡알 모양 비즈왁스 왁스볼 만들기, 지층 화석 발굴 팔찌 공예, 화학적 결합 원리를 활용한 나만의 향수 블렌딩 체험.",
-    "timetable": "• 상시 운영 (4층 지구과학실)",
-    "timetable_lines": [
-      "• 상시 운영 (4층 지구과학실)"
-    ],
-    "cat_clean": "신기방기 과학·융합실험"
-  },
-  {
-    "id": 17,
-    "name": "소비의 정석",
-    "topic": "나만의 슬라임 만들기 (합리적 소비·선택 체험)",
-    "official_type": "체험/실습형",
-    "cat": "🎨 슬라임·쿠키·DIY공방",
-    "cat_id": "food",
-    "emoji": "🫧",
-    "room": "1-3 (4층)",
-    "floor": 4,
-    "teacher": "장용훈, 이정훈",
-    "leader": "부장 범** · 차장 유**",
-    "members": "27명",
-    "status": "확정",
-    "desc": "소비자의 취향과 합리적 선택의 기준을 경험하는 DIY 체험! 블루베리·바닐라·메론 등 다채로운 향료와 스팽글·크런치 파츠로 나만의 슬라임을 설계해 보세요.",
-    "timetable": "• 상시 운영 (4층 1-3 교실)",
-    "timetable_lines": [
-      "• 상시 운영 (4층 1-3 교실)"
-    ],
-    "cat_clean": "슬라임·쿠키·DIY공방"
-  },
-  {
-    "id": 18,
-    "name": "경제·경영 위키",
-    "topic": "경제 팝업카페 & 크리스마스 포토카페",
-    "official_type": "체험/실습형",
-    "cat": "💖 감성포토·북카페·힐링",
-    "cat_id": "romance",
-    "emoji": "🎄",
-    "room": "1-1 · 1-2 (5층)",
-    "floor": 5,
-    "teacher": "이효은, 김수진",
-    "leader": "부장 황** · 차장 서**",
-    "members": "40명",
-    "status": "확정",
-    "desc": "[1-1 팝업카페] 경영·경제 퀴즈, 죄수의 딜레마·윷놀이 게임 포인트로 음료와 디저트 쿠폰 교환! [1-2 포토카페] 크리스마스 감성 콘셉트 포토존 운영.",
-    "timetable": "• 상시 운영 (1-1반 경제카페 / 1-2반 크리스마스 포토카페)",
-    "timetable_lines": [
-      "• 상시 운영 (1-1반 경제카페 / 1-2반 크리스마스 포토카페)"
-    ],
-    "cat_clean": "감성포토·북카페·힐링"
-  },
-  {
-    "id": 19,
-    "name": "애그부",
-    "topic": "애니·게임·만화 전시회 & 쿠키·캐리커쳐 부스",
-    "official_type": "문화예술형",
-    "cat": "🎨 슬라임·쿠키·DIY공방",
-    "cat_id": "food",
-    "emoji": "🧁",
-    "room": "2-1 · 2-2 · 2-3 (5층)",
-    "floor": 5,
-    "teacher": "이혜림, 김유은, 이성희",
-    "leader": "부장 최** · 차장 김**",
-    "members": "43명",
-    "status": "확정",
-    "desc": "교실 3개를 잇는 초대형 애니메이션 페스티벌! 부원 창작 일러스트 작품 전시회(2-1), 초코펜으로 그리는 캐릭터 쿠키 & 개성 만점 캐리커쳐 부스(2-2·2-3).",
-    "timetable": "• 상시 운영 (5층 2-1~2-3 동시 오픈)",
-    "timetable_lines": [
-      "• 상시 운영 (5층 2-1~2-3 동시 오픈)"
-    ],
-    "cat_clean": "슬라임·쿠키·DIY공방"
-  },
-  {
-    "id": 20,
-    "name": "소프라테스",
-    "topic": "세계국기 맞히기, 레이싱 게임 & 사격 챌린지",
-    "official_type": "체험/실습형",
-    "cat": "⚡ 도파민폭발 게임·배틀",
-    "cat_id": "game",
-    "emoji": "🎯",
-    "room": "2-4 (5층)",
-    "floor": 5,
-    "teacher": "유지원, 김영재",
-    "leader": "부장 조** · 차장 박**",
-    "members": "39명",
-    "status": "확정",
-    "desc": "사회와 문화 속 세계의 매력을 게임으로 즐기자! 스릴 넘치는 세계 국기 맞히기 플래시 퀴즈, 레이싱 게임 및 사격 표적 챌린지까지 3종 배틀 체험.",
-    "timetable": "• 상시 운영 (5층 2-4 교실)",
-    "timetable_lines": [
-      "• 상시 운영 (5층 2-4 교실)"
-    ],
-    "cat_clean": "도파민폭발 게임·배틀"
-  },
-  {
-    "id": 21,
-    "name": "프리즘",
-    "topic": "일상 속 과학·수학 융합체험 (탱탱볼·자외선팔찌·쿠키)",
-    "official_type": "체험/실습형",
-    "cat": "🧪 신기방기 과학·융합실험",
-    "cat_id": "science",
-    "emoji": "🌈",
-    "room": "2-5 (5층)",
-    "floor": 5,
-    "teacher": "김은선",
-    "leader": "부장 김** · 차장 김**",
-    "members": "17명",
-    "status": "확정",
-    "desc": "과학과 수학 원리를 쉽고 재미있게! 빛에 반응하는 자외선 비즈 팔찌, 탱탱볼 만들기, 비즈 공예와 퀴즈 상품이 가득한 융합탐구 체험관.",
-    "timetable": "• 상시 운영 (5층 2-5 교실)",
-    "timetable_lines": [
-      "• 상시 운영 (5층 2-5 교실)"
-    ],
-    "cat_clean": "신기방기 과학·융합실험"
-  },
-  {
-    "id": 22,
-    "name": "또래상담부",
-    "topic": "크리스마스 포토부스 & 소원트리",
-    "official_type": "문화예술형",
-    "cat": "💖 감성포토·북카페·힐링",
-    "cat_id": "romance",
-    "emoji": "💌",
-    "room": "2-6 (5층)",
-    "floor": 5,
-    "teacher": "정희진",
-    "leader": "부장 방** · 차장 정**",
-    "members": "12명",
-    "status": "확정",
-    "desc": "또래상담부와 함께하는 따뜻한 연말 추억! 크리스마스 벽트리와 전구 배경 앞에서 친구들과 인생 사진을 남기고 소원트리에 응원의 메시지를 걸어보세요.",
-    "timetable": "• 상시 운영 (5층 2-6 교실)",
-    "timetable_lines": [
-      "• 상시 운영 (5층 2-6 교실)"
-    ],
-    "cat_clean": "감성포토·북카페·힐링"
-  },
-  {
-    "id": 23,
-    "name": "스카이",
-    "topic": "물리역학 롤러코스터",
-    "official_type": "체험/실습형",
-    "cat": "🧪 신기방기 과학·융합실험",
-    "cat_id": "science",
-    "emoji": "🎢",
-    "room": "2-7 (5층)",
-    "floor": 5,
-    "teacher": "이영탁",
-    "leader": "부장 신** · 차장 박**",
-    "members": "17명",
-    "status": "확정",
-    "desc": "물리역학을 활용한 직접 설계 롤러코스터 체험! 2층 교실 공간을 입체적으로 활용한 대형 트랙을 따라 중력과 구심력의 짜릿한 작용·반작용을 탐구합니다.",
-    "timetable": "• 상시 운영 (5층 2-7 교실)",
-    "timetable_lines": [
-      "• 상시 운영 (5층 2-7 교실)"
-    ],
-    "cat_clean": "신기방기 과학·융합실험"
-  },
-  {
-    "id": 24,
-    "name": "교집합",
-    "topic": "도전! 교집합 퀴즈쇼",
-    "official_type": "체험/실습형",
-    "cat": "⚡ 도파민폭발 게임·배틀",
-    "cat_id": "game",
-    "emoji": "🏆",
-    "room": "2-8 · 2-9 (5층)",
-    "floor": 5,
-    "teacher": "서성미, 장현정",
-    "leader": "부장 박** · 차장 김**",
-    "members": "34명",
-    "status": "확정",
-    "desc": "스탠리 텀블러, 닥터자르트 핸드크림, 바디미스트 등 초호화 상품이 걸린 교실 2칸 연결 대형 퀴즈쇼! 상식·초성·노래 맞히기 등 참여형 협동 게임.",
-    "timetable": "• 회차별 퀴즈쇼 상시 진행 (5층 2-8 · 2-9)",
-    "timetable_lines": [
-      "• 회차별 퀴즈쇼 상시 진행 (5층 2-8 · 2-9)"
-    ],
-    "cat_clean": "도파민폭발 게임·배틀"
-  },
-  {
-    "id": 25,
-    "name": "아뜰리에",
-    "topic": "나만의 컬러 슬라임 만들기",
-    "official_type": "체험/실습형",
-    "cat": "🎨 슬라임·쿠키·DIY공방",
-    "cat_id": "food",
-    "emoji": "🫧",
-    "room": "2-10 (5층)",
-    "floor": 5,
-    "teacher": "노기원",
-    "leader": "부장 윤** · 차장 송**",
-    "members": "25명",
-    "status": "확정",
-    "desc": "미술동아리의 디자인 감성을 살린 색채 감각 슬라임 카페! 다채로운 색상 배합과 아모스 호감·물풀 베이스로 내 손안의 작은 예술 작품을 빚어보세요.",
-    "timetable": "• 상시 운영 (5층 2-10 교실)",
-    "timetable_lines": [
-      "• 상시 운영 (5층 2-10 교실)"
-    ],
-    "cat_clean": "슬라임·쿠키·DIY공방"
-  }
-];
-    const FLOOR_PLANS = {
-  "1": {
-    "label": "1F",
-    "viewBox": "0 0 1180 596",
-    "wings": [
-      {
-        "x": 22,
-        "y": 42,
-        "w": 368,
-        "h": 232
-      },
-      {
-        "x": 262,
-        "y": 154,
-        "w": 896,
-        "h": 176
-      },
-      {
-        "x": 310,
-        "y": 350,
-        "w": 104,
-        "h": 148
-      },
-      {
-        "x": 22,
-        "y": 490,
-        "w": 272,
-        "h": 92
-      }
-    ],
-    "facilities": [
-      {
-        "x": 27,
-        "y": 47,
-        "w": 238,
-        "h": 222,
-        "title": "급식소",
-        "fullTitle": "급식소",
-        "kind": "room"
-      },
-      {
-        "x": 267,
-        "y": 47,
-        "w": 118,
-        "h": 82,
-        "title": "창고",
-        "fullTitle": "창고",
-        "kind": "room"
-      },
-      {
-        "x": 411,
-        "y": 47,
-        "w": 742,
-        "h": 110,
-        "title": "주차장",
-        "fullTitle": "주차장",
-        "kind": "outdoor"
-      },
-      {
-        "x": 267,
-        "y": 159,
-        "w": 46,
-        "h": 54,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 315,
-        "y": 159,
-        "w": 46,
-        "h": 54,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 363,
-        "y": 159,
-        "w": 46,
-        "h": 54,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 555,
-        "y": 159,
-        "w": 46,
-        "h": 166,
-        "title": "북카페",
-        "fullTitle": "북카페",
-        "kind": "room"
-      },
-      {
-        "x": 603,
-        "y": 159,
-        "w": 22,
-        "h": 82,
-        "title": "매점",
-        "fullTitle": "매점(운수대통)",
-        "kind": "room"
-      },
-      {
-        "x": 627,
-        "y": 159,
-        "w": 22,
-        "h": 26,
-        "title": "E/V",
-        "fullTitle": "E/V",
-        "kind": "util"
-      },
-      {
-        "x": 699,
-        "y": 159,
-        "w": 94,
-        "h": 26,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 891,
-        "y": 187,
-        "w": 46,
-        "h": 54,
-        "title": "운영실",
-        "fullTitle": "운영사무실",
-        "kind": "room"
-      },
-      {
-        "x": 939,
-        "y": 187,
-        "w": 46,
-        "h": 54,
-        "title": "숙직실",
-        "fullTitle": "숙직실",
-        "kind": "room"
-      },
-      {
-        "x": 987,
-        "y": 187,
-        "w": 46,
-        "h": 54,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 1035,
-        "y": 187,
-        "w": 46,
-        "h": 54,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 1107,
-        "y": 187,
-        "w": 46,
-        "h": 26,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 1131,
-        "y": 215,
-        "w": 22,
-        "h": 54,
-        "title": "출입구",
-        "fullTitle": "출입구",
-        "kind": "util"
-      },
-      {
-        "x": 27,
-        "y": 271,
-        "w": 262,
-        "h": 138,
-        "title": "모담생태공원",
-        "fullTitle": "모담생태공원",
-        "kind": "outdoor"
-      },
-      {
-        "x": 291,
-        "y": 271,
-        "w": 118,
-        "h": 26,
-        "title": "출입구",
-        "fullTitle": "출입구",
-        "kind": "util"
-      },
-      {
-        "x": 603,
-        "y": 271,
-        "w": 46,
-        "h": 54,
-        "title": "주출입구",
-        "fullTitle": "주출입구",
-        "kind": "room"
-      },
-      {
-        "x": 651,
-        "y": 271,
-        "w": 70,
-        "h": 54,
-        "title": "행정실",
-        "fullTitle": "행정실",
-        "kind": "office"
-      },
-      {
-        "x": 723,
-        "y": 271,
-        "w": 46,
-        "h": 26,
-        "title": "문서고",
-        "fullTitle": "문서고",
-        "kind": "room"
-      },
-      {
-        "x": 771,
-        "y": 271,
-        "w": 118,
-        "h": 54,
-        "title": "교장실",
-        "fullTitle": "교장실",
-        "kind": "office"
-      },
-      {
-        "x": 891,
-        "y": 271,
-        "w": 46,
-        "h": 54,
-        "title": "운영위",
-        "fullTitle": "운영위원회실",
-        "kind": "room"
-      },
-      {
-        "x": 939,
-        "y": 271,
-        "w": 94,
-        "h": 54,
-        "title": "보건실",
-        "fullTitle": "보건실",
-        "kind": "office"
-      },
-      {
-        "x": 1035,
-        "y": 271,
-        "w": 94,
-        "h": 54,
-        "title": "특수학급",
-        "fullTitle": "특수학급",
-        "kind": "room"
-      },
-      {
-        "x": 723,
-        "y": 299,
-        "w": 46,
-        "h": 26,
-        "title": "탕비실",
-        "fullTitle": "탕비실",
-        "kind": "room"
-      },
-      {
-        "x": 291,
-        "y": 327,
-        "w": 46,
-        "h": 26,
-        "title": "출입구",
-        "fullTitle": "출입구",
-        "kind": "util"
-      },
-      {
-        "x": 315,
-        "y": 355,
-        "w": 94,
-        "h": 26,
-        "title": "준비실",
-        "fullTitle": "준비실",
-        "kind": "room"
-      },
-      {
-        "x": 315,
-        "y": 383,
-        "w": 94,
-        "h": 110,
-        "title": "음악실",
-        "fullTitle": "음악실",
-        "kind": "room"
-      },
-      {
-        "x": 147,
-        "y": 411,
-        "w": 46,
-        "h": 26,
-        "title": "외부화",
-        "fullTitle": "외부화장실",
-        "kind": "util"
-      },
-      {
-        "x": 195,
-        "y": 411,
-        "w": 46,
-        "h": 26,
-        "title": "외부화",
-        "fullTitle": "외부화장실",
-        "kind": "util"
-      },
-      {
-        "x": 243,
-        "y": 411,
-        "w": 46,
-        "h": 54,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 147,
-        "y": 439,
-        "w": 46,
-        "h": 26,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 195,
-        "y": 439,
-        "w": 46,
-        "h": 26,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 579,
-        "y": 495,
-        "w": 574,
-        "h": 82,
-        "title": "운동장",
-        "fullTitle": "운 동 장",
-        "kind": "outdoor"
-      },
-      {
-        "x": 411,
-        "y": 523,
-        "w": 94,
-        "h": 54,
-        "title": "출입구",
-        "fullTitle": "출입구",
-        "kind": "util"
-      }
-    ],
-    "blocks": [
-      {
-        "ids": [
-          1
-        ],
-        "x": 28,
-        "y": 496,
-        "w": 260,
-        "h": 80,
-        "lines": [
-          "시퀀스 (연극부)"
-        ],
-        "roomTag": "시청각실",
-        "cat": "stage",
-        "isParents": false,
-        "multiTitle": ""
-      }
-    ]
-  },
-  "2": {
-    "label": "2F",
-    "viewBox": "0 0 1180 602",
-    "wings": [
-      {
-        "x": 22,
-        "y": 49,
-        "w": 272,
-        "h": 225
-      },
-      {
-        "x": 550,
-        "y": 80,
-        "w": 248,
-        "h": 132
-      },
-      {
-        "x": 262,
-        "y": 173,
-        "w": 896,
-        "h": 194
-      },
-      {
-        "x": 310,
-        "y": 328,
-        "w": 104,
-        "h": 256
-      },
-      {
-        "x": 22,
-        "y": 514,
-        "w": 296,
-        "h": 70
-      }
-    ],
-    "facilities": [
-      {
-        "x": 27,
-        "y": 54,
-        "w": 22,
-        "h": 29,
-        "title": "창고",
-        "fullTitle": "창고",
-        "kind": "room"
-      },
-      {
-        "x": 27,
-        "y": 85,
-        "w": 22,
-        "h": 29,
-        "title": "준비실",
-        "fullTitle": "준비실",
-        "kind": "room"
-      },
-      {
-        "x": 267,
-        "y": 85,
-        "w": 22,
-        "h": 29,
-        "title": "샤워실",
-        "fullTitle": "샤워실",
-        "kind": "room"
-      },
-      {
-        "x": 555,
-        "y": 85,
-        "w": 94,
-        "h": 29,
-        "title": "평가관리실",
-        "fullTitle": "평가관리실",
-        "kind": "room"
-      },
-      {
-        "x": 699,
-        "y": 85,
-        "w": 94,
-        "h": 29,
-        "title": "발간실",
-        "fullTitle": "발간실",
-        "kind": "room"
-      },
-      {
-        "x": 27,
-        "y": 116,
-        "w": 22,
-        "h": 91,
-        "title": "무대",
-        "fullTitle": "무대",
-        "kind": "room"
-      },
-      {
-        "x": 267,
-        "y": 116,
-        "w": 22,
-        "h": 29,
-        "title": "샤워실",
-        "fullTitle": "샤워실",
-        "kind": "room"
-      },
-      {
-        "x": 699,
-        "y": 116,
-        "w": 94,
-        "h": 91,
-        "title": "청운관",
-        "fullTitle": "청운관(자기주도학습실)",
-        "kind": "room"
-      },
-      {
-        "x": 267,
-        "y": 178,
-        "w": 46,
-        "h": 60,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 315,
-        "y": 178,
-        "w": 46,
-        "h": 60,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 363,
-        "y": 178,
-        "w": 46,
-        "h": 60,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 27,
-        "y": 209,
-        "w": 22,
-        "h": 29,
-        "title": "방송실",
-        "fullTitle": "방송실",
-        "kind": "room"
-      },
-      {
-        "x": 627,
-        "y": 209,
-        "w": 22,
-        "h": 29,
-        "title": "E/V",
-        "fullTitle": "E/V",
-        "kind": "util"
-      },
-      {
-        "x": 699,
-        "y": 209,
-        "w": 94,
-        "h": 29,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 915,
-        "y": 209,
-        "w": 46,
-        "h": 60,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 963,
-        "y": 209,
-        "w": 22,
-        "h": 60,
-        "title": "양치",
-        "fullTitle": "양치공간",
-        "kind": "util"
-      },
-      {
-        "x": 987,
-        "y": 209,
-        "w": 22,
-        "h": 60,
-        "title": "청소",
-        "fullTitle": "청소도구보관실",
-        "kind": "util"
-      },
-      {
-        "x": 1011,
-        "y": 209,
-        "w": 22,
-        "h": 60,
-        "title": "양치",
-        "fullTitle": "양치공간",
-        "kind": "util"
-      },
-      {
-        "x": 1035,
-        "y": 209,
-        "w": 46,
-        "h": 60,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 1107,
-        "y": 209,
-        "w": 46,
-        "h": 29,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 27,
-        "y": 240,
-        "w": 22,
-        "h": 29,
-        "title": "교사실",
-        "fullTitle": "교사실",
-        "kind": "room"
-      },
-      {
-        "x": 411,
-        "y": 240,
-        "w": 142,
-        "h": 60,
-        "title": "홈베이스",
-        "fullTitle": "홈베이스",
-        "kind": "room"
-      },
-      {
-        "x": 555,
-        "y": 302,
-        "w": 94,
-        "h": 60,
-        "title": "교무센터",
-        "fullTitle": "교무센터",
-        "kind": "office"
-      },
-      {
-        "x": 651,
-        "y": 302,
-        "w": 46,
-        "h": 29,
-        "title": "전산실",
-        "fullTitle": "전산실",
-        "kind": "room"
-      },
-      {
-        "x": 795,
-        "y": 302,
-        "w": 46,
-        "h": 60,
-        "title": "미래정보부",
-        "fullTitle": "미래정보부",
-        "kind": "office"
-      },
-      {
-        "x": 843,
-        "y": 302,
-        "w": 94,
-        "h": 60,
-        "title": "방과후교실",
-        "fullTitle": "방과후교실",
-        "kind": "room"
-      },
-      {
-        "x": 939,
-        "y": 302,
-        "w": 94,
-        "h": 60,
-        "title": "방과후교실",
-        "fullTitle": "방과후교실",
-        "kind": "room"
-      },
-      {
-        "x": 1035,
-        "y": 302,
-        "w": 46,
-        "h": 60,
-        "title": "휴게(여)",
-        "fullTitle": "교사휴게실(여)",
-        "kind": "room"
-      },
-      {
-        "x": 1083,
-        "y": 302,
-        "w": 46,
-        "h": 60,
-        "title": "휴게(남)",
-        "fullTitle": "교사휴게실(남)",
-        "kind": "room"
-      },
-      {
-        "x": 651,
-        "y": 333,
-        "w": 46,
-        "h": 29,
-        "title": "성적",
-        "fullTitle": "성적처리실",
-        "kind": "room"
-      },
-      {
-        "x": 147,
-        "y": 426,
-        "w": 46,
-        "h": 60,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 195,
-        "y": 426,
-        "w": 46,
-        "h": 60,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 243,
-        "y": 426,
-        "w": 46,
-        "h": 60,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 171,
-        "y": 519,
-        "w": 70,
-        "h": 60,
-        "title": "준비실",
-        "fullTitle": "준비실",
-        "kind": "room"
-      },
-      {
-        "x": 243,
-        "y": 519,
-        "w": 70,
-        "h": 29,
-        "title": "실내조경",
-        "fullTitle": "실내조경",
-        "kind": "room"
-      }
-    ],
-    "blocks": [
-      {
-        "ids": [
-          2,
-          3,
-          4
-        ],
-        "x": 52,
-        "y": 55,
-        "w": 212,
-        "h": 213,
-        "lines": [
-          "대강당 (운양관)",
-          "밴드부·러쉬온미·피에스"
-        ],
-        "roomTag": "3개 동아리",
-        "cat": "stage",
-        "isParents": false,
-        "multiTitle": "대강당 (운양관)"
-      },
-      {
-        "ids": [
-          5
-        ],
-        "x": 556,
-        "y": 117,
-        "w": 92,
-        "h": 89,
-        "lines": [
-          "베이킹",
-          "메이킹"
-        ],
-        "roomTag": "기술가정실",
-        "cat": "food",
-        "isParents": false,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          7
-        ],
-        "x": 700,
-        "y": 303,
-        "w": 92,
-        "h": 58,
-        "lines": [
-          "소나기"
-        ],
-        "roomTag": "방송실",
-        "cat": "horror",
-        "isParents": false,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          8
-        ],
-        "x": 316,
-        "y": 334,
-        "w": 92,
-        "h": 244,
-        "lines": [
-          "도서관",
-          "사람들"
-        ],
-        "roomTag": "도서관",
-        "cat": "romance",
-        "isParents": false,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          6
-        ],
-        "x": 28,
-        "y": 520,
-        "w": 140,
-        "h": 58,
-        "lines": [
-          "알고리즘"
-        ],
-        "roomTag": "컴퓨터실",
-        "cat": "game",
-        "isParents": false,
-        "multiTitle": ""
-      }
-    ]
-  },
-  "3": {
-    "label": "3F",
-    "viewBox": "0 0 1180 582",
-    "wings": [
-      {
-        "x": 550,
-        "y": 32,
-        "w": 248,
-        "h": 144
-      },
-      {
-        "x": 262,
-        "y": 168,
-        "w": 896,
-        "h": 178
-      },
-      {
-        "x": 310,
-        "y": 304,
-        "w": 104,
-        "h": 178
-      },
-      {
-        "x": 22,
-        "y": 474,
-        "w": 392,
-        "h": 76
-      }
-    ],
-    "facilities": [
-      {
-        "x": 555,
-        "y": 37,
-        "w": 94,
-        "h": 32,
-        "title": "준비실",
-        "fullTitle": "준비실",
-        "kind": "room"
-      },
-      {
-        "x": 699,
-        "y": 37,
-        "w": 94,
-        "h": 66,
-        "title": "1-4",
-        "fullTitle": "1-4",
-        "kind": "room"
-      },
-      {
-        "x": 555,
-        "y": 71,
-        "w": 94,
-        "h": 100,
-        "title": "교과학습실",
-        "fullTitle": "교과학습실",
-        "kind": "room"
-      },
-      {
-        "x": 267,
-        "y": 105,
-        "w": 46,
-        "h": 66,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 315,
-        "y": 105,
-        "w": 46,
-        "h": 66,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 363,
-        "y": 105,
-        "w": 46,
-        "h": 66,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 699,
-        "y": 105,
-        "w": 94,
-        "h": 66,
-        "title": "1-5",
-        "fullTitle": "1-5",
-        "kind": "room"
-      },
-      {
-        "x": 555,
-        "y": 173,
-        "w": 70,
-        "h": 32,
-        "title": "탈의실",
-        "fullTitle": "탈의실(남/여)",
-        "kind": "room"
-      },
-      {
-        "x": 627,
-        "y": 173,
-        "w": 22,
-        "h": 32,
-        "title": "E/V",
-        "fullTitle": "E/V",
-        "kind": "util"
-      },
-      {
-        "x": 699,
-        "y": 173,
-        "w": 94,
-        "h": 32,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 915,
-        "y": 173,
-        "w": 46,
-        "h": 66,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 963,
-        "y": 173,
-        "w": 22,
-        "h": 66,
-        "title": "양치",
-        "fullTitle": "양치공간",
-        "kind": "util"
-      },
-      {
-        "x": 987,
-        "y": 173,
-        "w": 22,
-        "h": 66,
-        "title": "청소",
-        "fullTitle": "청소도구보관실",
-        "kind": "util"
-      },
-      {
-        "x": 1011,
-        "y": 173,
-        "w": 22,
-        "h": 66,
-        "title": "양치",
-        "fullTitle": "양치공간",
-        "kind": "util"
-      },
-      {
-        "x": 1035,
-        "y": 173,
-        "w": 46,
-        "h": 66,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 1107,
-        "y": 173,
-        "w": 46,
-        "h": 32,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 555,
-        "y": 275,
-        "w": 94,
-        "h": 66,
-        "title": "1학년 교무실",
-        "fullTitle": "1학년 교무실",
-        "kind": "office"
-      },
-      {
-        "x": 1035,
-        "y": 275,
-        "w": 94,
-        "h": 66,
-        "title": "1-10",
-        "fullTitle": "1-10",
-        "kind": "room"
-      },
-      {
-        "x": 147,
-        "y": 377,
-        "w": 46,
-        "h": 66,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 195,
-        "y": 377,
-        "w": 46,
-        "h": 66,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 243,
-        "y": 377,
-        "w": 46,
-        "h": 66,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 315,
-        "y": 377,
-        "w": 94,
-        "h": 32,
-        "title": "3-9",
-        "fullTitle": "3-9",
-        "kind": "room"
-      },
-      {
-        "x": 315,
-        "y": 411,
-        "w": 94,
-        "h": 32,
-        "title": "상담실",
-        "fullTitle": "상담실",
-        "kind": "room"
-      },
-      {
-        "x": 27,
-        "y": 479,
-        "w": 94,
-        "h": 66,
-        "title": "3-6",
-        "fullTitle": "3-6",
-        "kind": "room"
-      },
-      {
-        "x": 123,
-        "y": 479,
-        "w": 94,
-        "h": 66,
-        "title": "3-7",
-        "fullTitle": "3-7",
-        "kind": "room"
-      },
-      {
-        "x": 219,
-        "y": 479,
-        "w": 94,
-        "h": 66,
-        "title": "3-8",
-        "fullTitle": "3-8",
-        "kind": "room"
-      },
-      {
-        "x": 315,
-        "y": 479,
-        "w": 94,
-        "h": 66,
-        "title": "인문·예체·진로",
-        "fullTitle": "인문사회부/예체능복지부/진로진학상담부",
-        "kind": "office"
-      }
-    ],
-    "blocks": [
-      {
-        "ids": [],
-        "x": 412,
-        "y": 208,
-        "w": 140,
-        "h": 64,
-        "lines": [
-          "학부모회 체험관",
-          "(인생네컷·키링)"
-        ],
-        "roomTag": "홈베이스·심사제외",
-        "cat": "parents",
-        "isParents": true,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          9
-        ],
-        "x": 652,
-        "y": 276,
-        "w": 92,
-        "h": 64,
-        "lines": [
-          "마케팅 허브"
-        ],
-        "roomTag": "1-6",
-        "cat": "horror",
-        "isParents": false,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          10
-        ],
-        "x": 748,
-        "y": 276,
-        "w": 188,
-        "h": 64,
-        "lines": [
-          "다각도 (추리 방탈출)"
-        ],
-        "roomTag": "1-7 · 1-8",
-        "cat": "horror",
-        "isParents": false,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          11
-        ],
-        "x": 940,
-        "y": 276,
-        "w": 92,
-        "h": 64,
-        "lines": [
-          "아트시그널"
-        ],
-        "roomTag": "1-9",
-        "cat": "food",
-        "isParents": false,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          12
-        ],
-        "x": 316,
-        "y": 310,
-        "w": 92,
-        "h": 64,
-        "lines": [
-          "유아트"
-        ],
-        "roomTag": "3-10",
-        "cat": "horror",
-        "isParents": false,
-        "multiTitle": ""
-      }
-    ]
-  },
-  "4": {
-    "label": "4F",
-    "viewBox": "0 0 1180 582",
-    "wings": [
-      {
-        "x": 550,
-        "y": 66,
-        "w": 248,
-        "h": 110
-      },
-      {
-        "x": 262,
-        "y": 168,
-        "w": 896,
-        "h": 178
-      },
-      {
-        "x": 310,
-        "y": 304,
-        "w": 104,
-        "h": 178
-      },
-      {
-        "x": 22,
-        "y": 474,
-        "w": 392,
-        "h": 76
-      }
-    ],
-    "facilities": [
-      {
-        "x": 267,
-        "y": 105,
-        "w": 46,
-        "h": 66,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 315,
-        "y": 105,
-        "w": 46,
-        "h": 66,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 363,
-        "y": 105,
-        "w": 46,
-        "h": 66,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 555,
-        "y": 173,
-        "w": 70,
-        "h": 32,
-        "title": "탈의실",
-        "fullTitle": "탈의실(남/여)",
-        "kind": "room"
-      },
-      {
-        "x": 627,
-        "y": 173,
-        "w": 22,
-        "h": 32,
-        "title": "E/V",
-        "fullTitle": "E/V",
-        "kind": "util"
-      },
-      {
-        "x": 699,
-        "y": 173,
-        "w": 94,
-        "h": 32,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 915,
-        "y": 173,
-        "w": 46,
-        "h": 66,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 963,
-        "y": 173,
-        "w": 22,
-        "h": 66,
-        "title": "양치",
-        "fullTitle": "양치공간",
-        "kind": "util"
-      },
-      {
-        "x": 987,
-        "y": 173,
-        "w": 22,
-        "h": 66,
-        "title": "청소",
-        "fullTitle": "청소도구보관실",
-        "kind": "util"
-      },
-      {
-        "x": 1011,
-        "y": 173,
-        "w": 22,
-        "h": 66,
-        "title": "양치",
-        "fullTitle": "양치공간",
-        "kind": "util"
-      },
-      {
-        "x": 1035,
-        "y": 173,
-        "w": 46,
-        "h": 66,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 1107,
-        "y": 173,
-        "w": 46,
-        "h": 32,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 411,
-        "y": 207,
-        "w": 142,
-        "h": 66,
-        "title": "홈베이스",
-        "fullTitle": "홈베이스",
-        "kind": "room"
-      },
-      {
-        "x": 555,
-        "y": 275,
-        "w": 94,
-        "h": 66,
-        "title": "학생자치·과학",
-        "fullTitle": "학생자치부/자연과학부",
-        "kind": "office"
-      },
-      {
-        "x": 891,
-        "y": 275,
-        "w": 46,
-        "h": 66,
-        "title": "준비실",
-        "fullTitle": "준비실",
-        "kind": "room"
-      },
-      {
-        "x": 1083,
-        "y": 275,
-        "w": 46,
-        "h": 66,
-        "title": "준비실",
-        "fullTitle": "준비실",
-        "kind": "room"
-      },
-      {
-        "x": 315,
-        "y": 309,
-        "w": 94,
-        "h": 32,
-        "title": "3-5",
-        "fullTitle": "3-5",
-        "kind": "room"
-      },
-      {
-        "x": 315,
-        "y": 343,
-        "w": 94,
-        "h": 66,
-        "title": "3-4",
-        "fullTitle": "3-4",
-        "kind": "room"
-      },
-      {
-        "x": 147,
-        "y": 377,
-        "w": 46,
-        "h": 66,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 195,
-        "y": 377,
-        "w": 46,
-        "h": 66,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 243,
-        "y": 377,
-        "w": 46,
-        "h": 66,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 315,
-        "y": 411,
-        "w": 94,
-        "h": 32,
-        "title": "상담실",
-        "fullTitle": "상담실",
-        "kind": "room"
-      },
-      {
-        "x": 27,
-        "y": 479,
-        "w": 94,
-        "h": 66,
-        "title": "3-1",
-        "fullTitle": "3-1",
-        "kind": "room"
-      },
-      {
-        "x": 123,
-        "y": 479,
-        "w": 94,
-        "h": 66,
-        "title": "3-2",
-        "fullTitle": "3-2",
-        "kind": "room"
-      },
-      {
-        "x": 219,
-        "y": 479,
-        "w": 94,
-        "h": 66,
-        "title": "3-3",
-        "fullTitle": "3-3",
-        "kind": "room"
-      },
-      {
-        "x": 315,
-        "y": 479,
-        "w": 94,
-        "h": 66,
-        "title": "3학년 교무실",
-        "fullTitle": "3학년 교무실",
-        "kind": "office"
-      }
-    ],
-    "blocks": [
-      {
-        "ids": [
-          13
-        ],
-        "x": 556,
-        "y": 72,
-        "w": 92,
-        "h": 98,
-        "lines": [
-          "아스클"
-        ],
-        "roomTag": "화학실",
-        "cat": "science",
-        "isParents": false,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          14
-        ],
-        "x": 700,
-        "y": 72,
-        "w": 92,
-        "h": 98,
-        "lines": [
-          "화생방"
-        ],
-        "roomTag": "생물실",
-        "cat": "science",
-        "isParents": false,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          17
-        ],
-        "x": 652,
-        "y": 276,
-        "w": 92,
-        "h": 64,
-        "lines": [
-          "소비의 정석"
-        ],
-        "roomTag": "1-3",
-        "cat": "food",
-        "isParents": false,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          15
-        ],
-        "x": 748,
-        "y": 276,
-        "w": 140,
-        "h": 64,
-        "lines": [
-          "스파크"
-        ],
-        "roomTag": "물리실",
-        "cat": "science",
-        "isParents": false,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          16
-        ],
-        "x": 940,
-        "y": 276,
-        "w": 140,
-        "h": 64,
-        "lines": [
-          "멘날바"
-        ],
-        "roomTag": "지구과학실",
-        "cat": "science",
-        "isParents": false,
-        "multiTitle": ""
-      }
-    ]
-  },
-  "5": {
-    "label": "5F",
-    "viewBox": "0 0 1180 609",
-    "wings": [
-      {
-        "x": 550,
-        "y": 53,
-        "w": 248,
-        "h": 173
-      },
-      {
-        "x": 262,
-        "y": 218,
-        "w": 896,
-        "h": 173
-      },
-      {
-        "x": 310,
-        "y": 284,
-        "w": 104,
-        "h": 239
-      },
-      {
-        "x": 22,
-        "y": 515,
-        "w": 392,
-        "h": 74
-      }
-    ],
-    "facilities": [
-      {
-        "x": 555,
-        "y": 58,
-        "w": 94,
-        "h": 31,
-        "title": "준비실",
-        "fullTitle": "준비실",
-        "kind": "room"
-      },
-      {
-        "x": 555,
-        "y": 91,
-        "w": 94,
-        "h": 130,
-        "title": "미술실",
-        "fullTitle": "미술실",
-        "kind": "room"
-      },
-      {
-        "x": 267,
-        "y": 223,
-        "w": 46,
-        "h": 64,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 315,
-        "y": 223,
-        "w": 46,
-        "h": 64,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 363,
-        "y": 223,
-        "w": 46,
-        "h": 64,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 555,
-        "y": 223,
-        "w": 70,
-        "h": 64,
-        "title": "wee클래스",
-        "fullTitle": "wee클래스",
-        "kind": "room"
-      },
-      {
-        "x": 627,
-        "y": 223,
-        "w": 22,
-        "h": 31,
-        "title": "E/V",
-        "fullTitle": "E/V",
-        "kind": "util"
-      },
-      {
-        "x": 699,
-        "y": 223,
-        "w": 94,
-        "h": 31,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 915,
-        "y": 223,
-        "w": 46,
-        "h": 64,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 963,
-        "y": 223,
-        "w": 22,
-        "h": 64,
-        "title": "양치",
-        "fullTitle": "양치공간",
-        "kind": "util"
-      },
-      {
-        "x": 987,
-        "y": 223,
-        "w": 22,
-        "h": 64,
-        "title": "청소",
-        "fullTitle": "청소도구보관실",
-        "kind": "util"
-      },
-      {
-        "x": 1011,
-        "y": 223,
-        "w": 22,
-        "h": 64,
-        "title": "양치",
-        "fullTitle": "양치공간",
-        "kind": "util"
-      },
-      {
-        "x": 1035,
-        "y": 223,
-        "w": 46,
-        "h": 64,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 1107,
-        "y": 223,
-        "w": 46,
-        "h": 31,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 555,
-        "y": 322,
-        "w": 94,
-        "h": 64,
-        "title": "교육과정·연구",
-        "fullTitle": "교육과정부 · 교육연구부",
-        "kind": "office"
-      },
-      {
-        "x": 147,
-        "y": 421,
-        "w": 46,
-        "h": 64,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 195,
-        "y": 421,
-        "w": 46,
-        "h": 64,
-        "title": "화",
-        "fullTitle": "화장실",
-        "kind": "util"
-      },
-      {
-        "x": 243,
-        "y": 421,
-        "w": 46,
-        "h": 64,
-        "title": "계단",
-        "fullTitle": "계단",
-        "kind": "util"
-      },
-      {
-        "x": 315,
-        "y": 454,
-        "w": 94,
-        "h": 31,
-        "title": "상담실",
-        "fullTitle": "상담실",
-        "kind": "room"
-      },
-      {
-        "x": 315,
-        "y": 520,
-        "w": 94,
-        "h": 64,
-        "title": "2학년 교무실",
-        "fullTitle": "2학년 교무실",
-        "kind": "office"
-      }
-    ],
-    "blocks": [
-      {
-        "ids": [
-          18
-        ],
-        "x": 700,
-        "y": 59,
-        "w": 92,
-        "h": 161,
-        "lines": [
-          "경제·경영",
-          "위키"
-        ],
-        "roomTag": "1-1 · 1-2",
-        "cat": "romance",
-        "isParents": false,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          21
-        ],
-        "x": 316,
-        "y": 323,
-        "w": 92,
-        "h": 62,
-        "lines": [
-          "프리즘"
-        ],
-        "roomTag": "2-5",
-        "cat": "science",
-        "isParents": false,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          22
-        ],
-        "x": 652,
-        "y": 323,
-        "w": 92,
-        "h": 62,
-        "lines": [
-          "또래상담부"
-        ],
-        "roomTag": "2-6",
-        "cat": "romance",
-        "isParents": false,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          23
-        ],
-        "x": 748,
-        "y": 323,
-        "w": 92,
-        "h": 62,
-        "lines": [
-          "스카이"
-        ],
-        "roomTag": "2-7",
-        "cat": "science",
-        "isParents": false,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          24
-        ],
-        "x": 844,
-        "y": 323,
-        "w": 188,
-        "h": 62,
-        "lines": [
-          "교집합 (퀴즈쇼)"
-        ],
-        "roomTag": "2-8 · 2-9",
-        "cat": "game",
-        "isParents": false,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          25
-        ],
-        "x": 1036,
-        "y": 323,
-        "w": 92,
-        "h": 62,
-        "lines": [
-          "아뜰리에"
-        ],
-        "roomTag": "2-10",
-        "cat": "food",
-        "isParents": false,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          20
-        ],
-        "x": 316,
-        "y": 389,
-        "w": 92,
-        "h": 62,
-        "lines": [
-          "소프라테스"
-        ],
-        "roomTag": "2-4",
-        "cat": "game",
-        "isParents": false,
-        "multiTitle": ""
-      },
-      {
-        "ids": [
-          19
-        ],
-        "x": 28,
-        "y": 521,
-        "w": 284,
-        "h": 62,
-        "lines": [
-          "애그부 (전시·쿠키·캐리커쳐)"
-        ],
-        "roomTag": "2-1 · 2-2 · 2-3",
-        "cat": "food",
-        "isParents": false,
-        "multiTitle": ""
-      }
-    ]
-  }
-};
+    const BOOTHS = [{"id": 1, "name": "시퀀스", "topic": "영화 〈일주일간 친구〉 각색 연극 공연", "official_type": "공연형", "cat": "🎸 무대찢는 공연·시네마", "cat_id": "stage", "emoji": "🎭", "room": "시청각실 (1층)", "floor": 1, "teacher": "임채영, 주혜리", "leader": "부장 강** · 차장 심**", "members": "26명", "status": "확정", "desc": "기억이 일주일마다 리셋되는 특별한 우정 이야기! 영화 〈일주일간 친구〉를 운양고 학생들의 시선으로 각색해 무대에 올리는 30분 감동 연극 공연.", "timetable": "• 1회차: 09:40 ~ 10:10 (30분, 1층 시청각실)<br>• 2회차: 11:00 ~ 11:30 (30분, 1층 시청각실)<br>※ 공연 시작 5분 전까지 1층 시청각실 입장 권장", "timetable_lines": ["• 1회차: 09:40 ~ 10:10 (30분, 1층 시청각실)", "• 2회차: 11:00 ~ 11:30 (30분, 1층 시청각실)", "※ 공연 시작 5분 전까지 1층 시청각실 입장 권장"], "cat_clean": "무대찢는 공연·시네마"}, {"id": 2, "name": "밴드부 (UY)", "topic": "청운제 UY 공연", "official_type": "공연형", "cat": "🎸 무대찢는 공연·시네마", "cat_id": "stage", "emoji": "🎸", "room": "대강당 (운양관)", "floor": 2, "teacher": "안효주, 안태일", "leader": "부장 정** · 차장 심**", "members": "11명", "status": "확정", "desc": "가슴을 울리는 드럼 비트와 화려한 일렉기타 사운드! 동아리 친구들과 땀 흘려 일궈낸 운양고 대표 밴드부 UY의 폭발적인 대강당 라이브 콘서트.", "timetable": "• 1부 라이브 본공연: 10:45 ~ 11:30 (45분, 2층 대강당)<br>• 2부 앵콜 라이브: 11:45 ~ 12:10 (25분, 2층 대강당)", "timetable_lines": ["• 1부 라이브 본공연: 10:45 ~ 11:30 (45분, 2층 대강당)", "• 2부 앵콜 라이브: 11:45 ~ 12:10 (25분, 2층 대강당)"], "cat_clean": "무대찢는 공연·시네마"}, {"id": 3, "name": "러쉬온미", "topic": "청운제 K-POP 댄스 공연", "official_type": "공연형", "cat": "🎸 무대찢는 공연·시네마", "cat_id": "stage", "emoji": "💃", "room": "대강당 (운양관)", "floor": 2, "teacher": "박윤주", "leader": "부장 손** · 차장 박**", "members": "14명", "status": "확정", "desc": "1년간 갈고닦은 칼군무와 강렬한 팀워크! 최신 K-POP과 힙합 트렌드를 담아 열정과 개성을 폭발시키는 운양고 댄스부 러쉬온미의 청운제 스페셜 무대.", "timetable": "• 1부 무대: 10:10 ~ 10:30 (약 15~20분, 2층 대강당)<br>• 2부 앵콜 무대: 11:45 ~ 12:05 (약 15~20분, 2층 대강당)", "timetable_lines": ["• 1부 무대: 10:10 ~ 10:30 (약 15~20분, 2층 대강당)", "• 2부 앵콜 무대: 11:45 ~ 12:05 (약 15~20분, 2층 대강당)"], "cat_clean": "무대찢는 공연·시네마"}, {"id": 4, "name": "피에스 (P.S)", "topic": "체대입시부를 이겨라!!", "official_type": "체육활동형", "cat": "⚡ 도파민폭발 게임·배틀", "cat_id": "game", "emoji": "🏃", "room": "대강당 (운양관)", "floor": 2, "teacher": "홍철승", "leader": "부장 성** · 차장 최**", "members": "19명", "status": "확정", "desc": "체대입시부의 자존심을 건 한판 승부! 순발력 게임, 운동 대결, 런닝맨 방울 레이스, 최강 악력 측정 챌린지로 다양한 체육활동을 직접 체험해 보세요!", "timetable": "• 대강당 피지컬 챌린지 상시 운영 (09:10 ~ 12:10)<br>• 매시 정각 '악력왕 & 런닝맨 보스전' 이벤트 진행", "timetable_lines": ["• 대강당 피지컬 챌린지 상시 운영 (09:10 ~ 12:10)", "• 매시 정각 '악력왕 & 런닝맨 보스전' 이벤트 진행"], "cat_clean": "도파민폭발 게임·배틀"}, {"id": 5, "name": "베이킹 메이킹", "topic": "코코아밤 만들기 및 데코레이션", "official_type": "체험/실습형", "cat": "🎨 슬라임·쿠키·DIY공방", "cat_id": "food", "emoji": "🍫", "room": "기술가정실 (2층)", "floor": 2, "teacher": "이소희", "leader": "부장 신** · 차장 신**", "members": "15명", "status": "확정", "desc": "불이나 오븐 없이도 쉽고 즐겁게! 동글동글 초콜릿 구 안에 마시멜로와 코코아 파우더를 채우고 디저트 데코까지 직접 꾸미는 달콤 코코아밤 베이킹 공방.", "timetable": "• 상시 운영 (A/B팀 교대)", "timetable_lines": ["• 상시 운영 (A/B팀 교대)"], "cat_clean": "슬라임·쿠키·DIY공방"}, {"id": 6, "name": "알고리즘", "topic": "디지털 방탈출 & 자체 제작 게임 3종", "official_type": "체험/실습형", "cat": "⚡ 도파민폭발 게임·배틀", "cat_id": "game", "emoji": "💻", "room": "정보실 · 컴퓨터실 (2층)", "floor": 2, "teacher": "정선옥", "leader": "부장 윤** · 차장 홍**", "members": "20명", "status": "확정", "desc": "동아리 부원들이 직접 코딩하고 개발한 게임을 플레이하라! 디지털 방탈출과 코딩 게임 체험 후 즉석카메라 폴라로이드 기념사진 촬영까지.", "timetable": "• 상시 운영 (2층 정보실 PC 가동)", "timetable_lines": ["• 상시 운영 (2층 정보실 PC 가동)"], "cat_clean": "도파민폭발 게임·배틀"}, {"id": 7, "name": "소나기 (방송부)", "topic": "음향·조명 미션형 방탈출 (숨겨진 부적 찾기)", "official_type": "방탈출/추리형", "cat": "👻 등골오싹 방탈출·호러", "cat_id": "horror", "emoji": "📻", "room": "방송실 · 방송실 앞 (2층)", "floor": 2, "teacher": "정원양", "leader": "부장 황** · 차장 곽**", "members": "18명", "status": "확정", "desc": "방송부의 음향·조명 연출과 시나리오가 결합된 3분 타임어택 방탈출! 제한 시간 안에 붉은 부적을 모두 찾아 탈출에 성공하면 달콤한 선물이 기다립니다.", "timetable": "• 제한시간 3분 스피드 방탈출 (방송실 및 방송실 앞 상시 순환)", "timetable_lines": ["• 제한시간 3분 스피드 방탈출 (방송실 및 방송실 앞 상시 순환)"], "cat_clean": "등골오싹 방탈출·호러"}, {"id": 8, "name": "도서관 사람들", "topic": "감성 북카페 (장미조화 · 비밀편지 · 슈링클 키링)", "official_type": "체험/실습형", "cat": "💖 감성포토·북카페·힐링", "cat_id": "romance", "emoji": "📚", "room": "도서관 모둠학습실 (2층)", "floor": 2, "teacher": "신보아", "leader": "부장 유** · 차장 이**", "members": "13명", "status": "확정", "desc": "독서와 다채로운 공예가 만나는 힐링 공간! 책 속 구절 뽑기와 도서 추천 릴레이, 미니 편지지 작성 및 나만의 슈링클 책갈피·키링 만들기 체험.", "timetable": "• 상시 운영 (2층 도서관 모둠학습실)", "timetable_lines": ["• 상시 운영 (2층 도서관 모둠학습실)"], "cat_clean": "감성포토·북카페·힐링"}, {"id": 9, "name": "마케팅 허브", "topic": "트랩 미션 체험 & 스릴 어트랙션", "official_type": "방탈출/추리형", "cat": "👻 등골오싹 방탈출·호러", "cat_id": "horror", "emoji": "🕵️", "room": "1-6 (3층)", "floor": 3, "teacher": "신동빈, 김진아", "leader": "부장 남** · 차장 이**", "members": "25명", "status": "확정", "desc": "검은 장막과 출입 금지 테이프가 감싼 1-6반 비밀 구역! 자체 제작 트랩 미션을 통과하며 순위를 겨루고 인증 포토존까지 즐기는 스릴 체험.", "timetable": "• 회차당 약 5~8분 순환 운영", "timetable_lines": ["• 회차당 약 5~8분 순환 운영"], "cat_clean": "등골오싹 방탈출·호러"}, {"id": 10, "name": "다각도", "topic": "폐교 배경 학교폭력 추리 방탈출", "official_type": "방탈출/추리형", "cat": "👻 등골오싹 방탈출·호러", "cat_id": "horror", "emoji": "🔐", "room": "1-7 · 1-8 (3층)", "floor": 3, "teacher": "김민희, 진보경", "leader": "부장 정** · 차장 이**", "members": "36명", "status": "확정", "desc": "교실 2칸을 연결한 초대형 수사 세트! 폐교를 배경으로 학교폭력 피해와 상처의 진실을 붉은 조명과 형광 단서 속에 추적하는 몰입형 방탈출.", "timetable": "• 회차당 약 15분 소요 (팀 단위 순환 입장)", "timetable_lines": ["• 회차당 약 15분 소요 (팀 단위 순환 입장)"], "cat_clean": "등골오싹 방탈출·호러"}, {"id": 11, "name": "아트시그널", "topic": "크리스마스 DIY 카페 (슬라임·말랑이·캐리커쳐)", "official_type": "문화예술형", "cat": "🎨 슬라임·쿠키·DIY공방", "cat_id": "food", "emoji": "🎄", "room": "1-9 (3층)", "floor": 3, "teacher": "안채옥, 오수정", "leader": "부장 이** · 차장 이**", "members": "34명", "status": "확정", "desc": "전구 트리와 산타 모자가 가득한 크리스마스 공방! 눈꽃 슬라임 & 말랑이 제작부터 금손 부원들의 캐리커쳐, 페이스페인팅까지 한자리에서 체험.", "timetable": "• 상시 운영 (코너별 동시 체험)", "timetable_lines": ["• 상시 운영 (코너별 동시 체험)"], "cat_clean": "슬라임·쿠키·DIY공방"}, {"id": 12, "name": "유아트", "topic": "오싹오싹 귀신까페 & 실종자 찾기 미션", "official_type": "방탈출/추리형", "cat": "👻 등골오싹 방탈출·호러", "cat_id": "horror", "emoji": "👻", "room": "3-10 (3층)", "floor": 3, "teacher": "홍정화, 이민희", "leader": "부장 권** · 차장 강**", "members": "23명", "status": "확정", "desc": "미술동아리의 홍보·의상·공간·캐릭터 역량을 총동원한 독창적 호러 테마! 귀신 마스코트가 서빙하는 오싹 귀신까페에서 달콤 간식과 미션을 함께 즐기세요.", "timetable": "• 상시 순환 운영 (3학년 10반)", "timetable_lines": ["• 상시 순환 운영 (3학년 10반)"], "cat_clean": "등골오싹 방탈출·호러"}, {"id": 13, "name": "아스클", "topic": "손 끝으로 만나는 생명과학 (화석·DNA키링·탱탱볼)", "official_type": "체험/실습형", "cat": "🧪 신기방기 과학·융합실험", "cat_id": "science", "emoji": "🧪", "room": "화학실 (4층)", "floor": 4, "teacher": "김정현, 최화선", "leader": "부장 이** · 차장 최**", "members": "30명", "status": "확정", "desc": "생명과학 및 의학의 핵심인 연대 측정 화석과 유전자 DNA 키링을 직접 제작하고 온도변화 탱탱볼 원리를 즐겁게 탐구하는 보건·의학 체험 부스.", "timetable": "• 상시 운영 (4층 화학실)", "timetable_lines": ["• 상시 운영 (4층 화학실)"], "cat_clean": "신기방기 과학·융합실험"}, {"id": 14, "name": "화생방", "topic": "화학적 원리를 활용한 천연 비누 및 립밤 제작", "official_type": "체험/실습형", "cat": "🧪 신기방기 과학·융합실험", "cat_id": "science", "emoji": "🧼", "room": "생물실 · 생명실 (4층)", "floor": 4, "teacher": "이재권, 이이라", "leader": "부장 정** · 차장 윤**", "members": "32명", "status": "확정", "desc": "일상에서 쓰는 비누와 립밤 속 비누화·상태 변화 원리를 직접 실험! 천연 오일과 왁스를 녹여 나만의 촉촉한 수제 비누·립밤을 만들어 가는 실생활 과학 공방.", "timetable": "• 상시 운영 (도입 10분 / 제작 70분 순환)", "timetable_lines": ["• 상시 운영 (도입 10분 / 제작 70분 순환)"], "cat_clean": "신기방기 과학·융합실험"}, {"id": 15, "name": "스파크", "topic": "물리를 이용한 롤러코스터 (역학적 에너지 체험)", "official_type": "체험/실습형", "cat": "🧪 신기방기 과학·융합실험", "cat_id": "science", "emoji": "⚡", "room": "물리실 (4층)", "floor": 4, "teacher": "전유진, 손만주", "leader": "부장 박** · 차장 주**", "members": "32명", "status": "확정", "desc": "역학적 에너지 보존 법칙과 위치에너지·운동에너지 전환 원리를 눈으로 확인! 직접 레일을 따라 구르는 MDF 롤러코스터를 체험하고 퀴즈에 도전하세요.", "timetable": "• 상시 운영 (4층 물리실)", "timetable_lines": ["• 상시 운영 (4층 물리실)"], "cat_clean": "신기방기 과학·융합실험"}, {"id": 16, "name": "멘날바", "topic": "쥬라기 월드 (공룡알 왁스볼 · 비즈화석 · 향수)", "official_type": "체험/실습형", "cat": "🧪 신기방기 과학·융합실험", "cat_id": "science", "emoji": "🦖", "room": "지구과학실 (4층)", "floor": 4, "teacher": "김희규, 조자경", "leader": "부장 박** · 차장 선**", "members": "38명", "status": "확정", "desc": "공룡 탈과 함께하는 지질 탐험! 공룡알 모양 비즈왁스 왁스볼 만들기, 지층 화석 발굴 팔찌 공예, 화학적 결합 원리를 활용한 나만의 향수 블렌딩 체험.", "timetable": "• 상시 운영 (4층 지구과학실)", "timetable_lines": ["• 상시 운영 (4층 지구과학실)"], "cat_clean": "신기방기 과학·융합실험"}, {"id": 17, "name": "소비의 정석", "topic": "나만의 슬라임 만들기 (합리적 소비·선택 체험)", "official_type": "체험/실습형", "cat": "🎨 슬라임·쿠키·DIY공방", "cat_id": "food", "emoji": "🫧", "room": "1-3 (4층)", "floor": 4, "teacher": "장용훈, 이정훈", "leader": "부장 범** · 차장 유**", "members": "27명", "status": "확정", "desc": "소비자의 취향과 합리적 선택의 기준을 경험하는 DIY 체험! 블루베리·바닐라·메론 등 다채로운 향료와 스팽글·크런치 파츠로 나만의 슬라임을 설계해 보세요.", "timetable": "• 상시 운영 (4층 1-3 교실)", "timetable_lines": ["• 상시 운영 (4층 1-3 교실)"], "cat_clean": "슬라임·쿠키·DIY공방"}, {"id": 18, "name": "경제·경영 위키", "topic": "경제 팝업카페 & 크리스마스 포토카페", "official_type": "체험/실습형", "cat": "💖 감성포토·북카페·힐링", "cat_id": "romance", "emoji": "☕", "room": "1-1 · 1-2 (5층)", "floor": 5, "teacher": "이효은, 김수진", "leader": "부장 황** · 차장 서**", "members": "40명", "status": "확정", "desc": "[1-1 팝업카페] 경영·경제 퀴즈, 죄수의 딜레마·윷놀이 게임 포인트로 음료와 디저트 쿠폰 교환! [1-2 포토카페] 크리스마스 감성 콘셉트 포토존 운영.", "timetable": "• 상시 운영 (1-1반 경제카페 / 1-2반 크리스마스 포토카페)", "timetable_lines": ["• 상시 운영 (1-1반 경제카페 / 1-2반 크리스마스 포토카페)"], "cat_clean": "감성포토·북카페·힐링"}, {"id": 19, "name": "애그부", "topic": "애니·게임·만화 전시회 & 쿠키·캐리커쳐 부스", "official_type": "문화예술형", "cat": "🎨 슬라임·쿠키·DIY공방", "cat_id": "food", "emoji": "🍪", "room": "2-1 · 2-2 · 2-3 (5층)", "floor": 5, "teacher": "이혜림, 김유은, 이성희", "leader": "부장 최** · 차장 김**", "members": "43명", "status": "확정", "desc": "교실 3개를 잇는 초대형 애니메이션 페스티벌! 부원 창작 일러스트 작품 전시회(2-1), 초코펜으로 그리는 캐릭터 쿠키 & 개성 만점 캐리커쳐 부스(2-2·2-3).", "timetable": "• 상시 운영 (5층 2-1~2-3 동시 오픈)", "timetable_lines": ["• 상시 운영 (5층 2-1~2-3 동시 오픈)"], "cat_clean": "슬라임·쿠키·DIY공방"}, {"id": 20, "name": "소프라테스", "topic": "세계국기 맞히기, 레이싱 게임 & 사격 챌린지", "official_type": "체험/실습형", "cat": "⚡ 도파민폭발 게임·배틀", "cat_id": "game", "emoji": "🎯", "room": "2-4 (5층)", "floor": 5, "teacher": "유지원, 김영재", "leader": "부장 조** · 차장 박**", "members": "39명", "status": "확정", "desc": "사회와 문화 속 세계의 매력을 게임으로 즐기자! 스릴 넘치는 세계 국기 맞히기 플래시 퀴즈, 레이싱 게임 및 사격 표적 챌린지까지 3종 배틀 체험.", "timetable": "• 상시 운영 (5층 2-4 교실)", "timetable_lines": ["• 상시 운영 (5층 2-4 교실)"], "cat_clean": "도파민폭발 게임·배틀"}, {"id": 21, "name": "프리즘", "topic": "일상 속 과학·수학 융합체험 (탱탱볼·자외선팔찌·쿠키)", "official_type": "체험/실습형", "cat": "🧪 신기방기 과학·융합실험", "cat_id": "science", "emoji": "🔮", "room": "2-5 (5층)", "floor": 5, "teacher": "김은선", "leader": "부장 김** · 차장 김**", "members": "17명", "status": "확정", "desc": "과학과 수학 원리를 쉽고 재미있게! 빛에 반응하는 자외선 비즈 팔찌, 탱탱볼 만들기, 비즈 공예와 퀴즈 상품이 가득한 융합탐구 체험관.", "timetable": "• 상시 운영 (5층 2-5 교실)", "timetable_lines": ["• 상시 운영 (5층 2-5 교실)"], "cat_clean": "신기방기 과학·융합실험"}, {"id": 22, "name": "또래상담부", "topic": "크리스마스 포토부스 & 소원트리", "official_type": "문화예술형", "cat": "💖 감성포토·북카페·힐링", "cat_id": "romance", "emoji": "🎄", "room": "2-6 (5층)", "floor": 5, "teacher": "정희진", "leader": "부장 방** · 차장 정**", "members": "12명", "status": "확정", "desc": "또래상담부와 함께하는 따뜻한 연말 추억! 크리스마스 벽트리와 전구 배경 앞에서 친구들과 인생 사진을 남기고 소원트리에 응원의 메시지를 걸어보세요.", "timetable": "• 상시 운영 (5층 2-6 교실)", "timetable_lines": ["• 상시 운영 (5층 2-6 교실)"], "cat_clean": "감성포토·북카페·힐링"}, {"id": 23, "name": "스카이", "topic": "물리역학 롤러코스터", "official_type": "체험/실습형", "cat": "🧪 신기방기 과학·융합실험", "cat_id": "science", "emoji": "🎢", "room": "2-7 (5층)", "floor": 5, "teacher": "이영탁", "leader": "부장 신** · 차장 박**", "members": "17명", "status": "확정", "desc": "물리역학을 활용한 직접 설계 롤러코스터 체험! 2층 교실 공간을 입체적으로 활용한 대형 트랙을 따라 중력과 구심력의 짜릿한 작용·반작용을 탐구합니다.", "timetable": "• 상시 운영 (5층 2-7 교실)", "timetable_lines": ["• 상시 운영 (5층 2-7 교실)"], "cat_clean": "신기방기 과학·융합실험"}, {"id": 24, "name": "교집합", "topic": "도전! 교집합 퀴즈쇼", "official_type": "체험/실습형", "cat": "⚡ 도파민폭발 게임·배틀", "cat_id": "game", "emoji": "🏆", "room": "2-8 · 2-9 (5층)", "floor": 5, "teacher": "서성미, 장현정", "leader": "부장 박** · 차장 김**", "members": "34명", "status": "확정", "desc": "스탠리 텀블러, 닥터자르트 핸드크림, 바디미스트 등 초호화 상품이 걸린 교실 2칸 연결 대형 퀴즈쇼! 상식·초성·노래 맞히기 등 참여형 협동 게임.", "timetable": "• 회차별 퀴즈쇼 상시 진행 (5층 2-8 · 2-9)", "timetable_lines": ["• 회차별 퀴즈쇼 상시 진행 (5층 2-8 · 2-9)"], "cat_clean": "도파민폭발 게임·배틀"}, {"id": 25, "name": "아뜰리에", "topic": "나만의 컬러 슬라임 만들기", "official_type": "체험/실습형", "cat": "🎨 슬라임·쿠키·DIY공방", "cat_id": "food", "emoji": "🎨", "room": "2-10 (5층)", "floor": 5, "teacher": "노기원", "leader": "부장 윤** · 차장 송**", "members": "25명", "status": "확정", "desc": "미술동아리의 디자인 감성을 살린 색채 감각 슬라임 카페! 다채로운 색상 배합과 아모스 호감·물풀 베이스로 내 손안의 작은 예술 작품을 빚어보세요.", "timetable": "• 상시 운영 (5층 2-10 교실)", "timetable_lines": ["• 상시 운영 (5층 2-10 교실)"], "cat_clean": "슬라임·쿠키·DIY공방"}];
+    const FLOOR_PLANS_BY_MODE = {"H": {"1": {"label": "1F", "viewBox": "0 0 1180 596", "wings": [{"x": 22, "y": 42, "w": 368, "h": 232}, {"x": 262, "y": 154, "w": 896, "h": 176}, {"x": 310, "y": 350, "w": 104, "h": 148}, {"x": 22, "y": 490, "w": 272, "h": 92}], "facilities": [{"x": 27, "y": 47, "w": 238, "h": 222, "title": "급식소", "fullTitle": "급식소", "kind": "room"}, {"x": 267, "y": 47, "w": 118, "h": 82, "title": "창고", "fullTitle": "창고", "kind": "room"}, {"x": 411, "y": 47, "w": 742, "h": 110, "title": "주차장", "fullTitle": "주차장", "kind": "outdoor"}, {"x": 267, "y": 159, "w": 46, "h": 54, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 315, "y": 159, "w": 46, "h": 54, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 363, "y": 159, "w": 46, "h": 54, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 555, "y": 159, "w": 46, "h": 166, "title": "북카페", "fullTitle": "북카페", "kind": "room"}, {"x": 603, "y": 159, "w": 22, "h": 82, "title": "매점", "fullTitle": "매점(운수대통)", "kind": "room"}, {"x": 627, "y": 159, "w": 22, "h": 26, "title": "E/V", "fullTitle": "E/V", "kind": "util"}, {"x": 699, "y": 159, "w": 94, "h": 26, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 891, "y": 187, "w": 46, "h": 54, "title": "운영실", "fullTitle": "운영사무실", "kind": "room"}, {"x": 939, "y": 187, "w": 46, "h": 54, "title": "숙직실", "fullTitle": "숙직실", "kind": "room"}, {"x": 987, "y": 187, "w": 46, "h": 54, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 1035, "y": 187, "w": 46, "h": 54, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 1107, "y": 187, "w": 46, "h": 26, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 1131, "y": 215, "w": 22, "h": 54, "title": "출입구", "fullTitle": "출입구", "kind": "util"}, {"x": 27, "y": 271, "w": 262, "h": 138, "title": "모담생태공원", "fullTitle": "모담생태공원", "kind": "outdoor"}, {"x": 291, "y": 271, "w": 118, "h": 26, "title": "출입구", "fullTitle": "출입구", "kind": "util"}, {"x": 603, "y": 271, "w": 46, "h": 54, "title": "주출입구", "fullTitle": "주출입구", "kind": "room"}, {"x": 651, "y": 271, "w": 70, "h": 54, "title": "행정실", "fullTitle": "행정실", "kind": "office"}, {"x": 723, "y": 271, "w": 46, "h": 26, "title": "문서고", "fullTitle": "문서고", "kind": "room"}, {"x": 771, "y": 271, "w": 118, "h": 54, "title": "교장실", "fullTitle": "교장실", "kind": "office"}, {"x": 891, "y": 271, "w": 46, "h": 54, "title": "운영위", "fullTitle": "운영위원회실", "kind": "room"}, {"x": 939, "y": 271, "w": 94, "h": 54, "title": "보건실", "fullTitle": "보건실", "kind": "office"}, {"x": 1035, "y": 271, "w": 94, "h": 54, "title": "특수학급", "fullTitle": "특수학급", "kind": "room"}, {"x": 723, "y": 299, "w": 46, "h": 26, "title": "탕비실", "fullTitle": "탕비실", "kind": "room"}, {"x": 291, "y": 327, "w": 46, "h": 26, "title": "출입구", "fullTitle": "출입구", "kind": "util"}, {"x": 315, "y": 355, "w": 94, "h": 26, "title": "준비실", "fullTitle": "준비실", "kind": "room"}, {"x": 315, "y": 383, "w": 94, "h": 110, "title": "음악실", "fullTitle": "음악실", "kind": "room"}, {"x": 147, "y": 411, "w": 46, "h": 26, "title": "외부화", "fullTitle": "외부화장실", "kind": "util"}, {"x": 195, "y": 411, "w": 46, "h": 26, "title": "외부화", "fullTitle": "외부화장실", "kind": "util"}, {"x": 243, "y": 411, "w": 46, "h": 54, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 147, "y": 439, "w": 46, "h": 26, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 195, "y": 439, "w": 46, "h": 26, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 579, "y": 495, "w": 574, "h": 82, "title": "운동장", "fullTitle": "운 동 장", "kind": "outdoor"}, {"x": 411, "y": 523, "w": 94, "h": 54, "title": "출입구", "fullTitle": "출입구", "kind": "util"}], "blocks": [{"ids": [1], "x": 28, "y": 496, "w": 260, "h": 80, "emoji": "🎭", "lines": ["시퀀스 (연극부)"], "roomTag": "시청각실", "cat": "stage", "isParents": false, "multiTitle": ""}]}, "2": {"label": "2F", "viewBox": "0 0 1180 602", "wings": [{"x": 22, "y": 49, "w": 272, "h": 225}, {"x": 550, "y": 80, "w": 248, "h": 132}, {"x": 262, "y": 173, "w": 896, "h": 194}, {"x": 310, "y": 328, "w": 104, "h": 256}, {"x": 22, "y": 514, "w": 296, "h": 70}], "facilities": [{"x": 27, "y": 54, "w": 22, "h": 29, "title": "창고", "fullTitle": "창고", "kind": "room"}, {"x": 27, "y": 85, "w": 22, "h": 29, "title": "준비실", "fullTitle": "준비실", "kind": "room"}, {"x": 267, "y": 85, "w": 22, "h": 29, "title": "샤워실", "fullTitle": "샤워실", "kind": "room"}, {"x": 555, "y": 85, "w": 94, "h": 29, "title": "평가관리실", "fullTitle": "평가관리실", "kind": "room"}, {"x": 699, "y": 85, "w": 94, "h": 29, "title": "발간실", "fullTitle": "발간실", "kind": "room"}, {"x": 27, "y": 116, "w": 22, "h": 91, "title": "무대", "fullTitle": "무대", "kind": "room"}, {"x": 267, "y": 116, "w": 22, "h": 29, "title": "샤워실", "fullTitle": "샤워실", "kind": "room"}, {"x": 699, "y": 116, "w": 94, "h": 91, "title": "청운관", "fullTitle": "청운관(자기주도학습실)", "kind": "room"}, {"x": 267, "y": 178, "w": 46, "h": 60, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 315, "y": 178, "w": 46, "h": 60, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 363, "y": 178, "w": 46, "h": 60, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 27, "y": 209, "w": 22, "h": 29, "title": "방송실", "fullTitle": "방송실", "kind": "room"}, {"x": 627, "y": 209, "w": 22, "h": 29, "title": "E/V", "fullTitle": "E/V", "kind": "util"}, {"x": 699, "y": 209, "w": 94, "h": 29, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 915, "y": 209, "w": 46, "h": 60, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 963, "y": 209, "w": 22, "h": 60, "title": "양치", "fullTitle": "양치공간", "kind": "util"}, {"x": 987, "y": 209, "w": 22, "h": 60, "title": "청소", "fullTitle": "청소도구보관실", "kind": "util"}, {"x": 1011, "y": 209, "w": 22, "h": 60, "title": "양치", "fullTitle": "양치공간", "kind": "util"}, {"x": 1035, "y": 209, "w": 46, "h": 60, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 1107, "y": 209, "w": 46, "h": 29, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 27, "y": 240, "w": 22, "h": 29, "title": "교사실", "fullTitle": "교사실", "kind": "room"}, {"x": 411, "y": 240, "w": 142, "h": 60, "title": "홈베이스", "fullTitle": "홈베이스", "kind": "room"}, {"x": 555, "y": 302, "w": 94, "h": 60, "title": "교무센터", "fullTitle": "교무센터", "kind": "office"}, {"x": 651, "y": 302, "w": 46, "h": 29, "title": "전산실", "fullTitle": "전산실", "kind": "room"}, {"x": 795, "y": 302, "w": 46, "h": 60, "title": "미래정보부", "fullTitle": "미래정보부", "kind": "office"}, {"x": 843, "y": 302, "w": 94, "h": 60, "title": "방과후교실", "fullTitle": "방과후교실", "kind": "room"}, {"x": 939, "y": 302, "w": 94, "h": 60, "title": "방과후교실", "fullTitle": "방과후교실", "kind": "room"}, {"x": 1035, "y": 302, "w": 46, "h": 60, "title": "휴게(여)", "fullTitle": "교사휴게실(여)", "kind": "room"}, {"x": 1083, "y": 302, "w": 46, "h": 60, "title": "휴게(남)", "fullTitle": "교사휴게실(남)", "kind": "room"}, {"x": 651, "y": 333, "w": 46, "h": 29, "title": "성적", "fullTitle": "성적처리실", "kind": "room"}, {"x": 147, "y": 426, "w": 46, "h": 60, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 195, "y": 426, "w": 46, "h": 60, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 243, "y": 426, "w": 46, "h": 60, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 171, "y": 519, "w": 70, "h": 60, "title": "준비실", "fullTitle": "준비실", "kind": "room"}, {"x": 243, "y": 519, "w": 70, "h": 29, "title": "실내조경", "fullTitle": "실내조경", "kind": "room"}], "blocks": [{"ids": [2, 3, 4], "x": 52, "y": 55, "w": 212, "h": 213, "emoji": "🎤", "lines": ["대강당 (운양관)", "🎸밴드 · 💃러쉬 · 🏃피에스"], "roomTag": "3개 동아리", "cat": "stage", "isParents": false, "multiTitle": "대강당 (운양관)"}, {"ids": [5], "x": 556, "y": 117, "w": 92, "h": 89, "emoji": "🍫", "lines": ["베이킹", "메이킹"], "roomTag": "기술가정실", "cat": "food", "isParents": false, "multiTitle": ""}, {"ids": [7], "x": 700, "y": 303, "w": 92, "h": 58, "emoji": "📻", "lines": ["소나기"], "roomTag": "방송실", "cat": "horror", "isParents": false, "multiTitle": ""}, {"ids": [8], "x": 316, "y": 334, "w": 92, "h": 244, "emoji": "📚", "lines": ["도서관", "사람들"], "roomTag": "도서관", "cat": "romance", "isParents": false, "multiTitle": ""}, {"ids": [6], "x": 28, "y": 520, "w": 140, "h": 58, "emoji": "💻", "lines": ["알고리즘"], "roomTag": "컴퓨터실", "cat": "game", "isParents": false, "multiTitle": ""}]}, "3": {"label": "3F", "viewBox": "0 0 1180 582", "wings": [{"x": 550, "y": 32, "w": 248, "h": 144}, {"x": 262, "y": 168, "w": 896, "h": 178}, {"x": 310, "y": 304, "w": 104, "h": 178}, {"x": 22, "y": 474, "w": 392, "h": 76}], "facilities": [{"x": 555, "y": 37, "w": 94, "h": 32, "title": "준비실", "fullTitle": "준비실", "kind": "room"}, {"x": 699, "y": 37, "w": 94, "h": 66, "title": "1-4", "fullTitle": "1-4", "kind": "room"}, {"x": 555, "y": 71, "w": 94, "h": 100, "title": "교과학습실", "fullTitle": "교과학습실", "kind": "room"}, {"x": 267, "y": 105, "w": 46, "h": 66, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 315, "y": 105, "w": 46, "h": 66, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 363, "y": 105, "w": 46, "h": 66, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 699, "y": 105, "w": 94, "h": 66, "title": "1-5", "fullTitle": "1-5", "kind": "room"}, {"x": 555, "y": 173, "w": 70, "h": 32, "title": "탈의실", "fullTitle": "탈의실(남/여)", "kind": "room"}, {"x": 627, "y": 173, "w": 22, "h": 32, "title": "E/V", "fullTitle": "E/V", "kind": "util"}, {"x": 699, "y": 173, "w": 94, "h": 32, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 915, "y": 173, "w": 46, "h": 66, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 963, "y": 173, "w": 22, "h": 66, "title": "양치", "fullTitle": "양치공간", "kind": "util"}, {"x": 987, "y": 173, "w": 22, "h": 66, "title": "청소", "fullTitle": "청소도구보관실", "kind": "util"}, {"x": 1011, "y": 173, "w": 22, "h": 66, "title": "양치", "fullTitle": "양치공간", "kind": "util"}, {"x": 1035, "y": 173, "w": 46, "h": 66, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 1107, "y": 173, "w": 46, "h": 32, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 555, "y": 275, "w": 94, "h": 66, "title": "1학년 교무실", "fullTitle": "1학년 교무실", "kind": "office"}, {"x": 1035, "y": 275, "w": 94, "h": 66, "title": "1-10", "fullTitle": "1-10", "kind": "room"}, {"x": 147, "y": 377, "w": 46, "h": 66, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 195, "y": 377, "w": 46, "h": 66, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 243, "y": 377, "w": 46, "h": 66, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 315, "y": 377, "w": 94, "h": 32, "title": "3-9", "fullTitle": "3-9", "kind": "room"}, {"x": 315, "y": 411, "w": 94, "h": 32, "title": "상담실", "fullTitle": "상담실", "kind": "room"}, {"x": 27, "y": 479, "w": 94, "h": 66, "title": "3-6", "fullTitle": "3-6", "kind": "room"}, {"x": 123, "y": 479, "w": 94, "h": 66, "title": "3-7", "fullTitle": "3-7", "kind": "room"}, {"x": 219, "y": 479, "w": 94, "h": 66, "title": "3-8", "fullTitle": "3-8", "kind": "room"}, {"x": 315, "y": 479, "w": 94, "h": 66, "title": "인문·예체", "fullTitle": "인문사회부/예체능복지부/진로진학상담부", "kind": "office"}], "blocks": [{"ids": [], "x": 412, "y": 208, "w": 140, "h": 64, "emoji": "📸", "lines": ["학부모회 체험관", "(인생네컷·키링)"], "roomTag": "홈베이스·심사제외", "cat": "parents", "isParents": true, "multiTitle": ""}, {"ids": [9], "x": 652, "y": 276, "w": 92, "h": 64, "emoji": "🕵️", "lines": ["마케팅 허브"], "roomTag": "1-6", "cat": "horror", "isParents": false, "multiTitle": ""}, {"ids": [10], "x": 748, "y": 276, "w": 188, "h": 64, "emoji": "🔐", "lines": ["다각도 (추리 방탈출)"], "roomTag": "1-7·1-8", "cat": "horror", "isParents": false, "multiTitle": ""}, {"ids": [11], "x": 940, "y": 276, "w": 92, "h": 64, "emoji": "🎄", "lines": ["아트시그널"], "roomTag": "1-9", "cat": "food", "isParents": false, "multiTitle": ""}, {"ids": [12], "x": 316, "y": 310, "w": 92, "h": 64, "emoji": "👻", "lines": ["유아트"], "roomTag": "3-10", "cat": "horror", "isParents": false, "multiTitle": ""}]}, "4": {"label": "4F", "viewBox": "0 0 1180 582", "wings": [{"x": 550, "y": 66, "w": 248, "h": 110}, {"x": 262, "y": 168, "w": 896, "h": 178}, {"x": 310, "y": 304, "w": 104, "h": 178}, {"x": 22, "y": 474, "w": 392, "h": 76}], "facilities": [{"x": 267, "y": 105, "w": 46, "h": 66, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 315, "y": 105, "w": 46, "h": 66, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 363, "y": 105, "w": 46, "h": 66, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 555, "y": 173, "w": 70, "h": 32, "title": "탈의실", "fullTitle": "탈의실(남/여)", "kind": "room"}, {"x": 627, "y": 173, "w": 22, "h": 32, "title": "E/V", "fullTitle": "E/V", "kind": "util"}, {"x": 699, "y": 173, "w": 94, "h": 32, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 915, "y": 173, "w": 46, "h": 66, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 963, "y": 173, "w": 22, "h": 66, "title": "양치", "fullTitle": "양치공간", "kind": "util"}, {"x": 987, "y": 173, "w": 22, "h": 66, "title": "청소", "fullTitle": "청소도구보관실", "kind": "util"}, {"x": 1011, "y": 173, "w": 22, "h": 66, "title": "양치", "fullTitle": "양치공간", "kind": "util"}, {"x": 1035, "y": 173, "w": 46, "h": 66, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 1107, "y": 173, "w": 46, "h": 32, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 411, "y": 207, "w": 142, "h": 66, "title": "홈베이스", "fullTitle": "홈베이스", "kind": "room"}, {"x": 555, "y": 275, "w": 94, "h": 66, "title": "학생·과학", "fullTitle": "학생자치부/자연과학부", "kind": "office"}, {"x": 891, "y": 275, "w": 46, "h": 66, "title": "준비실", "fullTitle": "준비실", "kind": "room"}, {"x": 1083, "y": 275, "w": 46, "h": 66, "title": "준비실", "fullTitle": "준비실", "kind": "room"}, {"x": 315, "y": 309, "w": 94, "h": 32, "title": "3-5", "fullTitle": "3-5", "kind": "room"}, {"x": 315, "y": 343, "w": 94, "h": 66, "title": "3-4", "fullTitle": "3-4", "kind": "room"}, {"x": 147, "y": 377, "w": 46, "h": 66, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 195, "y": 377, "w": 46, "h": 66, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 243, "y": 377, "w": 46, "h": 66, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 315, "y": 411, "w": 94, "h": 32, "title": "상담실", "fullTitle": "상담실", "kind": "room"}, {"x": 27, "y": 479, "w": 94, "h": 66, "title": "3-1", "fullTitle": "3-1", "kind": "room"}, {"x": 123, "y": 479, "w": 94, "h": 66, "title": "3-2", "fullTitle": "3-2", "kind": "room"}, {"x": 219, "y": 479, "w": 94, "h": 66, "title": "3-3", "fullTitle": "3-3", "kind": "room"}, {"x": 315, "y": 479, "w": 94, "h": 66, "title": "3학년 교무실", "fullTitle": "3학년 교무실", "kind": "office"}], "blocks": [{"ids": [13], "x": 556, "y": 72, "w": 92, "h": 98, "emoji": "🧪", "lines": ["아스클"], "roomTag": "화학실", "cat": "science", "isParents": false, "multiTitle": ""}, {"ids": [14], "x": 700, "y": 72, "w": 92, "h": 98, "emoji": "🧼", "lines": ["화생방"], "roomTag": "생물실", "cat": "science", "isParents": false, "multiTitle": ""}, {"ids": [17], "x": 652, "y": 276, "w": 92, "h": 64, "emoji": "🫧", "lines": ["소비의 정석"], "roomTag": "1-3", "cat": "food", "isParents": false, "multiTitle": ""}, {"ids": [15], "x": 748, "y": 276, "w": 140, "h": 64, "emoji": "⚡", "lines": ["스파크"], "roomTag": "물리실", "cat": "science", "isParents": false, "multiTitle": ""}, {"ids": [16], "x": 940, "y": 276, "w": 140, "h": 64, "emoji": "🦖", "lines": ["멘날바"], "roomTag": "지구과학실", "cat": "science", "isParents": false, "multiTitle": ""}]}, "5": {"label": "5F", "viewBox": "0 0 1180 609", "wings": [{"x": 550, "y": 53, "w": 248, "h": 173}, {"x": 262, "y": 218, "w": 896, "h": 173}, {"x": 310, "y": 284, "w": 104, "h": 239}, {"x": 22, "y": 515, "w": 392, "h": 74}], "facilities": [{"x": 555, "y": 58, "w": 94, "h": 31, "title": "준비실", "fullTitle": "준비실", "kind": "room"}, {"x": 555, "y": 91, "w": 94, "h": 130, "title": "미술실", "fullTitle": "미술실", "kind": "room"}, {"x": 267, "y": 223, "w": 46, "h": 64, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 315, "y": 223, "w": 46, "h": 64, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 363, "y": 223, "w": 46, "h": 64, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 555, "y": 223, "w": 70, "h": 64, "title": "wee클래스", "fullTitle": "wee클래스", "kind": "room"}, {"x": 627, "y": 223, "w": 22, "h": 31, "title": "E/V", "fullTitle": "E/V", "kind": "util"}, {"x": 699, "y": 223, "w": 94, "h": 31, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 915, "y": 223, "w": 46, "h": 64, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 963, "y": 223, "w": 22, "h": 64, "title": "양치", "fullTitle": "양치공간", "kind": "util"}, {"x": 987, "y": 223, "w": 22, "h": 64, "title": "청소", "fullTitle": "청소도구보관실", "kind": "util"}, {"x": 1011, "y": 223, "w": 22, "h": 64, "title": "양치", "fullTitle": "양치공간", "kind": "util"}, {"x": 1035, "y": 223, "w": 46, "h": 64, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 1107, "y": 223, "w": 46, "h": 31, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 555, "y": 322, "w": 94, "h": 64, "title": "교육·연구", "fullTitle": "교육과정부 · 교육연구부", "kind": "office"}, {"x": 147, "y": 421, "w": 46, "h": 64, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 195, "y": 421, "w": 46, "h": 64, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 243, "y": 421, "w": 46, "h": 64, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 315, "y": 454, "w": 94, "h": 31, "title": "상담실", "fullTitle": "상담실", "kind": "room"}, {"x": 315, "y": 520, "w": 94, "h": 64, "title": "2학년 교무실", "fullTitle": "2학년 교무실", "kind": "office"}], "blocks": [{"ids": [18], "x": 700, "y": 59, "w": 92, "h": 161, "emoji": "☕", "lines": ["경제·경영", "위키"], "roomTag": "1-1·1-2", "cat": "romance", "isParents": false, "multiTitle": ""}, {"ids": [21], "x": 316, "y": 323, "w": 92, "h": 62, "emoji": "🔮", "lines": ["프리즘"], "roomTag": "2-5", "cat": "science", "isParents": false, "multiTitle": ""}, {"ids": [22], "x": 652, "y": 323, "w": 92, "h": 62, "emoji": "🎄", "lines": ["또래상담부"], "roomTag": "2-6", "cat": "romance", "isParents": false, "multiTitle": ""}, {"ids": [23], "x": 748, "y": 323, "w": 92, "h": 62, "emoji": "🎢", "lines": ["스카이"], "roomTag": "2-7", "cat": "science", "isParents": false, "multiTitle": ""}, {"ids": [24], "x": 844, "y": 323, "w": 188, "h": 62, "emoji": "🏆", "lines": ["교집합 (퀴즈쇼)"], "roomTag": "2-8·2-9", "cat": "game", "isParents": false, "multiTitle": ""}, {"ids": [25], "x": 1036, "y": 323, "w": 92, "h": 62, "emoji": "🎨", "lines": ["아뜰리에"], "roomTag": "2-10", "cat": "food", "isParents": false, "multiTitle": ""}, {"ids": [20], "x": 316, "y": 389, "w": 92, "h": 62, "emoji": "🎯", "lines": ["소프라테스"], "roomTag": "2-4", "cat": "game", "isParents": false, "multiTitle": ""}, {"ids": [19], "x": 28, "y": 521, "w": 284, "h": 62, "emoji": "🍪", "lines": ["애그부 (전시·쿠키·캐리커쳐)"], "roomTag": "2-1~2-3", "cat": "food", "isParents": false, "multiTitle": ""}]}}, "V": {"1": {"label": "1F", "viewBox": "0 0 740 1215", "wings": [{"x": 401, "y": 16, "w": 288, "h": 383}, {"x": 331, "y": 266, "w": 218, "h": 933}, {"x": 121, "y": 316, "w": 183, "h": 108}, {"x": 16, "y": 16, "w": 113, "h": 283}], "facilities": [{"x": 406, "y": 21, "w": 278, "h": 248, "title": "급식소", "fullTitle": "급식소", "kind": "room"}, {"x": 581, "y": 271, "w": 103, "h": 123, "title": "창고", "fullTitle": "창고", "kind": "room"}, {"x": 546, "y": 421, "w": 138, "h": 773, "title": "주차장", "fullTitle": "주차장", "kind": "outdoor"}, {"x": 476, "y": 271, "w": 68, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 476, "y": 321, "w": 68, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 476, "y": 371, "w": 68, "h": 48, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 336, "y": 571, "w": 208, "h": 48, "title": "북카페", "fullTitle": "북카페", "kind": "room"}, {"x": 441, "y": 621, "w": 103, "h": 23, "title": "매점", "fullTitle": "매점(운수대통)", "kind": "room"}, {"x": 511, "y": 646, "w": 33, "h": 23, "title": "E/V", "fullTitle": "E/V", "kind": "util"}, {"x": 511, "y": 721, "w": 33, "h": 98, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 441, "y": 921, "w": 68, "h": 48, "title": "운영실", "fullTitle": "운영사무실", "kind": "room"}, {"x": 441, "y": 971, "w": 68, "h": 48, "title": "숙직실", "fullTitle": "숙직실", "kind": "room"}, {"x": 441, "y": 1021, "w": 68, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 441, "y": 1071, "w": 68, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 476, "y": 1146, "w": 33, "h": 48, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 406, "y": 1171, "w": 68, "h": 23, "title": "출입구", "fullTitle": "출입구", "kind": "util"}, {"x": 231, "y": 21, "w": 173, "h": 273, "title": "모담생태공원", "fullTitle": "모담생태공원", "kind": "outdoor"}, {"x": 371, "y": 296, "w": 33, "h": 123, "title": "출입구", "fullTitle": "출입구", "kind": "util"}, {"x": 336, "y": 621, "w": 68, "h": 48, "title": "주출입구", "fullTitle": "주출입구", "kind": "room"}, {"x": 336, "y": 671, "w": 68, "h": 73, "title": "행정실", "fullTitle": "행정실", "kind": "office"}, {"x": 371, "y": 746, "w": 33, "h": 48, "title": "문서고", "fullTitle": "문서고", "kind": "room"}, {"x": 336, "y": 796, "w": 68, "h": 123, "title": "교장실", "fullTitle": "교장실", "kind": "office"}, {"x": 336, "y": 921, "w": 68, "h": 48, "title": "운영위", "fullTitle": "운영위원회실", "kind": "room"}, {"x": 336, "y": 971, "w": 68, "h": 98, "title": "보건실", "fullTitle": "보건실", "kind": "office"}, {"x": 336, "y": 1071, "w": 68, "h": 98, "title": "특수학급", "fullTitle": "특수학급", "kind": "room"}, {"x": 336, "y": 746, "w": 33, "h": 48, "title": "탕비실", "fullTitle": "탕비실", "kind": "room"}, {"x": 301, "y": 296, "w": 33, "h": 48, "title": "출입구", "fullTitle": "출입구", "kind": "util"}, {"x": 266, "y": 321, "w": 33, "h": 98, "title": "준비실", "fullTitle": "준비실", "kind": "room"}, {"x": 126, "y": 321, "w": 138, "h": 98, "title": "음악실", "fullTitle": "음악실", "kind": "room"}, {"x": 196, "y": 146, "w": 33, "h": 48, "title": "외부화", "fullTitle": "외부화장실", "kind": "util"}, {"x": 196, "y": 196, "w": 33, "h": 48, "title": "외부화", "fullTitle": "외부화장실", "kind": "util"}, {"x": 161, "y": 246, "w": 68, "h": 48, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 161, "y": 146, "w": 33, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 161, "y": 196, "w": 33, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 21, "y": 596, "w": 103, "h": 598, "title": "운동장", "fullTitle": "운 동 장", "kind": "outdoor"}, {"x": 21, "y": 421, "w": 68, "h": 98, "title": "출입구", "fullTitle": "출입구", "kind": "util"}], "blocks": [{"ids": [1], "x": 22, "y": 22, "w": 101, "h": 271, "emoji": "🎭", "lines": ["시퀀스", "(연극부)"], "roomTag": "시청각실", "cat": "stage", "isParents": false, "multiTitle": ""}]}, "2": {"label": "2F", "viewBox": "0 0 670 1215", "wings": [{"x": 366, "y": 16, "w": 253, "h": 283}, {"x": 436, "y": 566, "w": 148, "h": 258}, {"x": 261, "y": 266, "w": 218, "h": 933}, {"x": 16, "y": 316, "w": 288, "h": 108}, {"x": 16, "y": 16, "w": 78, "h": 308}], "facilities": [{"x": 581, "y": 21, "w": 33, "h": 23, "title": "창고", "fullTitle": "창고", "kind": "room"}, {"x": 546, "y": 21, "w": 33, "h": 23, "title": "준비실", "fullTitle": "준비실", "kind": "room"}, {"x": 546, "y": 271, "w": 33, "h": 23, "title": "샤워실", "fullTitle": "샤워실", "kind": "room"}, {"x": 546, "y": 571, "w": 33, "h": 98, "title": "평가관리실", "fullTitle": "평가관리실", "kind": "room"}, {"x": 546, "y": 721, "w": 33, "h": 98, "title": "발간실", "fullTitle": "발간실", "kind": "room"}, {"x": 441, "y": 21, "w": 103, "h": 23, "title": "무대", "fullTitle": "무대", "kind": "room"}, {"x": 511, "y": 271, "w": 33, "h": 23, "title": "샤워실", "fullTitle": "샤워실", "kind": "room"}, {"x": 441, "y": 721, "w": 103, "h": 98, "title": "청운관", "fullTitle": "청운관(자기주도학습실)", "kind": "room"}, {"x": 406, "y": 271, "w": 68, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 406, "y": 321, "w": 68, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 406, "y": 371, "w": 68, "h": 48, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 406, "y": 21, "w": 33, "h": 23, "title": "방송실", "fullTitle": "방송실", "kind": "room"}, {"x": 406, "y": 646, "w": 33, "h": 23, "title": "E/V", "fullTitle": "E/V", "kind": "util"}, {"x": 406, "y": 721, "w": 33, "h": 98, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 371, "y": 946, "w": 68, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 371, "y": 996, "w": 68, "h": 23, "title": "양치", "fullTitle": "양치공간", "kind": "util"}, {"x": 371, "y": 1021, "w": 68, "h": 23, "title": "청소", "fullTitle": "청소도구보관실", "kind": "util"}, {"x": 371, "y": 1046, "w": 68, "h": 23, "title": "양치", "fullTitle": "양치공간", "kind": "util"}, {"x": 371, "y": 1071, "w": 68, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 406, "y": 1146, "w": 33, "h": 48, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 371, "y": 21, "w": 33, "h": 23, "title": "교사실", "fullTitle": "교사실", "kind": "room"}, {"x": 336, "y": 421, "w": 68, "h": 148, "title": "홈베이스", "fullTitle": "홈베이스", "kind": "room"}, {"x": 266, "y": 571, "w": 68, "h": 98, "title": "교무센터", "fullTitle": "교무센터", "kind": "office"}, {"x": 301, "y": 671, "w": 33, "h": 48, "title": "전산실", "fullTitle": "전산실", "kind": "room"}, {"x": 266, "y": 821, "w": 68, "h": 48, "title": "미래정보부", "fullTitle": "미래정보부", "kind": "office"}, {"x": 266, "y": 871, "w": 68, "h": 98, "title": "방과후교실", "fullTitle": "방과후교실", "kind": "room"}, {"x": 266, "y": 971, "w": 68, "h": 98, "title": "방과후교실", "fullTitle": "방과후교실", "kind": "room"}, {"x": 266, "y": 1071, "w": 68, "h": 48, "title": "휴게(여)", "fullTitle": "교사휴게실(여)", "kind": "room"}, {"x": 266, "y": 1121, "w": 68, "h": 48, "title": "휴게(남)", "fullTitle": "교사휴게실(남)", "kind": "room"}, {"x": 266, "y": 671, "w": 33, "h": 48, "title": "성적", "fullTitle": "성적처리실", "kind": "room"}, {"x": 126, "y": 146, "w": 68, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 126, "y": 196, "w": 68, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 126, "y": 246, "w": 68, "h": 48, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 21, "y": 171, "w": 68, "h": 73, "title": "준비실", "fullTitle": "준비실", "kind": "room"}, {"x": 56, "y": 246, "w": 33, "h": 73, "title": "실내조경", "fullTitle": "실내조경", "kind": "room"}], "blocks": [{"ids": [2, 3, 4], "x": 372, "y": 47, "w": 241, "h": 221, "emoji": "🎤", "lines": ["대강당 (운양관)", "🎸밴드·💃러쉬·🏃피에스"], "roomTag": "3개 동아리", "cat": "stage", "isParents": false, "multiTitle": "대강당 (운양관)"}, {"ids": [5], "x": 442, "y": 572, "w": 101, "h": 96, "emoji": "🍫", "lines": ["베이킹 메이킹"], "roomTag": "기술가정실", "cat": "food", "isParents": false, "multiTitle": ""}, {"ids": [7], "x": 267, "y": 722, "w": 66, "h": 96, "emoji": "📻", "lines": ["소나기"], "roomTag": "방송실", "cat": "horror", "isParents": false, "multiTitle": ""}, {"ids": [8], "x": 22, "y": 322, "w": 276, "h": 96, "emoji": "📚", "lines": ["도서관 사람들", "북카페·키링"], "roomTag": "도서관", "cat": "romance", "isParents": false, "multiTitle": ""}, {"ids": [6], "x": 22, "y": 22, "w": 66, "h": 146, "emoji": "💻", "lines": ["알고리즘"], "roomTag": "컴퓨터실", "cat": "game", "isParents": false, "multiTitle": ""}]}, "3": {"label": "3F", "viewBox": "0 0 640 1215", "wings": [{"x": 456, "y": 566, "w": 168, "h": 258}, {"x": 256, "y": 266, "w": 208, "h": 933}, {"x": 96, "y": 316, "w": 208, "h": 108}, {"x": 16, "y": 16, "w": 88, "h": 408}], "facilities": [{"x": 581, "y": 571, "w": 38, "h": 98, "title": "준비실", "fullTitle": "준비실", "kind": "room"}, {"x": 541, "y": 721, "w": 78, "h": 98, "title": "1-4", "fullTitle": "1-4", "kind": "room"}, {"x": 461, "y": 571, "w": 118, "h": 98, "title": "교과학습실", "fullTitle": "교과학습실", "kind": "room"}, {"x": 461, "y": 271, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 461, "y": 321, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 461, "y": 371, "w": 78, "h": 48, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 461, "y": 721, "w": 78, "h": 98, "title": "1-5", "fullTitle": "1-5", "kind": "room"}, {"x": 421, "y": 571, "w": 38, "h": 73, "title": "탈의실", "fullTitle": "탈의실(남/여)", "kind": "room"}, {"x": 421, "y": 646, "w": 38, "h": 23, "title": "E/V", "fullTitle": "E/V", "kind": "util"}, {"x": 421, "y": 721, "w": 38, "h": 98, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 381, "y": 946, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 381, "y": 996, "w": 78, "h": 23, "title": "양치", "fullTitle": "양치공간", "kind": "util"}, {"x": 381, "y": 1021, "w": 78, "h": 23, "title": "청소", "fullTitle": "청소도구보관실", "kind": "util"}, {"x": 381, "y": 1046, "w": 78, "h": 23, "title": "양치", "fullTitle": "양치공간", "kind": "util"}, {"x": 381, "y": 1071, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 421, "y": 1146, "w": 38, "h": 48, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 261, "y": 571, "w": 78, "h": 98, "title": "1학년 교무실", "fullTitle": "1학년 교무실", "kind": "office"}, {"x": 261, "y": 1071, "w": 78, "h": 98, "title": "1-10", "fullTitle": "1-10", "kind": "room"}, {"x": 141, "y": 146, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 141, "y": 196, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 141, "y": 246, "w": 78, "h": 48, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 181, "y": 321, "w": 38, "h": 98, "title": "3-9", "fullTitle": "3-9", "kind": "room"}, {"x": 141, "y": 321, "w": 38, "h": 98, "title": "상담실", "fullTitle": "상담실", "kind": "room"}, {"x": 21, "y": 21, "w": 78, "h": 98, "title": "3-6", "fullTitle": "3-6", "kind": "room"}, {"x": 21, "y": 121, "w": 78, "h": 98, "title": "3-7", "fullTitle": "3-7", "kind": "room"}, {"x": 21, "y": 221, "w": 78, "h": 98, "title": "3-8", "fullTitle": "3-8", "kind": "room"}, {"x": 21, "y": 321, "w": 78, "h": 98, "title": "인문·예체", "fullTitle": "인문사회부/예체능복지부/진로진학상담부", "kind": "office"}], "blocks": [{"ids": [], "x": 342, "y": 422, "w": 76, "h": 146, "emoji": "📸", "lines": ["학부모회", "인생네컷·키링"], "roomTag": "홈베이스·심사제외", "cat": "parents", "isParents": true, "multiTitle": ""}, {"ids": [9], "x": 262, "y": 672, "w": 76, "h": 96, "emoji": "🕵️", "lines": ["마케팅", "허브"], "roomTag": "1-6", "cat": "horror", "isParents": false, "multiTitle": ""}, {"ids": [10], "x": 262, "y": 772, "w": 76, "h": 196, "emoji": "🔐", "lines": ["다각도", "추리 방탈출"], "roomTag": "1-7·1-8", "cat": "horror", "isParents": false, "multiTitle": ""}, {"ids": [11], "x": 262, "y": 972, "w": 76, "h": 96, "emoji": "🎄", "lines": ["아트", "시그널"], "roomTag": "1-9", "cat": "food", "isParents": false, "multiTitle": ""}, {"ids": [12], "x": 222, "y": 322, "w": 76, "h": 96, "emoji": "👻", "lines": ["유아트"], "roomTag": "3-10", "cat": "horror", "isParents": false, "multiTitle": ""}]}, "4": {"label": "4F", "viewBox": "0 0 640 1215", "wings": [{"x": 456, "y": 566, "w": 128, "h": 258}, {"x": 256, "y": 266, "w": 208, "h": 933}, {"x": 96, "y": 316, "w": 208, "h": 108}, {"x": 16, "y": 16, "w": 88, "h": 408}], "facilities": [{"x": 461, "y": 271, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 461, "y": 321, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 461, "y": 371, "w": 78, "h": 48, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 421, "y": 571, "w": 38, "h": 73, "title": "탈의실", "fullTitle": "탈의실(남/여)", "kind": "room"}, {"x": 421, "y": 646, "w": 38, "h": 23, "title": "E/V", "fullTitle": "E/V", "kind": "util"}, {"x": 421, "y": 721, "w": 38, "h": 98, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 381, "y": 946, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 381, "y": 996, "w": 78, "h": 23, "title": "양치", "fullTitle": "양치공간", "kind": "util"}, {"x": 381, "y": 1021, "w": 78, "h": 23, "title": "청소", "fullTitle": "청소도구보관실", "kind": "util"}, {"x": 381, "y": 1046, "w": 78, "h": 23, "title": "양치", "fullTitle": "양치공간", "kind": "util"}, {"x": 381, "y": 1071, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 421, "y": 1146, "w": 38, "h": 48, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 341, "y": 421, "w": 78, "h": 148, "title": "홈베이스", "fullTitle": "홈베이스", "kind": "room"}, {"x": 261, "y": 571, "w": 78, "h": 98, "title": "학생·과학", "fullTitle": "학생자치부/자연과학부", "kind": "office"}, {"x": 261, "y": 921, "w": 78, "h": 48, "title": "준비실", "fullTitle": "준비실", "kind": "room"}, {"x": 261, "y": 1121, "w": 78, "h": 48, "title": "준비실", "fullTitle": "준비실", "kind": "room"}, {"x": 261, "y": 321, "w": 38, "h": 98, "title": "3-5", "fullTitle": "3-5", "kind": "room"}, {"x": 181, "y": 321, "w": 78, "h": 98, "title": "3-4", "fullTitle": "3-4", "kind": "room"}, {"x": 141, "y": 146, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 141, "y": 196, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 141, "y": 246, "w": 78, "h": 48, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 141, "y": 321, "w": 38, "h": 98, "title": "상담실", "fullTitle": "상담실", "kind": "room"}, {"x": 21, "y": 21, "w": 78, "h": 98, "title": "3-1", "fullTitle": "3-1", "kind": "room"}, {"x": 21, "y": 121, "w": 78, "h": 98, "title": "3-2", "fullTitle": "3-2", "kind": "room"}, {"x": 21, "y": 221, "w": 78, "h": 98, "title": "3-3", "fullTitle": "3-3", "kind": "room"}, {"x": 21, "y": 321, "w": 78, "h": 98, "title": "3학년 교무실", "fullTitle": "3학년 교무실", "kind": "office"}], "blocks": [{"ids": [13], "x": 462, "y": 572, "w": 116, "h": 96, "emoji": "🧪", "lines": ["아스클"], "roomTag": "화학실", "cat": "science", "isParents": false, "multiTitle": ""}, {"ids": [14], "x": 462, "y": 722, "w": 116, "h": 96, "emoji": "🧼", "lines": ["화생방"], "roomTag": "생물실", "cat": "science", "isParents": false, "multiTitle": ""}, {"ids": [17], "x": 262, "y": 672, "w": 76, "h": 96, "emoji": "🫧", "lines": ["소비의", "정석"], "roomTag": "1-3", "cat": "food", "isParents": false, "multiTitle": ""}, {"ids": [15], "x": 262, "y": 772, "w": 76, "h": 146, "emoji": "⚡", "lines": ["스파크"], "roomTag": "물리실", "cat": "science", "isParents": false, "multiTitle": ""}, {"ids": [16], "x": 262, "y": 972, "w": 76, "h": 146, "emoji": "🦖", "lines": ["멘날바"], "roomTag": "지구과학실", "cat": "science", "isParents": false, "multiTitle": ""}]}, "5": {"label": "5F", "viewBox": "0 0 720 1215", "wings": [{"x": 456, "y": 566, "w": 208, "h": 258}, {"x": 256, "y": 266, "w": 208, "h": 933}, {"x": 96, "y": 316, "w": 288, "h": 108}, {"x": 16, "y": 16, "w": 88, "h": 408}], "facilities": [{"x": 621, "y": 571, "w": 38, "h": 98, "title": "준비실", "fullTitle": "준비실", "kind": "room"}, {"x": 461, "y": 571, "w": 158, "h": 98, "title": "미술실", "fullTitle": "미술실", "kind": "room"}, {"x": 381, "y": 271, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 381, "y": 321, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 381, "y": 371, "w": 78, "h": 48, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 381, "y": 571, "w": 78, "h": 73, "title": "wee클래스", "fullTitle": "wee클래스", "kind": "room"}, {"x": 421, "y": 646, "w": 38, "h": 23, "title": "E/V", "fullTitle": "E/V", "kind": "util"}, {"x": 421, "y": 721, "w": 38, "h": 98, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 381, "y": 946, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 381, "y": 996, "w": 78, "h": 23, "title": "양치", "fullTitle": "양치공간", "kind": "util"}, {"x": 381, "y": 1021, "w": 78, "h": 23, "title": "청소", "fullTitle": "청소도구보관실", "kind": "util"}, {"x": 381, "y": 1046, "w": 78, "h": 23, "title": "양치", "fullTitle": "양치공간", "kind": "util"}, {"x": 381, "y": 1071, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 421, "y": 1146, "w": 38, "h": 48, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 261, "y": 571, "w": 78, "h": 98, "title": "교육·연구", "fullTitle": "교육과정부 · 교육연구부", "kind": "office"}, {"x": 141, "y": 146, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 141, "y": 196, "w": 78, "h": 48, "title": "화", "fullTitle": "화장실", "kind": "util"}, {"x": 141, "y": 246, "w": 78, "h": 48, "title": "계단", "fullTitle": "계단", "kind": "util"}, {"x": 141, "y": 321, "w": 38, "h": 98, "title": "상담실", "fullTitle": "상담실", "kind": "room"}, {"x": 21, "y": 321, "w": 78, "h": 98, "title": "2학년 교무실", "fullTitle": "2학년 교무실", "kind": "office"}], "blocks": [{"ids": [18], "x": 462, "y": 722, "w": 196, "h": 96, "emoji": "☕", "lines": ["경제·경영 위키"], "roomTag": "1-1·1-2", "cat": "romance", "isParents": false, "multiTitle": ""}, {"ids": [21], "x": 262, "y": 322, "w": 76, "h": 96, "emoji": "🔮", "lines": ["프리즘"], "roomTag": "2-5", "cat": "science", "isParents": false, "multiTitle": ""}, {"ids": [22], "x": 262, "y": 672, "w": 76, "h": 96, "emoji": "🎄", "lines": ["또래", "상담부"], "roomTag": "2-6", "cat": "romance", "isParents": false, "multiTitle": ""}, {"ids": [23], "x": 262, "y": 772, "w": 76, "h": 96, "emoji": "🎢", "lines": ["스카이"], "roomTag": "2-7", "cat": "science", "isParents": false, "multiTitle": ""}, {"ids": [24], "x": 262, "y": 872, "w": 76, "h": 196, "emoji": "🏆", "lines": ["교집합", "퀴즈쇼"], "roomTag": "2-8·2-9", "cat": "game", "isParents": false, "multiTitle": ""}, {"ids": [25], "x": 262, "y": 1072, "w": 76, "h": 96, "emoji": "🎨", "lines": ["아뜰리에"], "roomTag": "2-10", "cat": "food", "isParents": false, "multiTitle": ""}, {"ids": [20], "x": 182, "y": 322, "w": 76, "h": 96, "emoji": "🎯", "lines": ["소프라", "테스"], "roomTag": "2-4", "cat": "game", "isParents": false, "multiTitle": ""}, {"ids": [19], "x": 22, "y": 22, "w": 76, "h": 296, "emoji": "🍪", "lines": ["애그부", "전시·쿠키·캐리커쳐"], "roomTag": "2-1~2-3", "cat": "food", "isParents": false, "multiTitle": ""}]}}};
 
     const FORM_CONFIG = {
       studentFormUrl: "",
@@ -3773,6 +1407,14 @@
     let currentJudgeTargetBooth = null;
     let judgeCurrentScores = { relevance: 16, completeness: 16, participation: 16, sustainability: 16, responsiveness: 16 };
 
+    function isMobile() {
+      return window.innerWidth < 768;
+    }
+
+    function getActivePlan(fl) {
+      return FLOOR_PLANS_BY_MODE[isMobile() ? "V" : "H"][fl];
+    }
+
     if (!("closedBy" in HTMLDialogElement.prototype)) {
       const outside = (e, dlg) => {
         const r = dlg.getBoundingClientRect();
@@ -3791,6 +1433,10 @@
       el.classList.add("show");
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function openFestivalGuide() {
+      document.getElementById("festivalDialog").showModal();
     }
 
     function getFilteredBooths() {
@@ -3814,7 +1460,8 @@
     }
 
     function renderMap() {
-      const plan = FLOOR_PLANS[currentFloor];
+      const plan = getActivePlan(currentFloor);
+      const mobileMode = isMobile();
       const container = document.getElementById("mapPerspective");
       const matchedIds = new Set(getFilteredBooths().map(b => b.id));
       const filterActive = (currentCat !== "all" || searchQuery.trim().length > 0);
@@ -3822,7 +1469,7 @@
 
       let svg = `<svg viewBox="${plan.viewBox}" class="floor-svg" xmlns="http://www.w3.org/2000/svg">`;
 
-      // Building Wings (Z-shape actual footprint)
+      // Building Wings (Actual Z-shape footprint; 90-deg rotated vertically on mobile)
       for (const wg of plan.wings) {
         if (is3D) {
           svg += `<rect x="${wg.x}" y="${wg.y + 8}" width="${wg.w}" height="${wg.h}" rx="10" fill="#CBD5E1"/>`;
@@ -3830,21 +1477,21 @@
         svg += `<rect x="${wg.x}" y="${wg.y}" width="${wg.w}" height="${wg.h}" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>`;
       }
 
-      // Non-booth rooms, offices, utilities (from exact 47x85 grid)
+      // Facilities & Regular Classrooms
       for (const fac of plan.facilities) {
-        let fill = "#F8FAFC", stroke = "#CBD5E1", txtColor = "#475569", fSize = 13;
+        let fill = "#F8FAFC", stroke = "#CBD5E1", txtColor = "#475569", fSize = mobileMode ? 15 : 13.5;
         if (fac.kind === "office") {
-          fill = "#FFF7ED"; stroke = "#FDBA74"; txtColor = "#9A3412"; fSize = 12.5;
+          fill = "#FFF7ED"; stroke = "#FDBA74"; txtColor = "#9A3412"; fSize = mobileMode ? 14 : 13;
         } else if (fac.kind === "util") {
-          fill = "#F1F5F9"; stroke = "#E2E8F0"; txtColor = "#64748B"; fSize = 11;
+          fill = "#F1F5F9"; stroke = "#E2E8F0"; txtColor = "#64748B"; fSize = mobileMode ? 12.5 : 11;
         } else if (fac.kind === "outdoor") {
-          fill = "#ECFDF5"; stroke = "#A7F3D0"; txtColor = "#065F46"; fSize = 15;
+          fill = "#ECFDF5"; stroke = "#A7F3D0"; txtColor = "#065F46"; fSize = mobileMode ? 18 : 16;
         }
 
         const cx = fac.x + fac.w / 2;
         const cy = fac.y + fac.h / 2;
-        if (fac.w < 68 && fac.title.length > 4) fSize = 10;
-        if (fac.w < 46 && fac.title.length > 2) fSize = 9.5;
+        if (fac.w < 74 && fac.title.length > 3) fSize = mobileMode ? 11.5 : 10;
+        if (fac.w < 46 && fac.title.length > 2) fSize = 10;
 
         svg += `<g class="facility-block" onclick="onFacilityTap('${fac.fullTitle.replace(/'/g, "\\'")}')">`;
         svg += `<rect x="${fac.x}" y="${fac.y}" width="${fac.w}" height="${fac.h}" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`;
@@ -3852,7 +1499,7 @@
         svg += `</g>`;
       }
 
-      // Highlighted Booth Blocks with Large Readable Fonts
+      // Highlighted Club Booths with Event Emojis & Large Readable Fonts
       for (const blk of plan.blocks) {
         const pal = PALETTE[blk.cat] || PALETTE.romance;
         const isSelected = blk.ids.includes(selectedBoothId);
@@ -3868,46 +1515,56 @@
 
         svg += `<g class="booth-block ${dimmed ? "dimmed" : ""} ${isSelected ? "selected" : ""}" onclick="${clickHandler}">`;
         if (is3D) {
-          svg += `<rect x="${blk.x}" y="${blk.y + depth}" width="${blk.w}" height="${blk.h}" rx="6" fill="${pal.side}"/>`;
+          svg += `<rect x="${blk.x}" y="${blk.y + depth}" width="${blk.w}" height="${blk.h}" rx="8" fill="${pal.side}"/>`;
         }
-        svg += `<rect class="block-top" x="${blk.x}" y="${blk.y}" width="${blk.w}" height="${blk.h}" rx="6" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="${isSelected ? 3.5 : 2}"/>`;
+        svg += `<rect class="block-top" x="${blk.x}" y="${blk.y}" width="${blk.w}" height="${blk.h}" rx="8" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="${isSelected ? 4 : 2.2}"/>`;
 
-        // Adaptive Large Typography so labels stay bold and readable
-        let titleSize = blk.w >= 180 ? 22 : (blk.w >= 130 ? 19 : 17);
-        if (blk.lines.length === 1 && blk.lines[0].length >= 10 && blk.w < 220) titleSize = 18;
-        const tagSize = blk.w >= 130 ? 13.5 : 12;
+        // Adaptive Large Typography + Event Emoji
+        let titleSize = mobileMode
+          ? (blk.w >= 160 ? 24 : (blk.w >= 100 ? 21 : 19))
+          : (blk.w >= 180 ? 23 : (blk.w >= 130 ? 20 : 18));
+        if (blk.lines.length === 1 && blk.lines[0].length >= 4 && blk.w < 86) titleSize = 16.5;
+        if (blk.lines.some(l => l.length >= 6) && blk.w < 86) titleSize = 15;
+        const emojiSize = blk.h >= 95 ? (mobileMode ? 24 : 21) : 18;
+        const tagSize = mobileMode ? 13.5 : 13;
 
-        const totalLines = blk.lines.length + (blk.roomTag ? 1 : 0);
-        const lineGap = titleSize + 3;
-        let startY = cy - ((totalLines - 1) * lineGap) / 2 + titleSize * 0.32;
+        const showEmoji = blk.h >= 78;
+        const lineGap = titleSize + 4;
+        const blockContentH = (showEmoji ? emojiSize + 4 : 0) + (blk.roomTag ? tagSize + 5 : 0) + blk.lines.length * lineGap;
+        let curY = cy - blockContentH / 2 + (showEmoji ? emojiSize * 0.85 : titleSize * 0.75);
 
+        if (showEmoji) {
+          svg += `<text x="${cx}" y="${curY}" text-anchor="middle" font-size="${emojiSize}" style="pointer-events:none;">${blk.emoji}</text>`;
+          curY += tagSize + 7;
+        }
         if (blk.roomTag) {
-          svg += `<text x="${cx}" y="${startY - 2}" text-anchor="middle" font-size="${tagSize}" fill="${pal.badge}" class="map-sublabel">${blk.roomTag}</text>`;
-          startY += tagSize + 5;
+          svg += `<text x="${cx}" y="${curY}" text-anchor="middle" font-size="${tagSize}" fill="${pal.badge}" class="map-sublabel">${blk.roomTag}</text>`;
+          curY += titleSize + 5;
         }
         blk.lines.forEach((ln, idx) => {
-          svg += `<text x="${cx}" y="${startY + idx * lineGap}" text-anchor="middle" font-size="${titleSize}" fill="${pal.text}" class="map-label">${ln}</text>`;
+          const textLine = (!showEmoji && idx === 0) ? `${blk.emoji} ${ln}` : ln;
+          svg += `<text x="${cx}" y="${curY + idx * lineGap}" text-anchor="middle" font-size="${titleSize}" fill="${pal.text}" class="map-label">${textLine}</text>`;
         });
 
         const isVoted = blk.ids.some(id => studentVotes.has(id));
         const isScored = blk.ids.some(id => judgeScoredMap[id] != null);
         if (isVoted) {
-          svg += `<circle cx="${blk.x + blk.w - 14}" cy="${blk.y + 14}" r="10" fill="#FF4D4F" stroke="#FFFFFF" stroke-width="2"/>`;
-          svg += `<path d="M${blk.x + blk.w - 18} ${blk.y + 12.5}c1.2-2 3.8-1.3 4 .6.2-1.9 2.8-2.6 4-.6 1.2 2-1.3 4.5-4 6.5-2.7-2-5.2-4.5-4-6.5z" fill="#FFFFFF"/>`;
+          svg += `<circle cx="${blk.x + blk.w - 14}" cy="${blk.y + 14}" r="11" fill="#FF4D4F" stroke="#FFFFFF" stroke-width="2"/>`;
+          svg += `<path d="M${blk.x + blk.w - 18.5} ${blk.y + 12.5}c1.4-2.2 4.2-1.4 4.5.7.3-2.1 3.1-2.9 4.5-.7 1.3 2.2-1.4 4.8-4.5 7-3.1-2.2-5.8-4.8-4.5-7z" fill="#FFFFFF"/>`;
         } else if (isScored) {
-          svg += `<circle cx="${blk.x + blk.w - 14}" cy="${blk.y + 14}" r="10" fill="#4CAF50" stroke="#FFFFFF" stroke-width="2"/>`;
-          svg += `<polyline points="${blk.x + blk.w - 18.5},${blk.y + 14} ${blk.x + blk.w - 15},${blk.y + 17.5} ${blk.x + blk.w - 9.5},${blk.y + 10.5}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+          svg += `<circle cx="${blk.x + blk.w - 14}" cy="${blk.y + 14}" r="11" fill="#4CAF50" stroke="#FFFFFF" stroke-width="2"/>`;
+          svg += `<polyline points="${blk.x + blk.w - 19},${blk.y + 14} ${blk.x + blk.w - 15},${blk.y + 18} ${blk.x + blk.w - 9},${blk.y + 10}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
         }
 
         if (isSelected) {
           const py = blk.y + 2;
-          svg += `<circle cx="${cx}" cy="${py}" r="14" fill="rgba(22,119,255,0.35)" class="pin-pulse"/>`;
-          svg += `<path d="M${cx} ${py + 6}c-7-8.5-11-14-11-19.5a11 11 0 1 1 22 0c0 5.5-4 11-11 19.5z" fill="#1677FF" stroke="#FFFFFF" stroke-width="2.2"/>`;
-          svg += `<circle cx="${cx}" cy="${py - 13.5}" r="4" fill="#FFFFFF"/>`;
+          svg += `<circle cx="${cx}" cy="${py}" r="15" fill="rgba(22,119,255,0.35)" class="pin-pulse"/>`;
+          svg += `<path d="M${cx} ${py + 6}c-7.5-9-11.5-15-11.5-20.5a11.5 11.5 0 1 1 23 0c0 5.5-4 11.5-11.5 20.5z" fill="#1677FF" stroke="#FFFFFF" stroke-width="2.4"/>`;
+          svg += `<circle cx="${cx}" cy="${py - 14.5}" r="4.2" fill="#FFFFFF"/>`;
         } else if (filterActive && hasMatch) {
           const py = blk.y + 4;
-          svg += `<path d="M${cx} ${py + 4}c-5.5-6.5-8.5-10.5-8.5-14.5a8.5 8.5 0 1 1 17 0c0 4-3 8-8.5 14.5z" fill="#14B8A6" stroke="#FFFFFF" stroke-width="2"/>`;
-          svg += `<circle cx="${cx}" cy="${py - 10.5}" r="3" fill="#FFFFFF"/>`;
+          svg += `<path d="M${cx} ${py + 4}c-6-7-9-11-9-15.5a9 9 0 1 1 18 0c0 4.5-3 8.5-9 15.5z" fill="#14B8A6" stroke="#FFFFFF" stroke-width="2"/>`;
+          svg += `<circle cx="${cx}" cy="${py - 11.5}" r="3.2" fill="#FFFFFF"/>`;
         }
 
         svg += `</g>`;
@@ -3938,18 +1595,16 @@
     }
 
     function getDefaultFloorCamera(fl) {
-      if (window.innerWidth >= 768) return { x: 0, y: 0, s: 1 };
-      // On mobile (< 768px), focus cleanly at readable scale on main booths of each floor
-      const plan = FLOOR_PLANS[fl];
-      if (!plan || !plan.blocks.length) return { x: 0, y: 0, s: 0.95 };
-      const focusMap = {
-        1: { x: 210, y: -110, s: 1.05 }, // 시청각실 (시퀀스)
-        2: { x: 70,  y: 35,   s: 0.95 }, // 대강당~특별실~도서관
-        3: { x: -45, y: 35,   s: 0.95 }, // 1-6~1-9, 3-10, 홈베이스
-        4: { x: -55, y: 40,   s: 0.95 }, // 과학실, 1-3
-        5: { x: -65, y: 20,   s: 0.92 }  // 1-1~2-10
+      if (!isMobile()) return { x: 0, y: 0, s: 1.0 };
+      // 90-deg rotated vertical plan fits phone width naturally! Default zoom 1.25x centers cleanly on booths with large fonts
+      const focusMapV = {
+        1: { x: 25,  y: 120, s: 1.25 },
+        2: { x: -10, y: 80,  s: 1.22 },
+        3: { x: -15, y: -40, s: 1.25 },
+        4: { x: -20, y: -55, s: 1.25 },
+        5: { x: -10, y: 0,   s: 1.20 }
       };
-      return focusMap[fl] || { x: 0, y: 0, s: 0.95 };
+      return focusMapV[fl] || { x: 0, y: 0, s: 1.2 };
     }
 
     function selectFloor(floor) {
@@ -3976,14 +1631,14 @@
     }
 
     function zoomBy(factor) {
-      camScale = Math.max(0.45, Math.min(3.6, +(camScale * factor).toFixed(2)));
+      camScale = Math.max(0.55, Math.min(3.8, +(camScale * factor).toFixed(2)));
       applyCameraTransform();
     }
 
     function fitWholeFloor() {
       camX = 0;
-      camY = 0;
-      camScale = window.innerWidth < 768 ? +(Math.min(0.47, (window.innerWidth - 28) / 820)).toFixed(2) : 1.0;
+      camY = isMobile() ? 22 : 0;
+      camScale = isMobile() ? 0.94 : 1.0;
       applyCameraTransform();
       showToast(`${currentFloor}층 전체 배치도 보기`);
     }
@@ -4003,13 +1658,11 @@
       renderMap();
     }
 
-    // Multi-Touch Pinch-Zoom, Double-Tap Zoom, Wheel Zoom & Single-Pointer Drag Pan
     (function setupPanZoom() {
       const vp = document.getElementById("mapViewport");
       const layer = document.getElementById("mapPanLayer");
       const ptrs = new Map();
-      let mode = null; // 'pan' | 'pinch'
-      let startX = 0, startY = 0, origX = 0, origY = 0, moved = false;
+      let mode = null, startX = 0, startY = 0, origX = 0, origY = 0, moved = false;
       let pinchStartDist = 0, pinchStartScale = 1, lastTapTime = 0;
 
       function dist(p1, p2) {
@@ -4029,7 +1682,7 @@
 
           const now = Date.now();
           if (now - lastTapTime < 280 && !e.target.closest(".booth-block")) {
-            camScale = camScale > 1.3 ? (window.innerWidth < 768 ? 0.55 : 1.0) : 1.85;
+            camScale = camScale > 1.45 ? 0.94 : 1.9;
             applyCameraTransform();
             lastTapTime = 0;
           } else {
@@ -4051,7 +1704,7 @@
         if (mode === "pinch" && ptrs.size >= 2) {
           const pts = [...ptrs.values()];
           const d = dist(pts[0], pts[1]);
-          camScale = Math.max(0.45, Math.min(3.6, +(pinchStartScale * (d / pinchStartDist)).toFixed(2)));
+          camScale = Math.max(0.55, Math.min(3.8, +(pinchStartScale * (d / pinchStartDist)).toFixed(2)));
           applyCameraTransform();
           moved = true;
         } else if (mode === "pan" && ptrs.size === 1) {
@@ -4059,8 +1712,8 @@
           const dy = e.clientY - startY;
           if (Math.hypot(dx, dy) > 6) moved = true;
           if (moved) {
-            const limitX = 480 * Math.max(1, camScale);
-            const limitY = 340 * Math.max(1, camScale);
+            const limitX = 360 * Math.max(1, camScale);
+            const limitY = 460 * Math.max(1, camScale);
             camX = Math.max(-limitX, Math.min(limitX, origX + dx));
             camY = Math.max(-limitY, Math.min(limitY, origY + dy));
             applyCameraTransform();
@@ -4091,7 +1744,7 @@
       vp.addEventListener("wheel", (e) => {
         e.preventDefault();
         const factor = e.deltaY < 0 ? 1.12 : 0.89;
-        camScale = Math.max(0.45, Math.min(3.6, +(camScale * factor).toFixed(2)));
+        camScale = Math.max(0.55, Math.min(3.8, +(camScale * factor).toFixed(2)));
         applyCameraTransform();
       }, { passive: false });
     })();
@@ -4154,7 +1807,7 @@
       body.innerHTML = list.map(b => {
         let badge = `<span class="list-badge">${b.floor}F</span>`;
         if (userSession?.role === "student" && studentVotes.has(b.id)) {
-          badge = `<span class="list-badge voted">하트</span>`;
+          badge = `<span class="list-badge voted">❤️ 하트</span>`;
         } else if (userSession?.role === "judge" && judgeScoredMap[b.id] != null) {
           badge = `<span class="list-badge scored">${judgeScoredMap[b.id]}점</span>`;
         }
@@ -4162,7 +1815,7 @@
           <div class="list-item ${b.id === selectedBoothId ? "active" : ""}" onclick="selectBooth(${b.id}, true)">
             <div style="min-width:0;">
               <div class="list-item-code">${b.floor}F · ${highlightText(b.room, q)}</div>
-              <div class="list-item-title">${highlightText(b.name, q)}</div>
+              <div class="list-item-title">${b.emoji} ${highlightText(b.name, q)}</div>
               <div class="list-item-sub">${highlightText(b.topic, q)}</div>
             </div>
             ${badge}
@@ -4172,20 +1825,20 @@
     }
 
     function centerSelectedBoothInView(floor, id) {
-      const plan = FLOOR_PLANS[floor];
+      const plan = getActivePlan(floor);
       if (!plan) return;
       const blk = plan.blocks.find(x => x.ids.includes(id));
       if (!blk) return;
       const vb = plan.viewBox.split(" ").map(Number);
-      const vbW = vb[2] || 1180, vbH = vb[3] || 600;
+      const vbW = vb[2] || 640, vbH = vb[3] || 1215;
       const cx = blk.x + blk.w / 2;
       const cy = blk.y + blk.h / 2;
 
-      if (window.innerWidth < 768) {
+      if (isMobile()) {
         const svgEl = document.querySelector(".floor-svg");
-        const w = svgEl ? svgEl.clientWidth : 820;
+        const w = svgEl ? svgEl.clientWidth : 376;
         const h = w * (vbH / vbW);
-        camScale = 1.05;
+        camScale = 1.32;
         const dx = (0.5 - cx / vbW) * w * camScale;
         const dy = (0.5 - cy / vbH) * h * camScale;
         camX = Math.round(dx);
@@ -4202,7 +1855,7 @@
       if (!b) return;
       selectedBoothId = b.id;
       if (currentFloor !== b.floor) currentFloor = b.floor;
-      if (fromList && window.innerWidth < 768) closeListDrawer();
+      if (fromList && isMobile()) closeListDrawer();
       document.body.classList.add("has-detail-open");
       renderMap();
       renderDetailSheet(b);
@@ -4223,13 +1876,13 @@
       let primaryBtn = "";
       if (userSession?.role === "student") {
         const voted = studentVotes.has(b.id);
-        primaryBtn = `<button type="button" class="btn-pill-primary ${voted ? "is-voted" : ""}" onclick="toggleStudentVote(${b.id})">${voted ? "하트 취소" : "하트 투표"}</button>`;
+        primaryBtn = `<button type="button" class="btn-pill-primary ${voted ? "is-voted heart-pop" : ""}" onclick="toggleStudentVote(${b.id})">${voted ? "❤️ 하트 취소" : "🤍 하트 투표"}</button>`;
       } else if (userSession?.role === "judge") {
         const sc = judgeScoredMap[b.id];
-        primaryBtn = `<button type="button" class="btn-pill-primary" onclick="openJudgeDialog(${b.id})">${sc != null ? `재채점 (${sc}점)` : "현장 심사 채점"}</button>`;
+        primaryBtn = `<button type="button" class="btn-pill-primary" onclick="openJudgeDialog(${b.id})">${sc != null ? `✅ 재채점 (${sc}점)` : "⚖️ 현장 심사 채점"}</button>`;
       } else {
         const bm = bookmarks.has(b.id);
-        primaryBtn = `<button type="button" class="btn-pill-primary" onclick="toggleBookmark(${b.id})">${bm ? "즐겨찾기 해제" : "즐겨찾기"}</button>`;
+        primaryBtn = `<button type="button" class="btn-pill-primary" onclick="toggleBookmark(${b.id})">${bm ? "★ 즐겨찾기 해제" : "☆ 즐겨찾기"}</button>`;
       }
 
       const timesHtml = b.timetable_lines.map(line => `<li>${escapeHtml(line)}</li>`).join("");
@@ -4238,7 +1891,7 @@
         <div class="detail-top-bar">
           <div>
             <div class="detail-code">${b.floor}F · ${escapeHtml(b.room)} · ${escapeHtml(b.official_type)}</div>
-            <h2 class="detail-title">${escapeHtml(b.name)}</h2>
+            <h2 class="detail-title">${b.emoji} ${escapeHtml(b.name)}</h2>
             <p class="detail-sub">지도교사 ${escapeHtml(b.teacher)} · ${escapeHtml(b.members)} · ${escapeHtml(b.leader)}</p>
           </div>
           <button type="button" class="list-close-btn" onclick="closeDetailSheet()" aria-label="상세 닫기">
@@ -4260,7 +1913,7 @@
 
         <div class="detail-section">
           <div class="detail-section-label">주제 및 소개</div>
-          <p style="font-weight:700; color:var(--text-primary); margin:0 0 6px; font-size:15px;">${escapeHtml(b.topic)}</p>
+          <p style="font-weight:700; color:var(--text-primary); margin:0 0 6px; font-size:15.5px;">${escapeHtml(b.topic)}</p>
           <p class="detail-desc">${escapeHtml(b.desc)}</p>
         </div>
 
@@ -4281,7 +1934,7 @@
     function focusOnBooth(floor, id) {
       currentFloor = floor;
       selectedBoothId = id;
-      if (window.innerWidth < 768) {
+      if (isMobile()) {
         closeListDrawer();
         document.getElementById("detailSheet").classList.remove("open");
         document.body.classList.remove("has-detail-open");
@@ -4299,7 +1952,7 @@
         <div class="detail-top-bar">
           <div>
             <div class="detail-code">3F · 3층 홈베이스 · 축하 특별 부스 (심사 제외)</div>
-            <h2 class="detail-title">학부모회 특별 체험관</h2>
+            <h2 class="detail-title">📸 학부모회 특별 체험관</h2>
             <p class="detail-sub">운양고 학부모회 지원 운영</p>
           </div>
           <button type="button" class="list-close-btn" onclick="closeDetailSheet()" aria-label="상세 닫기">
@@ -4316,17 +1969,17 @@
 
     function openMultiBooths(ids, title) {
       const wrap = document.getElementById("multiBoothBody");
-      document.getElementById("multiDialogTitle").textContent = `${title} 동아리 선택`;
+      document.getElementById("multiDialogTitle").textContent = `🎤 ${title} 동아리 선택`;
       wrap.innerHTML = ids.map(id => {
         const b = BOOTHS.find(x => x.id === id);
         if (!b) return "";
         return `
           <div class="multi-item" onclick="document.getElementById('multiBoothDialog').close(); selectBooth(${b.id});">
             <div>
-              <div style="font-weight:700; font-size:15.5px;">${escapeHtml(b.name)}</div>
-              <div style="font-size:13px; color:var(--text-secondary);">${escapeHtml(b.topic)}</div>
+              <div style="font-weight:700; font-size:16px;">${b.emoji} ${escapeHtml(b.name)}</div>
+              <div style="font-size:13.5px; color:var(--text-secondary);">${escapeHtml(b.topic)}</div>
             </div>
-            <span style="color:var(--green); font-weight:700; font-size:13.5px;">상세</span>
+            <span style="color:var(--green); font-weight:700; font-size:14px;">상세</span>
           </div>
         `;
       }).join("");
@@ -4336,7 +1989,7 @@
     function shareBooth(id) {
       const b = BOOTHS.find(x => x.id === id);
       if (!b) return;
-      const text = `[2026 운양고 동아리 발표회] ${b.name} (${b.floor}F ${b.room})`;
+      const text = `[2026 운양고 동아리 발표회] ${b.emoji} ${b.name} (${b.floor}F ${b.room})`;
       if (navigator.clipboard) {
         navigator.clipboard.writeText(`${text} - ${location.href}`).then(() => showToast("부스 위치 정보를 복사했습니다."));
       } else {
@@ -4385,7 +2038,7 @@
       localStorage.setItem("uny_user_session_v1", JSON.stringify(userSession));
       document.getElementById("roleDialog").close();
       applySessionUI();
-      showToast(`${sid} ${sname}님, 부스 5곳에 하트를 눌러주세요.`);
+      showToast(`🎉 ${sid} ${sname}님, 부스 5곳에 하트를 눌러주세요!`);
     }
 
     function enterGeneralTeacher() {
@@ -4413,7 +2066,7 @@
       localStorage.setItem("uny_user_session_v1", JSON.stringify(userSession));
       document.getElementById("roleDialog").close();
       applySessionUI();
-      showToast(`${jname} 심사위원님 인증 완료 (전 부스 공통 심사)`);
+      showToast(`⚖️ ${jname} 심사위원님 인증 완료 (전 부스 공통 심사)`);
     }
 
     function applySessionUI() {
@@ -4428,22 +2081,22 @@
         pill.classList.add("active-student");
         label.textContent = `${userSession.name} (${studentVotes.size}/5)`;
         tray.classList.add("visible");
-        if (votedChip) votedChip.textContent = `내 하트 (${studentVotes.size})`;
+        if (votedChip) votedChip.textContent = `❤️ 내 하트 (${studentVotes.size})`;
         renderVoteTray();
       } else if (userSession?.role === "judge") {
         pill.classList.add("active-judge");
         const cnt = Object.keys(judgeScoredMap).length;
         label.textContent = `${userSession.name} (${cnt}/25)`;
         tray.classList.remove("visible");
-        if (votedChip) votedChip.textContent = `미채점 (${25 - cnt})`;
+        if (votedChip) votedChip.textContent = `⚖️ 미채점 (${25 - cnt})`;
       } else if (userSession?.role === "teacher") {
         label.textContent = "참관 모드";
         tray.classList.remove("visible");
-        if (votedChip) votedChip.textContent = `즐겨찾기 (${bookmarks.size})`;
+        if (votedChip) votedChip.textContent = `⭐ 즐겨찾기 (${bookmarks.size})`;
       } else {
         label.textContent = "로그인";
         tray.classList.remove("visible");
-        if (votedChip) votedChip.textContent = `즐겨찾기 (${bookmarks.size})`;
+        if (votedChip) votedChip.textContent = `⭐ 즐겨찾기 (${bookmarks.size})`;
       }
 
       renderMap();
@@ -4481,11 +2134,11 @@
       const wrap = document.getElementById("voteChipsWrap");
       wrap.innerHTML = [...studentVotes].map(id => {
         const b = BOOTHS.find(x => x.id === id);
-        return b ? `<span class="vote-mini-chip" onclick="toggleStudentVote(${id})">${escapeHtml(b.name)} ×</span>` : "";
+        return b ? `<span class="vote-mini-chip" onclick="toggleStudentVote(${id})">${b.emoji} ${escapeHtml(b.name)} ×</span>` : "";
       }).join("");
       const btn = document.getElementById("voteSubmitBtn");
       btn.classList.toggle("ready", cnt === 5);
-      btn.textContent = cnt === 5 ? "구글 폼 제출" : `${cnt}/5 선택됨`;
+      btn.textContent = cnt === 5 ? "🚀 구글 폼 제출" : `${cnt}/5 선택됨`;
     }
 
     function submitStudentVoteToForm() {
@@ -4511,7 +2164,7 @@
       const b = BOOTHS.find(x => x.id === boothId);
       if (!b) return;
       currentJudgeTargetBooth = b;
-      document.getElementById("judgeTargetClub").textContent = `${b.name} (${b.floor}F · ${b.room})`;
+      document.getElementById("judgeTargetClub").textContent = `${b.emoji} ${b.name} (${b.floor}F · ${b.room})`;
       document.getElementById("judgeMemoInput").value = "";
       renderJudgeSliders();
       document.getElementById("judgeDialog").showModal();
@@ -4561,7 +2214,7 @@
       applySessionUI();
 
       if (!FORM_CONFIG.judgeFormUrl) {
-        showToast(`${currentJudgeTargetBooth.name} (${total}점) 저장 완료`);
+        showToast(`✅ ${currentJudgeTargetBooth.name} (${total}점) 저장 완료`);
         return;
       }
       const params = new URLSearchParams({ usp: "pp_url" });
@@ -4577,6 +2230,18 @@
       if (je.memo && memo) params.set(je.memo, memo);
       window.open(`${FORM_CONFIG.judgeFormUrl.split("?")[0]}?${params.toString()}`, "_blank");
     }
+
+    let _lastMobileState = isMobile();
+    window.addEventListener("resize", () => {
+      const cur = isMobile();
+      if (cur !== _lastMobileState) {
+        _lastMobileState = cur;
+        const cam = getDefaultFloorCamera(currentFloor);
+        camX = cam.x; camY = cam.y; camScale = cam.s;
+        applyCameraTransform();
+        renderMap();
+      }
+    });
 
     window.addEventListener("DOMContentLoaded", () => {
       const cam = getDefaultFloorCamera(currentFloor);
