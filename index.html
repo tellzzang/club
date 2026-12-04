@@ -341,6 +341,19 @@
     }
 
     /* Floor Selector (Bottom-Left) */
+    .floor-switcher, .map-controls {
+      transition: left 0.22s ease, right 0.22s ease;
+    }
+
+    @media (min-width: 768px) {
+      body.has-list-open .floor-switcher {
+        left: 364px;
+      }
+      body.has-detail-open .map-controls {
+        right: 388px;
+      }
+    }
+
     .floor-switcher {
       position: fixed;
       left: 16px;
@@ -2278,11 +2291,13 @@
 
     function openListDrawer() {
       document.getElementById("listDrawer").classList.add("open");
+      document.body.classList.add("has-list-open");
       renderListDrawer();
     }
 
     function closeListDrawer() {
       document.getElementById("listDrawer").classList.remove("open");
+      document.body.classList.remove("has-list-open");
     }
 
     function highlightText(text, q) {
@@ -2325,19 +2340,48 @@
       }).join("");
     }
 
+    function centerSelectedBoothInView(floor, id) {
+      const plan = FLOOR_PLANS[floor];
+      if (!plan) return;
+      const blk = plan.blocks.find(x => x.ids.includes(id));
+      if (!blk) return;
+      const vb = plan.viewBox.split(" ").map(Number);
+      const vbW = vb[2] || 560, vbH = vb[3] || 440;
+      const cx = blk.x + blk.w / 2;
+      const cy = blk.y + blk.h / 2;
+      if (window.innerWidth < 768) {
+        // Shift map up so selected booth sits cleanly in upper visible half above bottom sheet
+        const normY = (cy / vbH) - 0.5;
+        camX = Math.round(((0.5 - cx / vbW)) * 180);
+        camY = Math.round(-135 - normY * 140);
+        applyCameraTransform();
+      } else {
+        camX = 0;
+        camY = 0;
+        applyCameraTransform();
+      }
+    }
+
     function selectBooth(id, fromList) {
       const b = BOOTHS.find(x => x.id === id);
       if (!b) return;
       selectedBoothId = b.id;
       if (currentFloor !== b.floor) currentFloor = b.floor;
       if (fromList && window.innerWidth < 768) closeListDrawer();
+      document.body.classList.add("has-detail-open");
       renderMap();
       renderDetailSheet(b);
+      centerSelectedBoothInView(b.floor, b.id);
     }
 
     function closeDetailSheet() {
       selectedBoothId = null;
       document.getElementById("detailSheet").classList.remove("open");
+      document.body.classList.remove("has-detail-open");
+      if (window.innerWidth < 768) {
+        camX = 0; camY = 0;
+        applyCameraTransform();
+      }
       renderMap();
     }
 
