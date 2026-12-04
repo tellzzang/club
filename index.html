@@ -43,7 +43,7 @@
       background-color: var(--bg-canvas);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      font-size: 14px;
+      font-size: 15px;
       line-height: 1.5;
     }
 
@@ -51,7 +51,6 @@
       font-family: inherit;
     }
 
-    /* Full-bleed Map Viewport */
     #app {
       position: relative;
       width: 100vw;
@@ -69,8 +68,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background-image:
-        radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.05) 1px, transparent 0);
+      background-image: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.055) 1px, transparent 0);
       background-size: 28px 28px;
     }
 
@@ -84,7 +82,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     #mapPanLayer.dragging {
@@ -93,18 +91,18 @@
 
     #mapPerspective {
       transform-origin: center center;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #mapPerspective.is-3d {
-      transform: perspective(1300px) rotateX(40deg) rotateZ(-14deg) scale(0.96);
+      transform: perspective(1500px) rotateX(28deg) rotateZ(-8deg) scale(0.95);
     }
 
     .floor-svg {
-      width: min(88vw, 620px);
+      width: min(94vw, 1080px);
       height: auto;
       display: block;
-      filter: drop-shadow(0 18px 34px rgba(15, 23, 42, 0.12));
+      filter: drop-shadow(0 12px 28px rgba(15, 23, 42, 0.10));
       user-select: none;
     }
 
@@ -118,12 +116,12 @@
     }
 
     .booth-block.dimmed {
-      opacity: 0.35;
+      opacity: 0.30;
     }
 
     .booth-block.selected .block-top {
       stroke: #1677FF;
-      stroke-width: 2.5;
+      stroke-width: 3.5;
     }
 
     .facility-block {
@@ -136,10 +134,10 @@
 
     .map-label {
       font-family: var(--font-sans);
-      font-weight: 700;
+      font-weight: 800;
       paint-order: stroke;
-      stroke: rgba(255, 255, 255, 0.94);
-      stroke-width: 3.5px;
+      stroke: rgba(255, 255, 255, 0.96);
+      stroke-width: 5px;
       stroke-linejoin: round;
       pointer-events: none;
     }
@@ -148,16 +146,22 @@
       font-family: var(--font-sans);
       font-weight: 600;
       paint-order: stroke;
-      stroke: rgba(255, 255, 255, 0.92);
-      stroke-width: 2.6px;
+      stroke: rgba(255, 255, 255, 0.94);
+      stroke-width: 3.5px;
       stroke-linejoin: round;
       pointer-events: none;
     }
 
+    .room-label {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      pointer-events: none;
+    }
+
     @keyframes pinPulse {
-      0% { transform: scale(0.85); opacity: 0.8; }
-      70% { transform: scale(1.75); opacity: 0; }
-      100% { transform: scale(1.75); opacity: 0; }
+      0% { transform: scale(0.85); opacity: 0.85; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
     }
 
     .pin-pulse {
@@ -166,7 +170,7 @@
       animation: pinPulse 1.8s ease-out infinite;
     }
 
-    /* Top Floating Controls */
+    /* Top Floating HUD */
     .top-hud {
       position: fixed;
       top: 12px;
@@ -183,15 +187,15 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      max-width: 860px;
+      max-width: 900px;
       pointer-events: auto;
     }
 
     .icon-square-btn {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       flex-shrink: 0;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 1px solid var(--border-default);
       background: var(--bg-surface);
       color: var(--text-primary);
@@ -200,27 +204,24 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-      transition: background 0.15s, border-color 0.15s;
     }
 
     .icon-square-btn:hover {
       background: #FAFAFA;
-      border-color: #BFBFBF;
     }
 
     .search-pill {
       flex: 1;
       min-width: 0;
-      height: 40px;
+      height: 44px;
       background: var(--bg-surface);
       border: 1px solid var(--border-default);
-      border-radius: 8px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
-      padding: 0 10px 0 12px;
+      padding: 0 10px 0 13px;
       gap: 8px;
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     .search-pill:focus-within {
@@ -238,7 +239,7 @@
       outline: none;
       background: transparent;
       width: 100%;
-      font-size: 14px;
+      font-size: 15px;
       color: var(--text-primary);
     }
 
@@ -262,14 +263,14 @@
     }
 
     .role-pill-btn {
-      height: 40px;
+      height: 44px;
       flex-shrink: 0;
       padding: 0 14px;
       border-radius: 9999px;
       border: 1px solid var(--border-default);
       background: var(--bg-surface);
       color: var(--text-primary);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -277,11 +278,6 @@
       cursor: pointer;
       box-shadow: var(--shadow-sm);
       white-space: nowrap;
-      transition: border-color 0.15s, background 0.15s;
-    }
-
-    .role-pill-btn:hover {
-      border-color: var(--green);
     }
 
     .role-pill-btn.active-student {
@@ -299,7 +295,7 @@
     .chips-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       overflow-x: auto;
       scrollbar-width: none;
       padding-bottom: 2px;
@@ -311,13 +307,13 @@
     }
 
     .filter-chip {
-      height: 34px;
-      padding: 0 14px;
+      height: 36px;
+      padding: 0 15px;
       border-radius: 9999px;
       border: 1px solid var(--border-default);
       background: var(--bg-surface);
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 500;
       white-space: nowrap;
       cursor: pointer;
@@ -325,22 +321,15 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: all 0.15s ease;
-    }
-
-    .filter-chip:hover {
-      border-color: #B8B8B8;
-      color: var(--text-primary);
     }
 
     .filter-chip.active {
       border-color: var(--green);
       color: #2E7D32;
       background: #F2FAF2;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    /* Floor Selector (Bottom-Left) */
     .floor-switcher, .map-controls {
       transition: left 0.22s ease, right 0.22s ease;
     }
@@ -354,38 +343,37 @@
       }
     }
 
+    /* Floor Selector (Bottom-Left) */
     .floor-switcher {
       position: fixed;
-      left: 16px;
-      bottom: 20px;
+      left: 14px;
+      bottom: 18px;
       z-index: 25;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 5px;
       box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
       gap: 2px;
-      width: 52px;
+      width: 54px;
     }
 
     .floor-btn {
-      width: 40px;
-      height: 38px;
+      width: 42px;
+      height: 40px;
       border: none;
       border-radius: 8px;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       position: relative;
-      transition: background 0.15s, color 0.15s;
     }
 
     .floor-btn:hover {
@@ -395,12 +383,12 @@
     .floor-btn.active {
       background: var(--bg-active-floor);
       color: var(--text-primary);
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .floor-dot {
-      width: 5px;
-      height: 5px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--green);
       position: absolute;
@@ -413,21 +401,55 @@
       display: block;
     }
 
-    /* Utility Controls (Bottom-Right) */
+    /* Bottom-Right Zoom + Compass + 3D Controls */
     .map-controls {
       position: fixed;
-      right: 16px;
-      bottom: 20px;
+      right: 14px;
+      bottom: 18px;
       z-index: 25;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .zoom-stack {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .zoom-btn {
+      width: 44px;
+      height: 40px;
+      border: none;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-btn:hover {
+      background: #F5F5F5;
+    }
+
+    .zoom-divider {
+      height: 1px;
+      background: var(--border-subtle);
+      width: 100%;
     }
 
     .compass-btn {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
@@ -436,17 +458,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.15s;
-    }
-
-    .compass-btn:hover {
-      transform: scale(1.05);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
     }
 
     .dim-toggle-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
       border: 1px solid var(--green);
       background: var(--bg-surface);
       color: var(--green);
@@ -458,7 +478,6 @@
       justify-content: center;
       font-size: 11px;
       font-weight: 700;
-      transition: all 0.15s;
     }
 
     .dim-toggle-btn.active {
@@ -467,10 +486,10 @@
       border-color: var(--green);
     }
 
-    /* Desktop Left List Drawer & Mobile Full-Screen List */
+    /* Search List Drawer & Detail Panel */
     .list-drawer {
       position: fixed;
-      top: 102px;
+      top: 108px;
       left: 12px;
       bottom: 20px;
       width: 340px;
@@ -489,25 +508,19 @@
     }
 
     .list-header {
-      padding: 12px 16px;
+      padding: 14px 16px;
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-weight: 600;
-      font-size: 14px;
-    }
-
-    .list-header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-weight: 700;
+      font-size: 15px;
     }
 
     .list-close-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       border: none;
       background: transparent;
       color: var(--text-muted);
@@ -530,14 +543,13 @@
     }
 
     .list-item {
-      padding: 12px 16px;
+      padding: 13px 16px;
       border-bottom: 1px solid #F3F3F3;
       cursor: pointer;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      transition: background 0.12s;
     }
 
     .list-item:hover {
@@ -549,21 +561,21 @@
     }
 
     .list-item-code {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
       font-weight: 500;
       margin-bottom: 2px;
     }
 
     .list-item-title {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 2px;
     }
 
     .list-item-sub {
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: var(--text-secondary);
       display: -webkit-box;
       -webkit-line-clamp: 1;
@@ -578,9 +590,9 @@
 
     .list-badge {
       flex-shrink: 0;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 9999px;
       background: var(--bg-muted);
       color: var(--text-secondary);
@@ -597,10 +609,10 @@
       color: #2E7D32;
     }
 
-    /* Booth Detail Panel (Desktop Right / Mobile Bottom Sheet) */
+    /* Booth Detail Panel */
     .detail-sheet {
       position: fixed;
-      top: 102px;
+      top: 108px;
       right: 16px;
       bottom: 20px;
       width: 360px;
@@ -626,7 +638,7 @@
       flex: 1;
       overflow-y: auto;
       overscroll-behavior: contain;
-      padding: 18px 20px 24px;
+      padding: 18px 20px 26px;
     }
 
     .detail-top-bar {
@@ -637,22 +649,22 @@
     }
 
     .detail-code {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-muted);
       font-weight: 500;
       margin-bottom: 4px;
     }
 
     .detail-title {
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 22px;
+      font-weight: 800;
       color: var(--text-primary);
       margin: 0 0 4px;
       line-height: 1.3;
     }
 
     .detail-sub {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--text-secondary);
       margin: 0 0 14px;
     }
@@ -666,32 +678,25 @@
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    .detail-actions-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .detail-actions-right {
+    .detail-actions-left, .detail-actions-right {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
     .btn-pill-primary {
-      height: 36px;
-      padding: 0 16px;
+      height: 40px;
+      padding: 0 18px;
       border-radius: 9999px;
       border: 1px solid var(--green);
       background: var(--green);
       color: #FFFFFF;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: background 0.15s;
     }
 
     .btn-pill-primary:hover {
@@ -705,28 +710,23 @@
     }
 
     .btn-pill-outline {
-      height: 36px;
-      padding: 0 14px;
+      height: 40px;
+      padding: 0 15px;
       border-radius: 9999px;
       border: 1px solid var(--green);
       background: var(--bg-surface);
       color: var(--green);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: background 0.15s;
-    }
-
-    .btn-pill-outline:hover {
-      background: var(--green-tint);
     }
 
     .btn-circle-icon {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       border: 1px solid var(--border-default);
       background: var(--bg-surface);
@@ -735,11 +735,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .btn-circle-icon:hover {
-      border-color: #B8B8B8;
-      color: var(--text-primary);
     }
 
     .detail-section {
@@ -752,14 +747,14 @@
     }
 
     .detail-section-label {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 6px;
     }
 
     .detail-desc {
-      font-size: 13.5px;
+      font-size: 14.5px;
       color: var(--text-secondary);
       line-height: 1.65;
       margin: 0;
@@ -772,7 +767,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 13px;
+      font-size: 14px;
       color: var(--text-secondary);
     }
 
@@ -780,23 +775,23 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .detail-tag {
       color: var(--blue);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
       background: var(--blue-tint);
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 9999px;
     }
 
-    /* Student Floating Vote Tray (Bottom Center) */
+    /* Student Floating Vote Tray */
     .vote-tray {
       position: fixed;
       left: 50%;
-      bottom: 20px;
+      bottom: 18px;
       transform: translateX(-50%);
       z-index: 26;
       background: var(--bg-surface);
@@ -815,7 +810,7 @@
     }
 
     .vote-tray-count {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text-primary);
       white-space: nowrap;
@@ -834,9 +829,9 @@
     }
 
     .vote-mini-chip {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 9999px;
       background: #FFF1F0;
       color: #CF1322;
@@ -846,13 +841,13 @@
     }
 
     .vote-submit-pill {
-      height: 32px;
+      height: 34px;
       padding: 0 14px;
       border-radius: 9999px;
       border: none;
       background: #E5E7EB;
       color: var(--text-muted);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
@@ -863,18 +858,17 @@
       color: #FFFFFF;
     }
 
-    /* Toast */
     .club-toast {
       position: fixed;
-      top: 64px;
+      top: 66px;
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
       z-index: 120;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.84);
       color: #FFFFFF;
-      padding: 9px 16px;
+      padding: 10px 18px;
       border-radius: 9999px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 500;
       opacity: 0;
       pointer-events: none;
@@ -890,7 +884,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Native <dialog> Styling (Modern Web Guidance Compliant) */
+    /* Native <dialog> Styling */
     dialog {
       border: 1px solid var(--border-default);
       border-radius: 14px;
@@ -927,7 +921,7 @@
 
     .dlg-title {
       margin: 0;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -952,11 +946,6 @@
       background: var(--bg-surface);
       cursor: pointer;
       text-align: left;
-      transition: border-color 0.15s, background 0.15s;
-    }
-
-    .role-choice-card:hover {
-      border-color: var(--green);
     }
 
     .role-choice-card.selected {
@@ -965,14 +954,14 @@
     }
 
     .role-choice-title {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 2px;
     }
 
     .role-choice-desc {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
     }
 
@@ -989,7 +978,7 @@
     }
 
     .field-label {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-secondary);
       margin-bottom: 4px;
@@ -998,11 +987,11 @@
 
     .field-input {
       width: 100%;
-      height: 38px;
+      height: 42px;
       padding: 0 12px;
       border-radius: 8px;
       border: 1px solid var(--border-default);
-      font-size: 14px;
+      font-size: 15px;
       color: var(--text-primary);
       outline: none;
     }
@@ -1013,7 +1002,7 @@
     }
 
     .field-error {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--danger);
       min-height: 18px;
     }
@@ -1025,17 +1014,12 @@
     }
 
     .preset-chip {
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 9999px;
       border: 1px solid var(--border-default);
       background: var(--bg-surface);
-      font-size: 12.5px;
+      font-size: 13px;
       cursor: pointer;
-    }
-
-    .preset-chip:hover {
-      border-color: var(--green);
-      color: var(--green);
     }
 
     .judge-row {
@@ -1045,7 +1029,7 @@
     .judge-row-head {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       margin-bottom: 4px;
     }
@@ -1067,20 +1051,21 @@
     }
 
     .step-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       border: 1px solid var(--border-default);
       background: var(--bg-surface);
       cursor: pointer;
       font-weight: 700;
+      font-size: 16px;
     }
 
     .judge-total-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
+      padding: 12px 14px;
       border-radius: 8px;
       background: #F4FBF4;
       border: 1px solid #C8E6C9;
@@ -1089,7 +1074,7 @@
     }
 
     .multi-item {
-      padding: 12px 14px;
+      padding: 14px;
       border: 1px solid var(--border-default);
       border-radius: 10px;
       margin-bottom: 8px;
@@ -1099,20 +1084,15 @@
       justify-content: space-between;
     }
 
-    .multi-item:hover {
-      border-color: var(--green);
-      background: #F9FDF9;
-    }
-
     /* Mobile Responsive Overrides (< 768px) */
     @media (max-width: 767px) {
       .floor-svg {
-        width: 94vw;
+        width: 820px;
       }
 
       .role-pill-btn {
-        padding: 0 10px;
-        font-size: 12px;
+        padding: 0 11px;
+        font-size: 13px;
       }
 
       .list-drawer {
@@ -1132,7 +1112,7 @@
         right: 0;
         bottom: 0;
         width: 100%;
-        max-height: 62dvh;
+        max-height: 58dvh;
         border-radius: 16px 16px 0 0;
         border-left: none;
         border-right: none;
@@ -1142,7 +1122,7 @@
 
       .sheet-drag-handle {
         display: block;
-        width: 36px;
+        width: 40px;
         height: 4px;
         border-radius: 2px;
         background: #D9D9D9;
@@ -1151,12 +1131,12 @@
       }
 
       .vote-tray {
-        bottom: 14px;
+        bottom: 16px;
         left: 78px;
         right: 68px;
         transform: none;
         max-width: none;
-        padding: 5px 6px 5px 10px;
+        padding: 6px 8px 6px 12px;
       }
 
       .vote-tray-chips {
@@ -1167,26 +1147,26 @@
 </head>
 <body>
   <div id="app">
-    <div id="mapViewport" aria-label="학교 실내 안내 지도">
+    <div id="mapViewport" aria-label="운양고 2026 교실 배치도">
       <div id="mapPanLayer">
-        <div id="mapPerspective" class="is-3d"></div>
+        <div id="mapPerspective"></div>
       </div>
     </div>
 
     <header class="top-hud">
       <div class="top-row">
         <button type="button" class="icon-square-btn" onclick="resetHome()" title="전체 보기" aria-label="전체 보기">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         </button>
         <div class="search-pill">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="searchInput" type="search" placeholder="동아리명, 교실, 체험 키워드 검색" aria-label="동아리 검색" oninput="handleSearchInput(this.value)" onfocus="openListDrawer()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" type="search" placeholder="동아리명, 교실, 체험 검색" aria-label="동아리 검색" oninput="handleSearchInput(this.value)" onfocus="openListDrawer()">
           <button type="button" id="searchClearBtn" class="clear-btn" onclick="clearSearch()" aria-label="검색어 지우기">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
           </button>
         </div>
         <button type="button" id="rolePillBtn" class="role-pill-btn" onclick="openRoleDialog()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span id="rolePillLabel">로그인</span>
         </button>
       </div>
@@ -1212,13 +1192,13 @@
     </nav>
 
     <div class="map-controls">
-      <button type="button" class="compass-btn" onclick="resetMapCamera()" title="지도 시점 초기화" aria-label="지도 시점 초기화">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-          <polygon points="12,3 15,12 12,10 9,12" fill="#FF4D4F"/>
-          <polygon points="12,21 15,12 12,14 9,12" fill="#8C8C8C"/>
-        </svg>
-      </button>
-      <button type="button" id="dimToggleBtn" class="dim-toggle-btn active" onclick="toggle3D()" title="2D/3D 전환" aria-pressed="true">
+      <div class="zoom-stack" aria-label="지도 확대 축소">
+        <button type="button" class="zoom-btn" onclick="zoomBy(1.28)" title="확대" aria-label="지도 확대">+</button>
+        <div class="zoom-divider"></div>
+        <button type="button" class="zoom-btn" onclick="zoomBy(0.78)" title="축소" aria-label="지도 축소">−</button>
+      </div>
+      <button type="button" class="compass-btn" onclick="fitWholeFloor()" title="전체 배치도 보기" aria-label="전체 배치도 보기">전체</button>
+      <button type="button" id="dimToggleBtn" class="dim-toggle-btn" onclick="toggle3D()" title="2D/3D 전환" aria-pressed="false">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
         <span style="font-size:10px; line-height:1;">3D</span>
       </button>
@@ -1227,11 +1207,9 @@
     <aside id="listDrawer" class="list-drawer" aria-label="동아리 목록">
       <div class="list-header">
         <span id="listTitle">검색 결과 (25)</span>
-        <div class="list-header-actions">
-          <button type="button" class="list-close-btn" onclick="closeListDrawer()" title="지도로 보기" aria-label="목록 닫기">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
-        </div>
+        <button type="button" class="list-close-btn" onclick="closeListDrawer()" title="지도로 보기" aria-label="목록 닫기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <div id="listBody" class="list-body"></div>
     </aside>
@@ -1253,7 +1231,7 @@
       <div class="dlg-header">
         <h2 id="roleDialogTitle" class="dlg-title">참여자 확인 (학생 65% · 교사 35%)</h2>
         <button type="button" class="list-close-btn" onclick="document.getElementById('roleDialog').close()" aria-label="닫기">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="dlg-body">
@@ -1278,7 +1256,7 @@
             <input id="loginStudentName" class="field-input" type="text" placeholder="이름 입력">
           </div>
           <div id="studentLoginError" class="field-error"></div>
-          <button type="button" class="btn-pill-primary" style="width:100%; justify-content:center; height:40px;" onclick="submitStudentLogin()">학생으로 입장하기</button>
+          <button type="button" class="btn-pill-primary" style="width:100%; justify-content:center; height:44px;" onclick="submitStudentLogin()">학생으로 입장하기</button>
         </div>
 
         <div id="teacherLoginPanel" class="dlg-panel">
@@ -1314,7 +1292,7 @@
               <input id="loginJudgePin" class="field-input" type="password" inputmode="numeric" maxlength="6" placeholder="비밀번호 4자리">
             </div>
             <div id="judgeLoginError" class="field-error"></div>
-            <button type="button" class="btn-pill-primary" style="width:100%; justify-content:center; height:40px;" onclick="submitJudgeLogin()">심사위원 인증하기</button>
+            <button type="button" class="btn-pill-primary" style="width:100%; justify-content:center; height:44px;" onclick="submitJudgeLogin()">심사위원 인증하기</button>
           </div>
         </div>
       </div>
@@ -1324,11 +1302,11 @@
       <div class="dlg-header">
         <h2 id="judgeDialogTitle" class="dlg-title">현장 심사 채점표 (100점 만점)</h2>
         <button type="button" class="list-close-btn" onclick="document.getElementById('judgeDialog').close()" aria-label="닫기">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="dlg-body">
-        <div id="judgeTargetClub" style="font-size:15px; font-weight:700; margin-bottom:12px;"></div>
+        <div id="judgeTargetClub" style="font-size:16px; font-weight:700; margin-bottom:12px;"></div>
         <div id="judgeSlidersWrap"></div>
         <div class="judge-total-box">
           <span>합계 점수 (교사 35% 환산 반영)</span>
@@ -1338,7 +1316,7 @@
           <label class="field-label" for="judgeMemoInput">특이사항 (안전·청소 등 메모, 선택)</label>
           <input id="judgeMemoInput" class="field-input" type="text" placeholder="필요 시 의견 입력">
         </div>
-        <button type="button" class="btn-pill-primary" style="width:100%; justify-content:center; height:40px;" onclick="submitJudgeScore()">채점 저장 및 제출</button>
+        <button type="button" class="btn-pill-primary" style="width:100%; justify-content:center; height:44px;" onclick="submitJudgeScore()">채점 저장 및 제출</button>
       </div>
     </dialog>
 
@@ -1346,7 +1324,7 @@
       <div class="dlg-header">
         <h2 id="multiDialogTitle" class="dlg-title">공간 내 운영 동아리 선택</h2>
         <button type="button" class="list-close-btn" onclick="document.getElementById('multiBoothDialog').close()" aria-label="닫기">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div id="multiBoothBody" class="dlg-body"></div>
@@ -1886,6 +1864,1869 @@
     "cat_clean": "슬라임·쿠키·DIY공방"
   }
 ];
+    const FLOOR_PLANS = {
+  "1": {
+    "label": "1F",
+    "viewBox": "0 0 1180 596",
+    "wings": [
+      {
+        "x": 22,
+        "y": 42,
+        "w": 368,
+        "h": 232
+      },
+      {
+        "x": 262,
+        "y": 154,
+        "w": 896,
+        "h": 176
+      },
+      {
+        "x": 310,
+        "y": 350,
+        "w": 104,
+        "h": 148
+      },
+      {
+        "x": 22,
+        "y": 490,
+        "w": 272,
+        "h": 92
+      }
+    ],
+    "facilities": [
+      {
+        "x": 27,
+        "y": 47,
+        "w": 238,
+        "h": 222,
+        "title": "급식소",
+        "fullTitle": "급식소",
+        "kind": "room"
+      },
+      {
+        "x": 267,
+        "y": 47,
+        "w": 118,
+        "h": 82,
+        "title": "창고",
+        "fullTitle": "창고",
+        "kind": "room"
+      },
+      {
+        "x": 411,
+        "y": 47,
+        "w": 742,
+        "h": 110,
+        "title": "주차장",
+        "fullTitle": "주차장",
+        "kind": "outdoor"
+      },
+      {
+        "x": 267,
+        "y": 159,
+        "w": 46,
+        "h": 54,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 315,
+        "y": 159,
+        "w": 46,
+        "h": 54,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 363,
+        "y": 159,
+        "w": 46,
+        "h": 54,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 555,
+        "y": 159,
+        "w": 46,
+        "h": 166,
+        "title": "북카페",
+        "fullTitle": "북카페",
+        "kind": "room"
+      },
+      {
+        "x": 603,
+        "y": 159,
+        "w": 22,
+        "h": 82,
+        "title": "매점",
+        "fullTitle": "매점(운수대통)",
+        "kind": "room"
+      },
+      {
+        "x": 627,
+        "y": 159,
+        "w": 22,
+        "h": 26,
+        "title": "E/V",
+        "fullTitle": "E/V",
+        "kind": "util"
+      },
+      {
+        "x": 699,
+        "y": 159,
+        "w": 94,
+        "h": 26,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 891,
+        "y": 187,
+        "w": 46,
+        "h": 54,
+        "title": "운영실",
+        "fullTitle": "운영사무실",
+        "kind": "room"
+      },
+      {
+        "x": 939,
+        "y": 187,
+        "w": 46,
+        "h": 54,
+        "title": "숙직실",
+        "fullTitle": "숙직실",
+        "kind": "room"
+      },
+      {
+        "x": 987,
+        "y": 187,
+        "w": 46,
+        "h": 54,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 1035,
+        "y": 187,
+        "w": 46,
+        "h": 54,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 1107,
+        "y": 187,
+        "w": 46,
+        "h": 26,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 1131,
+        "y": 215,
+        "w": 22,
+        "h": 54,
+        "title": "출입구",
+        "fullTitle": "출입구",
+        "kind": "util"
+      },
+      {
+        "x": 27,
+        "y": 271,
+        "w": 262,
+        "h": 138,
+        "title": "모담생태공원",
+        "fullTitle": "모담생태공원",
+        "kind": "outdoor"
+      },
+      {
+        "x": 291,
+        "y": 271,
+        "w": 118,
+        "h": 26,
+        "title": "출입구",
+        "fullTitle": "출입구",
+        "kind": "util"
+      },
+      {
+        "x": 603,
+        "y": 271,
+        "w": 46,
+        "h": 54,
+        "title": "주출입구",
+        "fullTitle": "주출입구",
+        "kind": "room"
+      },
+      {
+        "x": 651,
+        "y": 271,
+        "w": 70,
+        "h": 54,
+        "title": "행정실",
+        "fullTitle": "행정실",
+        "kind": "office"
+      },
+      {
+        "x": 723,
+        "y": 271,
+        "w": 46,
+        "h": 26,
+        "title": "문서고",
+        "fullTitle": "문서고",
+        "kind": "room"
+      },
+      {
+        "x": 771,
+        "y": 271,
+        "w": 118,
+        "h": 54,
+        "title": "교장실",
+        "fullTitle": "교장실",
+        "kind": "office"
+      },
+      {
+        "x": 891,
+        "y": 271,
+        "w": 46,
+        "h": 54,
+        "title": "운영위",
+        "fullTitle": "운영위원회실",
+        "kind": "room"
+      },
+      {
+        "x": 939,
+        "y": 271,
+        "w": 94,
+        "h": 54,
+        "title": "보건실",
+        "fullTitle": "보건실",
+        "kind": "office"
+      },
+      {
+        "x": 1035,
+        "y": 271,
+        "w": 94,
+        "h": 54,
+        "title": "특수학급",
+        "fullTitle": "특수학급",
+        "kind": "room"
+      },
+      {
+        "x": 723,
+        "y": 299,
+        "w": 46,
+        "h": 26,
+        "title": "탕비실",
+        "fullTitle": "탕비실",
+        "kind": "room"
+      },
+      {
+        "x": 291,
+        "y": 327,
+        "w": 46,
+        "h": 26,
+        "title": "출입구",
+        "fullTitle": "출입구",
+        "kind": "util"
+      },
+      {
+        "x": 315,
+        "y": 355,
+        "w": 94,
+        "h": 26,
+        "title": "준비실",
+        "fullTitle": "준비실",
+        "kind": "room"
+      },
+      {
+        "x": 315,
+        "y": 383,
+        "w": 94,
+        "h": 110,
+        "title": "음악실",
+        "fullTitle": "음악실",
+        "kind": "room"
+      },
+      {
+        "x": 147,
+        "y": 411,
+        "w": 46,
+        "h": 26,
+        "title": "외부화",
+        "fullTitle": "외부화장실",
+        "kind": "util"
+      },
+      {
+        "x": 195,
+        "y": 411,
+        "w": 46,
+        "h": 26,
+        "title": "외부화",
+        "fullTitle": "외부화장실",
+        "kind": "util"
+      },
+      {
+        "x": 243,
+        "y": 411,
+        "w": 46,
+        "h": 54,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 147,
+        "y": 439,
+        "w": 46,
+        "h": 26,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 195,
+        "y": 439,
+        "w": 46,
+        "h": 26,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 579,
+        "y": 495,
+        "w": 574,
+        "h": 82,
+        "title": "운동장",
+        "fullTitle": "운 동 장",
+        "kind": "outdoor"
+      },
+      {
+        "x": 411,
+        "y": 523,
+        "w": 94,
+        "h": 54,
+        "title": "출입구",
+        "fullTitle": "출입구",
+        "kind": "util"
+      }
+    ],
+    "blocks": [
+      {
+        "ids": [
+          1
+        ],
+        "x": 28,
+        "y": 496,
+        "w": 260,
+        "h": 80,
+        "lines": [
+          "시퀀스 (연극부)"
+        ],
+        "roomTag": "시청각실",
+        "cat": "stage",
+        "isParents": false,
+        "multiTitle": ""
+      }
+    ]
+  },
+  "2": {
+    "label": "2F",
+    "viewBox": "0 0 1180 602",
+    "wings": [
+      {
+        "x": 22,
+        "y": 49,
+        "w": 272,
+        "h": 225
+      },
+      {
+        "x": 550,
+        "y": 80,
+        "w": 248,
+        "h": 132
+      },
+      {
+        "x": 262,
+        "y": 173,
+        "w": 896,
+        "h": 194
+      },
+      {
+        "x": 310,
+        "y": 328,
+        "w": 104,
+        "h": 256
+      },
+      {
+        "x": 22,
+        "y": 514,
+        "w": 296,
+        "h": 70
+      }
+    ],
+    "facilities": [
+      {
+        "x": 27,
+        "y": 54,
+        "w": 22,
+        "h": 29,
+        "title": "창고",
+        "fullTitle": "창고",
+        "kind": "room"
+      },
+      {
+        "x": 27,
+        "y": 85,
+        "w": 22,
+        "h": 29,
+        "title": "준비실",
+        "fullTitle": "준비실",
+        "kind": "room"
+      },
+      {
+        "x": 267,
+        "y": 85,
+        "w": 22,
+        "h": 29,
+        "title": "샤워실",
+        "fullTitle": "샤워실",
+        "kind": "room"
+      },
+      {
+        "x": 555,
+        "y": 85,
+        "w": 94,
+        "h": 29,
+        "title": "평가관리실",
+        "fullTitle": "평가관리실",
+        "kind": "room"
+      },
+      {
+        "x": 699,
+        "y": 85,
+        "w": 94,
+        "h": 29,
+        "title": "발간실",
+        "fullTitle": "발간실",
+        "kind": "room"
+      },
+      {
+        "x": 27,
+        "y": 116,
+        "w": 22,
+        "h": 91,
+        "title": "무대",
+        "fullTitle": "무대",
+        "kind": "room"
+      },
+      {
+        "x": 267,
+        "y": 116,
+        "w": 22,
+        "h": 29,
+        "title": "샤워실",
+        "fullTitle": "샤워실",
+        "kind": "room"
+      },
+      {
+        "x": 699,
+        "y": 116,
+        "w": 94,
+        "h": 91,
+        "title": "청운관",
+        "fullTitle": "청운관(자기주도학습실)",
+        "kind": "room"
+      },
+      {
+        "x": 267,
+        "y": 178,
+        "w": 46,
+        "h": 60,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 315,
+        "y": 178,
+        "w": 46,
+        "h": 60,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 363,
+        "y": 178,
+        "w": 46,
+        "h": 60,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 27,
+        "y": 209,
+        "w": 22,
+        "h": 29,
+        "title": "방송실",
+        "fullTitle": "방송실",
+        "kind": "room"
+      },
+      {
+        "x": 627,
+        "y": 209,
+        "w": 22,
+        "h": 29,
+        "title": "E/V",
+        "fullTitle": "E/V",
+        "kind": "util"
+      },
+      {
+        "x": 699,
+        "y": 209,
+        "w": 94,
+        "h": 29,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 915,
+        "y": 209,
+        "w": 46,
+        "h": 60,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 963,
+        "y": 209,
+        "w": 22,
+        "h": 60,
+        "title": "양치",
+        "fullTitle": "양치공간",
+        "kind": "util"
+      },
+      {
+        "x": 987,
+        "y": 209,
+        "w": 22,
+        "h": 60,
+        "title": "청소",
+        "fullTitle": "청소도구보관실",
+        "kind": "util"
+      },
+      {
+        "x": 1011,
+        "y": 209,
+        "w": 22,
+        "h": 60,
+        "title": "양치",
+        "fullTitle": "양치공간",
+        "kind": "util"
+      },
+      {
+        "x": 1035,
+        "y": 209,
+        "w": 46,
+        "h": 60,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 1107,
+        "y": 209,
+        "w": 46,
+        "h": 29,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 27,
+        "y": 240,
+        "w": 22,
+        "h": 29,
+        "title": "교사실",
+        "fullTitle": "교사실",
+        "kind": "room"
+      },
+      {
+        "x": 411,
+        "y": 240,
+        "w": 142,
+        "h": 60,
+        "title": "홈베이스",
+        "fullTitle": "홈베이스",
+        "kind": "room"
+      },
+      {
+        "x": 555,
+        "y": 302,
+        "w": 94,
+        "h": 60,
+        "title": "교무센터",
+        "fullTitle": "교무센터",
+        "kind": "office"
+      },
+      {
+        "x": 651,
+        "y": 302,
+        "w": 46,
+        "h": 29,
+        "title": "전산실",
+        "fullTitle": "전산실",
+        "kind": "room"
+      },
+      {
+        "x": 795,
+        "y": 302,
+        "w": 46,
+        "h": 60,
+        "title": "미래정보부",
+        "fullTitle": "미래정보부",
+        "kind": "office"
+      },
+      {
+        "x": 843,
+        "y": 302,
+        "w": 94,
+        "h": 60,
+        "title": "방과후교실",
+        "fullTitle": "방과후교실",
+        "kind": "room"
+      },
+      {
+        "x": 939,
+        "y": 302,
+        "w": 94,
+        "h": 60,
+        "title": "방과후교실",
+        "fullTitle": "방과후교실",
+        "kind": "room"
+      },
+      {
+        "x": 1035,
+        "y": 302,
+        "w": 46,
+        "h": 60,
+        "title": "휴게(여)",
+        "fullTitle": "교사휴게실(여)",
+        "kind": "room"
+      },
+      {
+        "x": 1083,
+        "y": 302,
+        "w": 46,
+        "h": 60,
+        "title": "휴게(남)",
+        "fullTitle": "교사휴게실(남)",
+        "kind": "room"
+      },
+      {
+        "x": 651,
+        "y": 333,
+        "w": 46,
+        "h": 29,
+        "title": "성적",
+        "fullTitle": "성적처리실",
+        "kind": "room"
+      },
+      {
+        "x": 147,
+        "y": 426,
+        "w": 46,
+        "h": 60,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 195,
+        "y": 426,
+        "w": 46,
+        "h": 60,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 243,
+        "y": 426,
+        "w": 46,
+        "h": 60,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 171,
+        "y": 519,
+        "w": 70,
+        "h": 60,
+        "title": "준비실",
+        "fullTitle": "준비실",
+        "kind": "room"
+      },
+      {
+        "x": 243,
+        "y": 519,
+        "w": 70,
+        "h": 29,
+        "title": "실내조경",
+        "fullTitle": "실내조경",
+        "kind": "room"
+      }
+    ],
+    "blocks": [
+      {
+        "ids": [
+          2,
+          3,
+          4
+        ],
+        "x": 52,
+        "y": 55,
+        "w": 212,
+        "h": 213,
+        "lines": [
+          "대강당 (운양관)",
+          "밴드부·러쉬온미·피에스"
+        ],
+        "roomTag": "3개 동아리",
+        "cat": "stage",
+        "isParents": false,
+        "multiTitle": "대강당 (운양관)"
+      },
+      {
+        "ids": [
+          5
+        ],
+        "x": 556,
+        "y": 117,
+        "w": 92,
+        "h": 89,
+        "lines": [
+          "베이킹",
+          "메이킹"
+        ],
+        "roomTag": "기술가정실",
+        "cat": "food",
+        "isParents": false,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          7
+        ],
+        "x": 700,
+        "y": 303,
+        "w": 92,
+        "h": 58,
+        "lines": [
+          "소나기"
+        ],
+        "roomTag": "방송실",
+        "cat": "horror",
+        "isParents": false,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          8
+        ],
+        "x": 316,
+        "y": 334,
+        "w": 92,
+        "h": 244,
+        "lines": [
+          "도서관",
+          "사람들"
+        ],
+        "roomTag": "도서관",
+        "cat": "romance",
+        "isParents": false,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          6
+        ],
+        "x": 28,
+        "y": 520,
+        "w": 140,
+        "h": 58,
+        "lines": [
+          "알고리즘"
+        ],
+        "roomTag": "컴퓨터실",
+        "cat": "game",
+        "isParents": false,
+        "multiTitle": ""
+      }
+    ]
+  },
+  "3": {
+    "label": "3F",
+    "viewBox": "0 0 1180 582",
+    "wings": [
+      {
+        "x": 550,
+        "y": 32,
+        "w": 248,
+        "h": 144
+      },
+      {
+        "x": 262,
+        "y": 168,
+        "w": 896,
+        "h": 178
+      },
+      {
+        "x": 310,
+        "y": 304,
+        "w": 104,
+        "h": 178
+      },
+      {
+        "x": 22,
+        "y": 474,
+        "w": 392,
+        "h": 76
+      }
+    ],
+    "facilities": [
+      {
+        "x": 555,
+        "y": 37,
+        "w": 94,
+        "h": 32,
+        "title": "준비실",
+        "fullTitle": "준비실",
+        "kind": "room"
+      },
+      {
+        "x": 699,
+        "y": 37,
+        "w": 94,
+        "h": 66,
+        "title": "1-4",
+        "fullTitle": "1-4",
+        "kind": "room"
+      },
+      {
+        "x": 555,
+        "y": 71,
+        "w": 94,
+        "h": 100,
+        "title": "교과학습실",
+        "fullTitle": "교과학습실",
+        "kind": "room"
+      },
+      {
+        "x": 267,
+        "y": 105,
+        "w": 46,
+        "h": 66,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 315,
+        "y": 105,
+        "w": 46,
+        "h": 66,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 363,
+        "y": 105,
+        "w": 46,
+        "h": 66,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 699,
+        "y": 105,
+        "w": 94,
+        "h": 66,
+        "title": "1-5",
+        "fullTitle": "1-5",
+        "kind": "room"
+      },
+      {
+        "x": 555,
+        "y": 173,
+        "w": 70,
+        "h": 32,
+        "title": "탈의실",
+        "fullTitle": "탈의실(남/여)",
+        "kind": "room"
+      },
+      {
+        "x": 627,
+        "y": 173,
+        "w": 22,
+        "h": 32,
+        "title": "E/V",
+        "fullTitle": "E/V",
+        "kind": "util"
+      },
+      {
+        "x": 699,
+        "y": 173,
+        "w": 94,
+        "h": 32,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 915,
+        "y": 173,
+        "w": 46,
+        "h": 66,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 963,
+        "y": 173,
+        "w": 22,
+        "h": 66,
+        "title": "양치",
+        "fullTitle": "양치공간",
+        "kind": "util"
+      },
+      {
+        "x": 987,
+        "y": 173,
+        "w": 22,
+        "h": 66,
+        "title": "청소",
+        "fullTitle": "청소도구보관실",
+        "kind": "util"
+      },
+      {
+        "x": 1011,
+        "y": 173,
+        "w": 22,
+        "h": 66,
+        "title": "양치",
+        "fullTitle": "양치공간",
+        "kind": "util"
+      },
+      {
+        "x": 1035,
+        "y": 173,
+        "w": 46,
+        "h": 66,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 1107,
+        "y": 173,
+        "w": 46,
+        "h": 32,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 555,
+        "y": 275,
+        "w": 94,
+        "h": 66,
+        "title": "1학년 교무실",
+        "fullTitle": "1학년 교무실",
+        "kind": "office"
+      },
+      {
+        "x": 1035,
+        "y": 275,
+        "w": 94,
+        "h": 66,
+        "title": "1-10",
+        "fullTitle": "1-10",
+        "kind": "room"
+      },
+      {
+        "x": 147,
+        "y": 377,
+        "w": 46,
+        "h": 66,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 195,
+        "y": 377,
+        "w": 46,
+        "h": 66,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 243,
+        "y": 377,
+        "w": 46,
+        "h": 66,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 315,
+        "y": 377,
+        "w": 94,
+        "h": 32,
+        "title": "3-9",
+        "fullTitle": "3-9",
+        "kind": "room"
+      },
+      {
+        "x": 315,
+        "y": 411,
+        "w": 94,
+        "h": 32,
+        "title": "상담실",
+        "fullTitle": "상담실",
+        "kind": "room"
+      },
+      {
+        "x": 27,
+        "y": 479,
+        "w": 94,
+        "h": 66,
+        "title": "3-6",
+        "fullTitle": "3-6",
+        "kind": "room"
+      },
+      {
+        "x": 123,
+        "y": 479,
+        "w": 94,
+        "h": 66,
+        "title": "3-7",
+        "fullTitle": "3-7",
+        "kind": "room"
+      },
+      {
+        "x": 219,
+        "y": 479,
+        "w": 94,
+        "h": 66,
+        "title": "3-8",
+        "fullTitle": "3-8",
+        "kind": "room"
+      },
+      {
+        "x": 315,
+        "y": 479,
+        "w": 94,
+        "h": 66,
+        "title": "인문·예체·진로",
+        "fullTitle": "인문사회부/예체능복지부/진로진학상담부",
+        "kind": "office"
+      }
+    ],
+    "blocks": [
+      {
+        "ids": [],
+        "x": 412,
+        "y": 208,
+        "w": 140,
+        "h": 64,
+        "lines": [
+          "학부모회 체험관",
+          "(인생네컷·키링)"
+        ],
+        "roomTag": "홈베이스·심사제외",
+        "cat": "parents",
+        "isParents": true,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          9
+        ],
+        "x": 652,
+        "y": 276,
+        "w": 92,
+        "h": 64,
+        "lines": [
+          "마케팅 허브"
+        ],
+        "roomTag": "1-6",
+        "cat": "horror",
+        "isParents": false,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          10
+        ],
+        "x": 748,
+        "y": 276,
+        "w": 188,
+        "h": 64,
+        "lines": [
+          "다각도 (추리 방탈출)"
+        ],
+        "roomTag": "1-7 · 1-8",
+        "cat": "horror",
+        "isParents": false,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          11
+        ],
+        "x": 940,
+        "y": 276,
+        "w": 92,
+        "h": 64,
+        "lines": [
+          "아트시그널"
+        ],
+        "roomTag": "1-9",
+        "cat": "food",
+        "isParents": false,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          12
+        ],
+        "x": 316,
+        "y": 310,
+        "w": 92,
+        "h": 64,
+        "lines": [
+          "유아트"
+        ],
+        "roomTag": "3-10",
+        "cat": "horror",
+        "isParents": false,
+        "multiTitle": ""
+      }
+    ]
+  },
+  "4": {
+    "label": "4F",
+    "viewBox": "0 0 1180 582",
+    "wings": [
+      {
+        "x": 550,
+        "y": 66,
+        "w": 248,
+        "h": 110
+      },
+      {
+        "x": 262,
+        "y": 168,
+        "w": 896,
+        "h": 178
+      },
+      {
+        "x": 310,
+        "y": 304,
+        "w": 104,
+        "h": 178
+      },
+      {
+        "x": 22,
+        "y": 474,
+        "w": 392,
+        "h": 76
+      }
+    ],
+    "facilities": [
+      {
+        "x": 267,
+        "y": 105,
+        "w": 46,
+        "h": 66,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 315,
+        "y": 105,
+        "w": 46,
+        "h": 66,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 363,
+        "y": 105,
+        "w": 46,
+        "h": 66,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 555,
+        "y": 173,
+        "w": 70,
+        "h": 32,
+        "title": "탈의실",
+        "fullTitle": "탈의실(남/여)",
+        "kind": "room"
+      },
+      {
+        "x": 627,
+        "y": 173,
+        "w": 22,
+        "h": 32,
+        "title": "E/V",
+        "fullTitle": "E/V",
+        "kind": "util"
+      },
+      {
+        "x": 699,
+        "y": 173,
+        "w": 94,
+        "h": 32,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 915,
+        "y": 173,
+        "w": 46,
+        "h": 66,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 963,
+        "y": 173,
+        "w": 22,
+        "h": 66,
+        "title": "양치",
+        "fullTitle": "양치공간",
+        "kind": "util"
+      },
+      {
+        "x": 987,
+        "y": 173,
+        "w": 22,
+        "h": 66,
+        "title": "청소",
+        "fullTitle": "청소도구보관실",
+        "kind": "util"
+      },
+      {
+        "x": 1011,
+        "y": 173,
+        "w": 22,
+        "h": 66,
+        "title": "양치",
+        "fullTitle": "양치공간",
+        "kind": "util"
+      },
+      {
+        "x": 1035,
+        "y": 173,
+        "w": 46,
+        "h": 66,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 1107,
+        "y": 173,
+        "w": 46,
+        "h": 32,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 411,
+        "y": 207,
+        "w": 142,
+        "h": 66,
+        "title": "홈베이스",
+        "fullTitle": "홈베이스",
+        "kind": "room"
+      },
+      {
+        "x": 555,
+        "y": 275,
+        "w": 94,
+        "h": 66,
+        "title": "학생자치·과학",
+        "fullTitle": "학생자치부/자연과학부",
+        "kind": "office"
+      },
+      {
+        "x": 891,
+        "y": 275,
+        "w": 46,
+        "h": 66,
+        "title": "준비실",
+        "fullTitle": "준비실",
+        "kind": "room"
+      },
+      {
+        "x": 1083,
+        "y": 275,
+        "w": 46,
+        "h": 66,
+        "title": "준비실",
+        "fullTitle": "준비실",
+        "kind": "room"
+      },
+      {
+        "x": 315,
+        "y": 309,
+        "w": 94,
+        "h": 32,
+        "title": "3-5",
+        "fullTitle": "3-5",
+        "kind": "room"
+      },
+      {
+        "x": 315,
+        "y": 343,
+        "w": 94,
+        "h": 66,
+        "title": "3-4",
+        "fullTitle": "3-4",
+        "kind": "room"
+      },
+      {
+        "x": 147,
+        "y": 377,
+        "w": 46,
+        "h": 66,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 195,
+        "y": 377,
+        "w": 46,
+        "h": 66,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 243,
+        "y": 377,
+        "w": 46,
+        "h": 66,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 315,
+        "y": 411,
+        "w": 94,
+        "h": 32,
+        "title": "상담실",
+        "fullTitle": "상담실",
+        "kind": "room"
+      },
+      {
+        "x": 27,
+        "y": 479,
+        "w": 94,
+        "h": 66,
+        "title": "3-1",
+        "fullTitle": "3-1",
+        "kind": "room"
+      },
+      {
+        "x": 123,
+        "y": 479,
+        "w": 94,
+        "h": 66,
+        "title": "3-2",
+        "fullTitle": "3-2",
+        "kind": "room"
+      },
+      {
+        "x": 219,
+        "y": 479,
+        "w": 94,
+        "h": 66,
+        "title": "3-3",
+        "fullTitle": "3-3",
+        "kind": "room"
+      },
+      {
+        "x": 315,
+        "y": 479,
+        "w": 94,
+        "h": 66,
+        "title": "3학년 교무실",
+        "fullTitle": "3학년 교무실",
+        "kind": "office"
+      }
+    ],
+    "blocks": [
+      {
+        "ids": [
+          13
+        ],
+        "x": 556,
+        "y": 72,
+        "w": 92,
+        "h": 98,
+        "lines": [
+          "아스클"
+        ],
+        "roomTag": "화학실",
+        "cat": "science",
+        "isParents": false,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          14
+        ],
+        "x": 700,
+        "y": 72,
+        "w": 92,
+        "h": 98,
+        "lines": [
+          "화생방"
+        ],
+        "roomTag": "생물실",
+        "cat": "science",
+        "isParents": false,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          17
+        ],
+        "x": 652,
+        "y": 276,
+        "w": 92,
+        "h": 64,
+        "lines": [
+          "소비의 정석"
+        ],
+        "roomTag": "1-3",
+        "cat": "food",
+        "isParents": false,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          15
+        ],
+        "x": 748,
+        "y": 276,
+        "w": 140,
+        "h": 64,
+        "lines": [
+          "스파크"
+        ],
+        "roomTag": "물리실",
+        "cat": "science",
+        "isParents": false,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          16
+        ],
+        "x": 940,
+        "y": 276,
+        "w": 140,
+        "h": 64,
+        "lines": [
+          "멘날바"
+        ],
+        "roomTag": "지구과학실",
+        "cat": "science",
+        "isParents": false,
+        "multiTitle": ""
+      }
+    ]
+  },
+  "5": {
+    "label": "5F",
+    "viewBox": "0 0 1180 609",
+    "wings": [
+      {
+        "x": 550,
+        "y": 53,
+        "w": 248,
+        "h": 173
+      },
+      {
+        "x": 262,
+        "y": 218,
+        "w": 896,
+        "h": 173
+      },
+      {
+        "x": 310,
+        "y": 284,
+        "w": 104,
+        "h": 239
+      },
+      {
+        "x": 22,
+        "y": 515,
+        "w": 392,
+        "h": 74
+      }
+    ],
+    "facilities": [
+      {
+        "x": 555,
+        "y": 58,
+        "w": 94,
+        "h": 31,
+        "title": "준비실",
+        "fullTitle": "준비실",
+        "kind": "room"
+      },
+      {
+        "x": 555,
+        "y": 91,
+        "w": 94,
+        "h": 130,
+        "title": "미술실",
+        "fullTitle": "미술실",
+        "kind": "room"
+      },
+      {
+        "x": 267,
+        "y": 223,
+        "w": 46,
+        "h": 64,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 315,
+        "y": 223,
+        "w": 46,
+        "h": 64,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 363,
+        "y": 223,
+        "w": 46,
+        "h": 64,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 555,
+        "y": 223,
+        "w": 70,
+        "h": 64,
+        "title": "wee클래스",
+        "fullTitle": "wee클래스",
+        "kind": "room"
+      },
+      {
+        "x": 627,
+        "y": 223,
+        "w": 22,
+        "h": 31,
+        "title": "E/V",
+        "fullTitle": "E/V",
+        "kind": "util"
+      },
+      {
+        "x": 699,
+        "y": 223,
+        "w": 94,
+        "h": 31,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 915,
+        "y": 223,
+        "w": 46,
+        "h": 64,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 963,
+        "y": 223,
+        "w": 22,
+        "h": 64,
+        "title": "양치",
+        "fullTitle": "양치공간",
+        "kind": "util"
+      },
+      {
+        "x": 987,
+        "y": 223,
+        "w": 22,
+        "h": 64,
+        "title": "청소",
+        "fullTitle": "청소도구보관실",
+        "kind": "util"
+      },
+      {
+        "x": 1011,
+        "y": 223,
+        "w": 22,
+        "h": 64,
+        "title": "양치",
+        "fullTitle": "양치공간",
+        "kind": "util"
+      },
+      {
+        "x": 1035,
+        "y": 223,
+        "w": 46,
+        "h": 64,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 1107,
+        "y": 223,
+        "w": 46,
+        "h": 31,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 555,
+        "y": 322,
+        "w": 94,
+        "h": 64,
+        "title": "교육과정·연구",
+        "fullTitle": "교육과정부 · 교육연구부",
+        "kind": "office"
+      },
+      {
+        "x": 147,
+        "y": 421,
+        "w": 46,
+        "h": 64,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 195,
+        "y": 421,
+        "w": 46,
+        "h": 64,
+        "title": "화",
+        "fullTitle": "화장실",
+        "kind": "util"
+      },
+      {
+        "x": 243,
+        "y": 421,
+        "w": 46,
+        "h": 64,
+        "title": "계단",
+        "fullTitle": "계단",
+        "kind": "util"
+      },
+      {
+        "x": 315,
+        "y": 454,
+        "w": 94,
+        "h": 31,
+        "title": "상담실",
+        "fullTitle": "상담실",
+        "kind": "room"
+      },
+      {
+        "x": 315,
+        "y": 520,
+        "w": 94,
+        "h": 64,
+        "title": "2학년 교무실",
+        "fullTitle": "2학년 교무실",
+        "kind": "office"
+      }
+    ],
+    "blocks": [
+      {
+        "ids": [
+          18
+        ],
+        "x": 700,
+        "y": 59,
+        "w": 92,
+        "h": 161,
+        "lines": [
+          "경제·경영",
+          "위키"
+        ],
+        "roomTag": "1-1 · 1-2",
+        "cat": "romance",
+        "isParents": false,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          21
+        ],
+        "x": 316,
+        "y": 323,
+        "w": 92,
+        "h": 62,
+        "lines": [
+          "프리즘"
+        ],
+        "roomTag": "2-5",
+        "cat": "science",
+        "isParents": false,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          22
+        ],
+        "x": 652,
+        "y": 323,
+        "w": 92,
+        "h": 62,
+        "lines": [
+          "또래상담부"
+        ],
+        "roomTag": "2-6",
+        "cat": "romance",
+        "isParents": false,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          23
+        ],
+        "x": 748,
+        "y": 323,
+        "w": 92,
+        "h": 62,
+        "lines": [
+          "스카이"
+        ],
+        "roomTag": "2-7",
+        "cat": "science",
+        "isParents": false,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          24
+        ],
+        "x": 844,
+        "y": 323,
+        "w": 188,
+        "h": 62,
+        "lines": [
+          "교집합 (퀴즈쇼)"
+        ],
+        "roomTag": "2-8 · 2-9",
+        "cat": "game",
+        "isParents": false,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          25
+        ],
+        "x": 1036,
+        "y": 323,
+        "w": 92,
+        "h": 62,
+        "lines": [
+          "아뜰리에"
+        ],
+        "roomTag": "2-10",
+        "cat": "food",
+        "isParents": false,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          20
+        ],
+        "x": 316,
+        "y": 389,
+        "w": 92,
+        "h": 62,
+        "lines": [
+          "소프라테스"
+        ],
+        "roomTag": "2-4",
+        "cat": "game",
+        "isParents": false,
+        "multiTitle": ""
+      },
+      {
+        "ids": [
+          19
+        ],
+        "x": 28,
+        "y": 521,
+        "w": 284,
+        "h": 62,
+        "lines": [
+          "애그부 (전시·쿠키·캐리커쳐)"
+        ],
+        "roomTag": "2-1 · 2-2 · 2-3",
+        "cat": "food",
+        "isParents": false,
+        "multiTitle": ""
+      }
+    ]
+  }
+};
 
     const FORM_CONFIG = {
       studentFormUrl: "",
@@ -1907,125 +3748,22 @@
     ];
 
     const PALETTE = {
-      stage:   { fill: "#DDD6FE", side: "#A78BFA", stroke: "#8B5CF6", badge: "#7C3AED", text: "#4C1D95" },
-      science: { fill: "#DCFCE7", side: "#4ADE80", stroke: "#22C55E", badge: "#16A34A", text: "#14532D" },
-      food:    { fill: "#FEF3C7", side: "#FBBF24", stroke: "#F59E0B", badge: "#D97706", text: "#78350F" },
-      game:    { fill: "#E0F2FE", side: "#38BDF8", stroke: "#0EA5E9", badge: "#0284C7", text: "#0C4A6E" },
-      horror:  { fill: "#FFE4E6", side: "#FB7185", stroke: "#F43F5E", badge: "#E11D48", text: "#881337" },
-      romance: { fill: "#FFEDD5", side: "#FB923C", stroke: "#F97316", badge: "#EA580C", text: "#7C2D12" },
-      parents: { fill: "#FCE7F3", side: "#F472B6", stroke: "#EC4899", badge: "#DB2777", text: "#831843" }
-    };
-
-    const FLOOR_PLANS = {
-      1: {
-        label: "1F",
-        viewBox: "0 0 560 400",
-        corridors: [
-          { x: 20, y: 20, w: 520, h: 360, fill: "#FFFFFF", stroke: "#D4D4D8" },
-          { x: 248, y: 120, w: 64, h: 242, fill: "#F4F4F5", stroke: "none" }
-        ],
-        facilities: [
-          { x: 36, y: 36, w: 488, h: 72, title: "대운동장 및 모담생태공원", sub: "1층 주출입구 동선" },
-          { x: 36, y: 274, w: 204, h: 88, title: "음악실", sub: "발표회 미운영 (밴드부는 2F 대강당)" },
-          { x: 320, y: 120, w: 204, h: 72, title: "매점 (운수대통) · 북카페", sub: "1층 학생 휴게 공간" },
-          { x: 320, y: 204, w: 204, h: 72, title: "급식소", sub: "식당 공간" },
-          { x: 320, y: 288, w: 204, h: 74, title: "보건실 · 행정실 · 교장실", sub: "중앙 현관 · 도움반" }
-        ],
-        blocks: [
-          { ids: [1], x: 36, y: 120, w: 204, h: 142, title: "시퀀스 (연극부)", sub: "시청각실 · 09:40 / 11:00", cat: "stage" }
-        ]
-      },
-      2: {
-        label: "2F",
-        viewBox: "0 0 560 440",
-        corridors: [
-          { x: 20, y: 20, w: 520, h: 400, fill: "#FFFFFF", stroke: "#D4D4D8" },
-          { x: 36, y: 138, w: 488, h: 24, fill: "#F4F4F5", stroke: "none" },
-          { x: 36, y: 266, w: 488, h: 22, fill: "#F4F4F5", stroke: "none" }
-        ],
-        facilities: [
-          { x: 288, y: 170, w: 236, h: 88, title: "청운관 (자기주도학습실)", sub: "방과후교실 구역" },
-          { x: 364, y: 294, w: 160, h: 112, title: "교무센터 · 교육연구부", sub: "2층 교무실" }
-        ],
-        blocks: [
-          { ids: [2, 3, 4], x: 36, y: 36, w: 488, h: 94, title: "대강당 (운양관) · 3개 동아리", sub: "밴드부(UY) · 러쉬온미 · 피에스(P.S)", cat: "stage", multiTitle: "대강당 (운양관)" },
-          { ids: [5], x: 36, y: 170, w: 236, h: 88, title: "베이킹 메이킹", sub: "기술가정실 · 코코아밤", cat: "food" },
-          { ids: [6], x: 36, y: 294, w: 152, h: 52, title: "알고리즘", sub: "정보실 · 코딩", cat: "game" },
-          { ids: [7], x: 198, y: 294, w: 156, h: 52, title: "소나기 (방송부)", sub: "방송실 · 방탈출", cat: "horror" },
-          { ids: [8], x: 36, y: 354, w: 318, h: 52, title: "도서관 사람들 〈북카페〉", sub: "도서관 모둠학습실 · 책 운세 · 키링", cat: "romance" }
-        ]
-      },
-      3: {
-        label: "3F",
-        viewBox: "0 0 560 440",
-        corridors: [
-          { x: 20, y: 20, w: 520, h: 400, fill: "#FFFFFF", stroke: "#D4D4D8" },
-          { x: 36, y: 146, w: 488, h: 28, fill: "#F4F4F5", stroke: "none" },
-          { x: 36, y: 284, w: 488, h: 24, fill: "#F4F4F5", stroke: "none" }
-        ],
-        facilities: [
-          { x: 36, y: 366, w: 236, h: 42, title: "1학년 교무실 · 1-4·1-5·1-10", sub: "일반교실 구역" },
-          { x: 288, y: 366, w: 236, h: 42, title: "인문사회/진로진학부 · 3-6~3-9", sub: "일반교실 구역" }
-        ],
-        blocks: [
-          { ids: [9],  x: 36, y: 36, w: 236, h: 100, title: "마케팅 허브", sub: "1-6 · 스릴 트랩", cat: "horror" },
-          { ids: [11], x: 288, y: 36, w: 236, h: 100, title: "아트시그널", sub: "1-9 · 크리스마스 DIY", cat: "food" },
-          { ids: [10], x: 36, y: 182, w: 236, h: 94, title: "다각도 (통합 부스)", sub: "1-7·1-8 · 학교폭력 추리", cat: "horror" },
-          { ids: [12], x: 288, y: 182, w: 236, h: 94, title: "유아트", sub: "3-10 · 귀신까페 미션", cat: "horror" },
-          { ids: [],   x: 36, y: 314, w: 488, h: 44, title: "학부모회 특별 체험관 (심사 제외)", sub: "3층 홈베이스 · 인생네컷 무료촬영 · 크리스마스 키링", cat: "parents", isParents: true }
-        ]
-      },
-      4: {
-        label: "4F",
-        viewBox: "0 0 560 440",
-        corridors: [
-          { x: 20, y: 20, w: 520, h: 400, fill: "#FFFFFF", stroke: "#D4D4D8" },
-          { x: 36, y: 146, w: 488, h: 28, fill: "#F4F4F5", stroke: "none" },
-          { x: 36, y: 282, w: 488, h: 24, fill: "#F4F4F5", stroke: "none" }
-        ],
-        facilities: [
-          { x: 36, y: 374, w: 236, h: 34, title: "학생자치/자연과학부 · 3학년 교무실", sub: "" },
-          { x: 288, y: 374, w: 236, h: 34, title: "3-1 ~ 3-5 교실 · 4층 홈베이스", sub: "" }
-        ],
-        blocks: [
-          { ids: [13], x: 36, y: 36, w: 236, h: 100, title: "아스클", sub: "화학실 · DNA키링·탱탱볼", cat: "science" },
-          { ids: [14], x: 288, y: 36, w: 236, h: 100, title: "화생방", sub: "생물실 · 천연 수제 비누", cat: "science" },
-          { ids: [15], x: 36, y: 182, w: 236, h: 92, title: "스파크", sub: "물리실 · 물리 롤러코스터", cat: "science" },
-          { ids: [16], x: 288, y: 182, w: 236, h: 92, title: "멘날바", sub: "지구과학실 · 공룡알·화석", cat: "science" },
-          { ids: [17], x: 36, y: 312, w: 488, h: 52, title: "소비의 정석", sub: "1-3 · 나만의 슬라임 커스텀 공방", cat: "food" }
-        ]
-      },
-      5: {
-        label: "5F",
-        viewBox: "0 0 560 470",
-        corridors: [
-          { x: 20, y: 20, w: 520, h: 430, fill: "#FFFFFF", stroke: "#D4D4D8" },
-          { x: 36, y: 124, w: 488, h: 22, fill: "#F4F4F5", stroke: "none" },
-          { x: 36, y: 238, w: 488, h: 22, fill: "#F4F4F5", stroke: "none" },
-          { x: 36, y: 348, w: 488, h: 22, fill: "#F4F4F5", stroke: "none" }
-        ],
-        facilities: [
-          { x: 356, y: 36, w: 168, h: 80, title: "미술실 · wee클래스", sub: "상담실 및 미술실" }
-        ],
-        blocks: [
-          { ids: [18], x: 36, y: 36, w: 308, h: 80, title: "경제·경영 위키", sub: "1-1·1-2 · 경제 팝업 & 포토카페", cat: "romance" },
-          { ids: [19], x: 36, y: 152, w: 240, h: 78, title: "애그부 (3개 교실)", sub: "2-1~2-3 · 전시·쿠키·캐리커쳐", cat: "food" },
-          { ids: [20], x: 288, y: 152, w: 112, h: 78, title: "소프라테스", sub: "2-4 · 국기·레이싱", cat: "game" },
-          { ids: [21], x: 412, y: 152, w: 112, h: 78, title: "프리즘", sub: "2-5 · 탱탱볼", cat: "science" },
-          { ids: [22], x: 36, y: 266, w: 236, h: 74, title: "또래상담부", sub: "2-6 · 크리스마스 포토·소원트리", cat: "romance" },
-          { ids: [23], x: 288, y: 266, w: 236, h: 74, title: "스카이", sub: "2-7 · 물리역학 롤러코스터", cat: "science" },
-          { ids: [24], x: 36, y: 376, w: 292, h: 60, title: "교집합", sub: "2-8·2-9 · 도전! 퀴즈쇼 (스탠리 텀블러)", cat: "game" },
-          { ids: [25], x: 340, y: 376, w: 184, h: 60, title: "아뜰리에", sub: "2-10 · 수제 슬라임", cat: "food" }
-        ]
-      }
+      stage:   { fill: "#DDD6FE", side: "#A78BFA", stroke: "#7C3AED", badge: "#7C3AED", text: "#3B0764" },
+      science: { fill: "#DCFCE7", side: "#4ADE80", stroke: "#16A34A", badge: "#16A34A", text: "#14532D" },
+      food:    { fill: "#FEF3C7", side: "#FBBF24", stroke: "#D97706", badge: "#D97706", text: "#78350F" },
+      game:    { fill: "#E0F2FE", side: "#38BDF8", stroke: "#0284C7", badge: "#0284C7", text: "#0C4A6E" },
+      horror:  { fill: "#FFE4E6", side: "#FB7185", stroke: "#E11D48", badge: "#E11D48", text: "#881337" },
+      romance: { fill: "#FFEDD5", side: "#FB923C", stroke: "#EA580C", badge: "#EA580C", text: "#7C2D12" },
+      parents: { fill: "#FCE7F3", side: "#F472B6", stroke: "#DB2777", badge: "#DB2777", text: "#831843" }
     };
 
     let currentFloor = 1;
     let currentCat = "all";
     let searchQuery = "";
     let selectedBoothId = null;
-    let is3D = true;
+    let is3D = false;
     let camX = 0, camY = 0, camScale = 1;
+    let suppressClickUntil = 0;
 
     let userSession = JSON.parse(localStorage.getItem("uny_user_session_v1") || "null");
     let studentVotes = new Set(JSON.parse(localStorage.getItem("uny_student_votes_v1") || "[]"));
@@ -2075,52 +3813,46 @@
       });
     }
 
-    function getCatBadgeSvg(cat) {
-      switch (cat) {
-        case "stage":
-          return '<path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>';
-        case "science":
-          return '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>';
-        case "food":
-          return '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>';
-        case "game":
-          return '<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>';
-        case "horror":
-          return '<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>';
-        default:
-          return '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>';
-      }
-    }
-
     function renderMap() {
       const plan = FLOOR_PLANS[currentFloor];
       const container = document.getElementById("mapPerspective");
       const matchedIds = new Set(getFilteredBooths().map(b => b.id));
       const filterActive = (currentCat !== "all" || searchQuery.trim().length > 0);
-      const depth = is3D ? 9 : 0;
+      const depth = is3D ? 11 : 0;
 
       let svg = `<svg viewBox="${plan.viewBox}" class="floor-svg" xmlns="http://www.w3.org/2000/svg">`;
 
-      const plate = plan.corridors[0];
-      if (is3D) {
-        svg += `<rect x="${plate.x}" y="${plate.y + 8}" width="${plate.w}" height="${plate.h}" rx="12" fill="#D4D4D8"/>`;
-      }
-      for (const c of plan.corridors) {
-        svg += `<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="10" fill="${c.fill}" ${c.stroke !== "none" ? `stroke="${c.stroke}" stroke-width="1.5"` : ""}/>`;
+      // Building Wings (Z-shape actual footprint)
+      for (const wg of plan.wings) {
+        if (is3D) {
+          svg += `<rect x="${wg.x}" y="${wg.y + 8}" width="${wg.w}" height="${wg.h}" rx="10" fill="#CBD5E1"/>`;
+        }
+        svg += `<rect x="${wg.x}" y="${wg.y}" width="${wg.w}" height="${wg.h}" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>`;
       }
 
+      // Non-booth rooms, offices, utilities (from exact 47x85 grid)
       for (const fac of plan.facilities) {
-        svg += `<g class="facility-block" onclick="showToast('${fac.title}${fac.sub ? " · " + fac.sub : ""}')">`;
-        svg += `<rect x="${fac.x}" y="${fac.y}" width="${fac.w}" height="${fac.h}" rx="8" fill="#F3F4F6" stroke="#E5E7EB" stroke-width="1.2"/>`;
+        let fill = "#F8FAFC", stroke = "#CBD5E1", txtColor = "#475569", fSize = 13;
+        if (fac.kind === "office") {
+          fill = "#FFF7ED"; stroke = "#FDBA74"; txtColor = "#9A3412"; fSize = 12.5;
+        } else if (fac.kind === "util") {
+          fill = "#F1F5F9"; stroke = "#E2E8F0"; txtColor = "#64748B"; fSize = 11;
+        } else if (fac.kind === "outdoor") {
+          fill = "#ECFDF5"; stroke = "#A7F3D0"; txtColor = "#065F46"; fSize = 15;
+        }
+
         const cx = fac.x + fac.w / 2;
         const cy = fac.y + fac.h / 2;
-        svg += `<text x="${cx}" y="${fac.sub ? cy - 2 : cy + 4}" text-anchor="middle" font-size="11.5" fill="#4B5563" class="map-label">${fac.title}</text>`;
-        if (fac.sub) {
-          svg += `<text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="9.5" fill="#9CA3AF" class="map-sublabel">${fac.sub}</text>`;
-        }
+        if (fac.w < 68 && fac.title.length > 4) fSize = 10;
+        if (fac.w < 46 && fac.title.length > 2) fSize = 9.5;
+
+        svg += `<g class="facility-block" onclick="onFacilityTap('${fac.fullTitle.replace(/'/g, "\\'")}')">`;
+        svg += `<rect x="${fac.x}" y="${fac.y}" width="${fac.w}" height="${fac.h}" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`;
+        svg += `<text x="${cx}" y="${cy + fSize * 0.35}" text-anchor="middle" font-size="${fSize}" fill="${txtColor}" class="room-label">${fac.title}</text>`;
         svg += `</g>`;
       }
 
+      // Highlighted Booth Blocks with Large Readable Fonts
       for (const blk of plan.blocks) {
         const pal = PALETTE[blk.cat] || PALETTE.romance;
         const isSelected = blk.ids.includes(selectedBoothId);
@@ -2129,48 +3861,53 @@
         const cx = blk.x + blk.w / 2;
         const cy = blk.y + blk.h / 2;
         const clickHandler = blk.isParents
-          ? `openParentsInfo()`
+          ? `onBoothTap(() => openParentsInfo())`
           : (blk.ids.length > 1
-              ? `openMultiBooths([${blk.ids.join(",")}], '${blk.multiTitle}')`
-              : `selectBooth(${blk.ids[0]})`);
+              ? `onBoothTap(() => openMultiBooths([${blk.ids.join(",")}], '${blk.multiTitle}'))`
+              : `onBoothTap(() => selectBooth(${blk.ids[0]}))`);
 
         svg += `<g class="booth-block ${dimmed ? "dimmed" : ""} ${isSelected ? "selected" : ""}" onclick="${clickHandler}">`;
         if (is3D) {
-          svg += `<rect x="${blk.x}" y="${blk.y + depth}" width="${blk.w}" height="${blk.h}" rx="8" fill="${pal.side}"/>`;
+          svg += `<rect x="${blk.x}" y="${blk.y + depth}" width="${blk.w}" height="${blk.h}" rx="6" fill="${pal.side}"/>`;
         }
-        svg += `<rect class="block-top" x="${blk.x}" y="${blk.y}" width="${blk.w}" height="${blk.h}" rx="8" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="${isSelected ? 2.5 : 1.5}"/>`;
+        svg += `<rect class="block-top" x="${blk.x}" y="${blk.y}" width="${blk.w}" height="${blk.h}" rx="6" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="${isSelected ? 3.5 : 2}"/>`;
 
-        const badgeY = blk.h >= 85 ? cy - 16 : cy - 10;
-        if (blk.h >= 56) {
-          svg += `<circle cx="${cx}" cy="${badgeY}" r="12" fill="${pal.badge}" stroke="#FFFFFF" stroke-width="2"/>`;
-          svg += `<g transform="translate(${cx - 6}, ${badgeY - 6}) scale(0.5)" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${getCatBadgeSvg(blk.cat)}</g>`;
-        }
+        // Adaptive Large Typography so labels stay bold and readable
+        let titleSize = blk.w >= 180 ? 22 : (blk.w >= 130 ? 19 : 17);
+        if (blk.lines.length === 1 && blk.lines[0].length >= 10 && blk.w < 220) titleSize = 18;
+        const tagSize = blk.w >= 130 ? 13.5 : 12;
 
-        const labelY = blk.h >= 56 ? badgeY + 24 : cy + 2;
-        svg += `<text x="${cx}" y="${labelY}" text-anchor="middle" font-size="12" fill="${pal.text}" class="map-label">${blk.title}</text>`;
-        if (blk.sub && blk.h >= 44) {
-          svg += `<text x="${cx}" y="${labelY + 14}" text-anchor="middle" font-size="9.5" fill="rgba(0,0,0,0.62)" class="map-sublabel">${blk.sub}</text>`;
+        const totalLines = blk.lines.length + (blk.roomTag ? 1 : 0);
+        const lineGap = titleSize + 3;
+        let startY = cy - ((totalLines - 1) * lineGap) / 2 + titleSize * 0.32;
+
+        if (blk.roomTag) {
+          svg += `<text x="${cx}" y="${startY - 2}" text-anchor="middle" font-size="${tagSize}" fill="${pal.badge}" class="map-sublabel">${blk.roomTag}</text>`;
+          startY += tagSize + 5;
         }
+        blk.lines.forEach((ln, idx) => {
+          svg += `<text x="${cx}" y="${startY + idx * lineGap}" text-anchor="middle" font-size="${titleSize}" fill="${pal.text}" class="map-label">${ln}</text>`;
+        });
 
         const isVoted = blk.ids.some(id => studentVotes.has(id));
         const isScored = blk.ids.some(id => judgeScoredMap[id] != null);
         if (isVoted) {
-          svg += `<circle cx="${blk.x + blk.w - 12}" cy="${blk.y + 12}" r="8" fill="#FF4D4F" stroke="#FFFFFF" stroke-width="1.5"/>`;
-          svg += `<path d="M${blk.x + blk.w - 15} ${blk.y + 11}c1-1.5 3-1 3 .5 0-1.5 2-2 3-.5 1 1.5-1 3.5-3 5-2-1.5-4-3.5-3-5z" fill="#FFFFFF"/>`;
+          svg += `<circle cx="${blk.x + blk.w - 14}" cy="${blk.y + 14}" r="10" fill="#FF4D4F" stroke="#FFFFFF" stroke-width="2"/>`;
+          svg += `<path d="M${blk.x + blk.w - 18} ${blk.y + 12.5}c1.2-2 3.8-1.3 4 .6.2-1.9 2.8-2.6 4-.6 1.2 2-1.3 4.5-4 6.5-2.7-2-5.2-4.5-4-6.5z" fill="#FFFFFF"/>`;
         } else if (isScored) {
-          svg += `<circle cx="${blk.x + blk.w - 12}" cy="${blk.y + 12}" r="8" fill="#4CAF50" stroke="#FFFFFF" stroke-width="1.5"/>`;
-          svg += `<polyline points="${blk.x + blk.w - 15.5},${blk.y + 12} ${blk.x + blk.w - 12.5},${blk.y + 14.5} ${blk.x + blk.w - 8.5},${blk.y + 9.5}" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+          svg += `<circle cx="${blk.x + blk.w - 14}" cy="${blk.y + 14}" r="10" fill="#4CAF50" stroke="#FFFFFF" stroke-width="2"/>`;
+          svg += `<polyline points="${blk.x + blk.w - 18.5},${blk.y + 14} ${blk.x + blk.w - 15},${blk.y + 17.5} ${blk.x + blk.w - 9.5},${blk.y + 10.5}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
         }
 
         if (isSelected) {
-          const py = blk.y + 4;
-          svg += `<circle cx="${cx}" cy="${py}" r="11" fill="rgba(22,119,255,0.35)" class="pin-pulse"/>`;
-          svg += `<path d="M${cx} ${py + 4}c-5-6-8-10-8-14a8 8 0 1 1 16 0c0 4-3 8-8 14z" fill="#1677FF" stroke="#FFFFFF" stroke-width="1.8"/>`;
-          svg += `<circle cx="${cx}" cy="${py - 10}" r="3" fill="#FFFFFF"/>`;
+          const py = blk.y + 2;
+          svg += `<circle cx="${cx}" cy="${py}" r="14" fill="rgba(22,119,255,0.35)" class="pin-pulse"/>`;
+          svg += `<path d="M${cx} ${py + 6}c-7-8.5-11-14-11-19.5a11 11 0 1 1 22 0c0 5.5-4 11-11 19.5z" fill="#1677FF" stroke="#FFFFFF" stroke-width="2.2"/>`;
+          svg += `<circle cx="${cx}" cy="${py - 13.5}" r="4" fill="#FFFFFF"/>`;
         } else if (filterActive && hasMatch) {
-          const py = blk.y + 6;
-          svg += `<path d="M${cx} ${py + 2}c-4-5-6.5-8-6.5-11a6.5 6.5 0 1 1 13 0c0 3-2.5 6-6.5 11z" fill="#14B8A6" stroke="#FFFFFF" stroke-width="1.5"/>`;
-          svg += `<circle cx="${cx}" cy="${py - 9}" r="2.2" fill="#FFFFFF"/>`;
+          const py = blk.y + 4;
+          svg += `<path d="M${cx} ${py + 4}c-5.5-6.5-8.5-10.5-8.5-14.5a8.5 8.5 0 1 1 17 0c0 4-3 8-8.5 14.5z" fill="#14B8A6" stroke="#FFFFFF" stroke-width="2"/>`;
+          svg += `<circle cx="${cx}" cy="${py - 10.5}" r="3" fill="#FFFFFF"/>`;
         }
 
         svg += `</g>`;
@@ -2179,6 +3916,16 @@
       svg += `</svg>`;
       container.innerHTML = svg;
       updateFloorDots(matchedIds, filterActive);
+    }
+
+    function onBoothTap(fn) {
+      if (Date.now() < suppressClickUntil) return;
+      fn();
+    }
+
+    function onFacilityTap(title) {
+      if (Date.now() < suppressClickUntil) return;
+      showToast(title);
     }
 
     function updateFloorDots(matchedIds, filterActive) {
@@ -2190,8 +3937,26 @@
       });
     }
 
+    function getDefaultFloorCamera(fl) {
+      if (window.innerWidth >= 768) return { x: 0, y: 0, s: 1 };
+      // On mobile (< 768px), focus cleanly at readable scale on main booths of each floor
+      const plan = FLOOR_PLANS[fl];
+      if (!plan || !plan.blocks.length) return { x: 0, y: 0, s: 0.95 };
+      const focusMap = {
+        1: { x: 210, y: -110, s: 1.05 }, // 시청각실 (시퀀스)
+        2: { x: 70,  y: 35,   s: 0.95 }, // 대강당~특별실~도서관
+        3: { x: -45, y: 35,   s: 0.95 }, // 1-6~1-9, 3-10, 홈베이스
+        4: { x: -55, y: 40,   s: 0.95 }, // 과학실, 1-3
+        5: { x: -65, y: 20,   s: 0.92 }  // 1-1~2-10
+      };
+      return focusMap[fl] || { x: 0, y: 0, s: 0.95 };
+    }
+
     function selectFloor(floor) {
       currentFloor = floor;
+      const cam = getDefaultFloorCamera(floor);
+      camX = cam.x; camY = cam.y; camScale = cam.s;
+      applyCameraTransform();
       renderMap();
     }
 
@@ -2210,9 +3975,17 @@
       layer.style.transform = `translate(${camX}px, ${camY}px) scale(${camScale})`;
     }
 
-    function resetMapCamera() {
-      camX = 0; camY = 0; camScale = 1;
+    function zoomBy(factor) {
+      camScale = Math.max(0.45, Math.min(3.6, +(camScale * factor).toFixed(2)));
       applyCameraTransform();
+    }
+
+    function fitWholeFloor() {
+      camX = 0;
+      camY = 0;
+      camScale = window.innerWidth < 768 ? +(Math.min(0.47, (window.innerWidth - 28) / 820)).toFixed(2) : 1.0;
+      applyCameraTransform();
+      showToast(`${currentFloor}층 전체 배치도 보기`);
     }
 
     function resetHome() {
@@ -2224,43 +3997,101 @@
       document.querySelectorAll(".filter-chip").forEach(c => c.classList.toggle("active", c.dataset.cat === "all"));
       closeListDrawer();
       closeDetailSheet();
-      resetMapCamera();
+      const cam = getDefaultFloorCamera(currentFloor);
+      camX = cam.x; camY = cam.y; camScale = cam.s;
+      applyCameraTransform();
       renderMap();
-      showToast(`${currentFloor}층 전체 보기로 초기화했습니다.`);
     }
 
+    // Multi-Touch Pinch-Zoom, Double-Tap Zoom, Wheel Zoom & Single-Pointer Drag Pan
     (function setupPanZoom() {
       const vp = document.getElementById("mapViewport");
       const layer = document.getElementById("mapPanLayer");
-      let dragging = false, startX = 0, startY = 0, origX = 0, origY = 0;
+      const ptrs = new Map();
+      let mode = null; // 'pan' | 'pinch'
+      let startX = 0, startY = 0, origX = 0, origY = 0, moved = false;
+      let pinchStartDist = 0, pinchStartScale = 1, lastTapTime = 0;
+
+      function dist(p1, p2) {
+        return Math.hypot(p1.x - p2.x, p1.y - p2.y);
+      }
 
       vp.addEventListener("pointerdown", (e) => {
-        if (e.target.closest(".booth-block") || e.target.closest(".facility-block")) return;
-        dragging = true;
-        startX = e.clientX;
-        startY = e.clientY;
-        origX = camX;
-        origY = camY;
-        layer.classList.add("dragging");
+        ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (ptrs.size === 1) {
+          mode = "pan";
+          moved = false;
+          startX = e.clientX;
+          startY = e.clientY;
+          origX = camX;
+          origY = camY;
+          layer.classList.add("dragging");
+
+          const now = Date.now();
+          if (now - lastTapTime < 280 && !e.target.closest(".booth-block")) {
+            camScale = camScale > 1.3 ? (window.innerWidth < 768 ? 0.55 : 1.0) : 1.85;
+            applyCameraTransform();
+            lastTapTime = 0;
+          } else {
+            lastTapTime = now;
+          }
+        } else if (ptrs.size === 2) {
+          mode = "pinch";
+          const pts = [...ptrs.values()];
+          pinchStartDist = Math.max(10, dist(pts[0], pts[1]));
+          pinchStartScale = camScale;
+          layer.classList.add("dragging");
+        }
       });
 
       window.addEventListener("pointermove", (e) => {
-        if (!dragging) return;
-        camX = Math.max(-280, Math.min(280, origX + (e.clientX - startX)));
-        camY = Math.max(-240, Math.min(240, origY + (e.clientY - startY)));
-        applyCameraTransform();
+        if (!ptrs.has(e.pointerId)) return;
+        ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (mode === "pinch" && ptrs.size >= 2) {
+          const pts = [...ptrs.values()];
+          const d = dist(pts[0], pts[1]);
+          camScale = Math.max(0.45, Math.min(3.6, +(pinchStartScale * (d / pinchStartDist)).toFixed(2)));
+          applyCameraTransform();
+          moved = true;
+        } else if (mode === "pan" && ptrs.size === 1) {
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.hypot(dx, dy) > 6) moved = true;
+          if (moved) {
+            const limitX = 480 * Math.max(1, camScale);
+            const limitY = 340 * Math.max(1, camScale);
+            camX = Math.max(-limitX, Math.min(limitX, origX + dx));
+            camY = Math.max(-limitY, Math.min(limitY, origY + dy));
+            applyCameraTransform();
+          }
+        }
       });
 
-      window.addEventListener("pointerup", () => {
-        if (!dragging) return;
-        dragging = false;
-        layer.classList.remove("dragging");
-      });
+      function endPointer(e) {
+        if (!ptrs.has(e.pointerId)) return;
+        ptrs.delete(e.pointerId);
+        if (moved) suppressClickUntil = Date.now() + 140;
+        if (ptrs.size === 0) {
+          mode = null;
+          layer.classList.remove("dragging");
+        } else if (ptrs.size === 1) {
+          const rem = [...ptrs.values()][0];
+          mode = "pan";
+          startX = rem.x;
+          startY = rem.y;
+          origX = camX;
+          origY = camY;
+        }
+      }
+
+      window.addEventListener("pointerup", endPointer);
+      window.addEventListener("pointercancel", endPointer);
 
       vp.addEventListener("wheel", (e) => {
         e.preventDefault();
-        const delta = e.deltaY < 0 ? 0.1 : -0.1;
-        camScale = Math.max(0.65, Math.min(2.0, +(camScale + delta).toFixed(2)));
+        const factor = e.deltaY < 0 ? 1.12 : 0.89;
+        camScale = Math.max(0.45, Math.min(3.6, +(camScale * factor).toFixed(2)));
         applyCameraTransform();
       }, { passive: false });
     })();
@@ -2346,18 +4177,22 @@
       const blk = plan.blocks.find(x => x.ids.includes(id));
       if (!blk) return;
       const vb = plan.viewBox.split(" ").map(Number);
-      const vbW = vb[2] || 560, vbH = vb[3] || 440;
+      const vbW = vb[2] || 1180, vbH = vb[3] || 600;
       const cx = blk.x + blk.w / 2;
       const cy = blk.y + blk.h / 2;
+
       if (window.innerWidth < 768) {
-        // Shift map up so selected booth sits cleanly in upper visible half above bottom sheet
-        const normY = (cy / vbH) - 0.5;
-        camX = Math.round(((0.5 - cx / vbW)) * 180);
-        camY = Math.round(-135 - normY * 140);
+        const svgEl = document.querySelector(".floor-svg");
+        const w = svgEl ? svgEl.clientWidth : 820;
+        const h = w * (vbH / vbW);
+        camScale = 1.05;
+        const dx = (0.5 - cx / vbW) * w * camScale;
+        const dy = (0.5 - cy / vbH) * h * camScale;
+        camX = Math.round(dx);
+        camY = Math.round(dy - window.innerHeight * 0.21);
         applyCameraTransform();
       } else {
-        camX = 0;
-        camY = 0;
+        camX = 0; camY = 0; camScale = 1.0;
         applyCameraTransform();
       }
     }
@@ -2378,10 +4213,6 @@
       selectedBoothId = null;
       document.getElementById("detailSheet").classList.remove("open");
       document.body.classList.remove("has-detail-open");
-      if (window.innerWidth < 768) {
-        camX = 0; camY = 0;
-        applyCameraTransform();
-      }
       renderMap();
     }
 
@@ -2411,25 +4242,25 @@
             <p class="detail-sub">지도교사 ${escapeHtml(b.teacher)} · ${escapeHtml(b.members)} · ${escapeHtml(b.leader)}</p>
           </div>
           <button type="button" class="list-close-btn" onclick="closeDetailSheet()" aria-label="상세 닫기">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
 
         <div class="detail-actions">
           <div class="detail-actions-left">
             ${primaryBtn}
-            <button type="button" class="btn-pill-outline" onclick="focusOnBooth(${b.floor}, ${b.id})">${b.floor}F 지도 보기</button>
+            <button type="button" class="btn-pill-outline" onclick="focusOnBooth(${b.floor}, ${b.id})">${b.floor}F 위치 보기</button>
           </div>
           <div class="detail-actions-right">
             <button type="button" class="btn-circle-icon" onclick="shareBooth(${b.id})" title="공유" aria-label="부스 위치 공유">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             </button>
           </div>
         </div>
 
         <div class="detail-section">
           <div class="detail-section-label">주제 및 소개</div>
-          <p style="font-weight:600; color:var(--text-primary); margin:0 0 6px; font-size:14px;">${escapeHtml(b.topic)}</p>
+          <p style="font-weight:700; color:var(--text-primary); margin:0 0 6px; font-size:15px;">${escapeHtml(b.topic)}</p>
           <p class="detail-desc">${escapeHtml(b.desc)}</p>
         </div>
 
@@ -2450,13 +4281,20 @@
     function focusOnBooth(floor, id) {
       currentFloor = floor;
       selectedBoothId = id;
-      if (window.innerWidth < 768) closeListDrawer();
-      resetMapCamera();
+      if (window.innerWidth < 768) {
+        closeListDrawer();
+        document.getElementById("detailSheet").classList.remove("open");
+        document.body.classList.remove("has-detail-open");
+      }
       renderMap();
+      const cam = getDefaultFloorCamera(floor);
+      camX = cam.x; camY = cam.y; camScale = cam.s;
+      applyCameraTransform();
     }
 
     function openParentsInfo() {
       const sheet = document.getElementById("detailSheet");
+      document.body.classList.add("has-detail-open");
       document.getElementById("detailContent").innerHTML = `
         <div class="detail-top-bar">
           <div>
@@ -2465,7 +4303,7 @@
             <p class="detail-sub">운양고 학부모회 지원 운영</p>
           </div>
           <button type="button" class="list-close-btn" onclick="closeDetailSheet()" aria-label="상세 닫기">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
         <div class="detail-section">
@@ -2485,10 +4323,10 @@
         return `
           <div class="multi-item" onclick="document.getElementById('multiBoothDialog').close(); selectBooth(${b.id});">
             <div>
-              <div style="font-weight:700; font-size:14.5px;">${escapeHtml(b.name)}</div>
-              <div style="font-size:12.5px; color:var(--text-secondary);">${escapeHtml(b.topic)}</div>
+              <div style="font-weight:700; font-size:15.5px;">${escapeHtml(b.name)}</div>
+              <div style="font-size:13px; color:var(--text-secondary);">${escapeHtml(b.topic)}</div>
             </div>
-            <span style="color:var(--green); font-weight:600; font-size:13px;">상세</span>
+            <span style="color:var(--green); font-weight:700; font-size:13.5px;">상세</span>
           </div>
         `;
       }).join("");
@@ -2515,9 +4353,7 @@
       document.getElementById("btnChooseTeacher").classList.toggle("selected", role === "teacher");
       document.getElementById("studentLoginPanel").classList.toggle("open", role === "student");
       document.getElementById("teacherLoginPanel").classList.toggle("open", role === "teacher");
-      if (role === "student") {
-        setTimeout(() => document.getElementById("loginStudentId").focus(), 100);
-      }
+      if (role === "student") setTimeout(() => document.getElementById("loginStudentId").focus(), 100);
     }
 
     function showJudgeSubForm() {
@@ -2743,6 +4579,9 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
+      const cam = getDefaultFloorCamera(currentFloor);
+      camX = cam.x; camY = cam.y; camScale = cam.s;
+      applyCameraTransform();
       applySessionUI();
     });
   </script>
