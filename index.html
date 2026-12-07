@@ -74,8 +74,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background-image: radial-gradient(circle at 1.5px 1.5px, rgba(180, 140, 90, 0.16) 1.5px, transparent 0);
-      background-size: 28px 28px;
+      background-color: #FFFDF5;
+      background-image: url('./festival-bg.jpg');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: auto 100%;
     }
 
     #mapViewport:active {
@@ -1101,6 +1104,11 @@
 
     /* Mobile Vertical Optimization (< 768px) */
     @media (max-width: 767px) {
+      #mapViewport {
+        background-size: cover;
+        background-position: center center;
+      }
+
       .floor-svg {
         width: 400px;
         height: auto;
