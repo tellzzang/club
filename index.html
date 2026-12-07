@@ -105,8 +105,9 @@
     }
 
     .floor-svg {
-      width: min(94vw, 1080px);
-      height: auto;
+      height: min(82vh, 840px);
+      width: auto;
+      max-width: 94vw;
       display: block;
       filter: drop-shadow(0 12px 28px rgba(15, 23, 42, 0.10));
       user-select: none;
@@ -1100,6 +1101,7 @@
     @media (max-width: 767px) {
       .floor-svg {
         width: 376px;
+        height: auto;
       }
 
       .role-pill-btn {
@@ -1417,7 +1419,7 @@
     }
 
     function getActivePlan(fl) {
-      return FLOOR_PLANS_BY_MODE[isMobile() ? "V" : "H"][fl];
+      return FLOOR_PLANS_BY_MODE["V"][fl];
     }
 
     if (!("closedBy" in HTMLDialogElement.prototype)) {
@@ -1466,7 +1468,7 @@
 
     function renderMap() {
       const plan = getActivePlan(currentFloor);
-      const mobileMode = isMobile();
+      const mobileMode = true;
       const container = document.getElementById("mapPerspective");
       const matchedIds = new Set(getFilteredBooths().map(b => b.id));
       const filterActive = (currentCat !== "all" || searchQuery.trim().length > 0);
