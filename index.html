@@ -124,12 +124,17 @@
     }
 
     .booth-block.dimmed {
-      opacity: 0.30;
+      opacity: 1;
     }
 
     .booth-block.selected .block-top {
       stroke: #1677FF;
-      stroke-width: 4;
+      stroke-width: 4.5;
+    }
+
+    .booth-block.hearted .block-top {
+      stroke: #EC4899;
+      stroke-width: 5.5;
     }
 
     .facility-block {
@@ -1656,8 +1661,11 @@
       for (const blk of plan.blocks) {
         const pal = PALETTE[blk.cat] || PALETTE.romance;
         const isSelected = blk.ids.includes(selectedBoothId);
+        const isVoted = blk.ids.some(id => studentVotes.has(id));
+        const isBookmarked = blk.ids.some(id => bookmarks.has(id));
+        const isHearted = isVoted || isBookmarked;
+        const isScored = blk.ids.some(id => judgeScoredMap[id] != null);
         const hasMatch = blk.ids.some(id => matchedIds.has(id));
-        const dimmed = filterActive && !hasMatch && !blk.isParents;
         const cx = blk.x + blk.w / 2;
         const cy = blk.y + blk.h / 2;
         const clickHandler = blk.isParents
@@ -1666,11 +1674,13 @@
               ? `onBoothTap(() => openMultiBooths([${blk.ids.join(",")}], '${blk.multiTitle}'))`
               : `onBoothTap(() => selectBooth(${blk.ids[0]}))`);
 
-        svg += `<g class="booth-block ${dimmed ? "dimmed" : ""} ${isSelected ? "selected" : ""}" onclick="${clickHandler}">`;
+        svg += `<g class="booth-block ${isHearted ? "hearted" : ""} ${isSelected ? "selected" : ""}" onclick="${clickHandler}">`;
         if (is3D) {
           svg += `<rect x="${blk.x}" y="${blk.y + depth}" width="${blk.w}" height="${blk.h}" rx="8" fill="${pal.side}"/>`;
         }
-        svg += `<rect class="block-top" x="${blk.x}" y="${blk.y}" width="${blk.w}" height="${blk.h}" rx="8" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="${isSelected ? 4 : 2.2}"/>`;
+        const rectStroke = isHearted ? "#EC4899" : (isSelected ? "#1677FF" : pal.stroke);
+        const rectStrokeW = isHearted ? 5.5 : (isSelected ? 4.5 : 2.2);
+        svg += `<rect class="block-top" x="${blk.x}" y="${blk.y}" width="${blk.w}" height="${blk.h}" rx="8" fill="${pal.fill}" stroke="${rectStroke}" stroke-width="${rectStrokeW}"/>`;
 
         // Box-Aware Auto-Fit Typography + Event Emoji (Zero clipping or spillover)
         const showEmoji = blk.h >= 72;
@@ -1718,11 +1728,11 @@
           svg += `<text x="${cx}" y="${ly}" dominant-baseline="central" text-anchor="middle" font-size="${titleSize}" data-base-fs="${titleSize}" data-max-fs="${maxTitleFs}" fill="${pal.text}" class="map-label">${textLine}</text>`;
         });
 
-        const isVoted = blk.ids.some(id => studentVotes.has(id));
-        const isScored = blk.ids.some(id => judgeScoredMap[id] != null);
-        if (isVoted) {
-          svg += `<circle cx="${blk.x + blk.w - 14}" cy="${blk.y + 14}" r="11" fill="#FF4D4F" stroke="#FFFFFF" stroke-width="2"/>`;
-          svg += `<path d="M${blk.x + blk.w - 18.5} ${blk.y + 12.5}c1.4-2.2 4.2-1.4 4.5.7.3-2.1 3.1-2.9 4.5-.7 1.3 2.2-1.4 4.8-4.5 7-3.1-2.2-5.8-4.8-4.5-7z" fill="#FFFFFF"/>`;
+        if (isHearted) {
+          const hx = blk.x + blk.w - 13;
+          const hy = blk.y + 13;
+          svg += `<circle cx="${hx}" cy="${hy}" r="13.5" fill="#EC4899" stroke="#FFFFFF" stroke-width="2.4"/>`;
+          svg += `<path d="M${hx - 5.2} ${hy - 1.5}c1.6-2.5 4.8-1.6 5.2.8.4-2.4 3.6-3.3 5.2-.8 1.5 2.5-1.6 5.5-5.2 8-3.6-2.5-6.7-5.5-5.2-8z" fill="#FFFFFF"/>`;
         } else if (isScored) {
           svg += `<circle cx="${blk.x + blk.w - 14}" cy="${blk.y + 14}" r="11" fill="#4CAF50" stroke="#FFFFFF" stroke-width="2"/>`;
           svg += `<polyline points="${blk.x + blk.w - 19},${blk.y + 14} ${blk.x + blk.w - 15},${blk.y + 18} ${blk.x + blk.w - 9},${blk.y + 10}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
