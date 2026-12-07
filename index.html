@@ -2073,14 +2073,38 @@
       let voteBannerHtml = "";
       if (userSession?.role === "student") {
         const voted = studentVotes.has(b.id);
-        voteBannerHtml = `
-          <button type="button" onclick="toggleStudentVote(${b.id})" style="width:100%; margin:0 0 12px; padding:13px 16px; border-radius:14px; border:none; cursor:pointer; font-size:15px; font-weight:800; letter-spacing:-0.02em; display:flex; align-items:center; justify-content:center; gap:8px; ${voted ? "background:#FFF1F2; color:#E11D48; border:1.5px solid #FDA4AF;" : "background:linear-gradient(120deg, #FF4D4F, #F59E0B); color:#FFFFFF; box-shadow:0 6px 16px rgba(255,77,79,0.28);"}">
-            ${voted ? `💖 찜 바구니에 담김 (하단 [🚀 투표 제출] 필수 · ${studentVotes.size}/5)` : `❤️ 이 동아리 행사가 마음에 드셨다면 찜하기! (${studentVotes.size}/5)`}
-          </button>`;
+        voteBannerHtml = voted
+          ? `<button type="button" onclick="toggleStudentVote(${b.id})" style="width:100%; margin:0 0 14px; padding:12px 14px; border-radius:16px; border:1.5px solid #F472B6; background:#FFF1F5; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:10px; text-align:left;">
+              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <span style="width:36px; height:36px; border-radius:50%; background:#EC4899; color:#FFF; display:inline-flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0;">💖</span>
+                <div style="min-width:0;">
+                  <div style="font-size:14.5px; font-weight:800; color:#BE185D; line-height:1.25;">하트 바구니에 담김 (${studentVotes.size}/5)</div>
+                  <div style="font-size:12px; color:#9D174D; margin-top:2px;">하단 [🚀 투표 제출]을 눌러야 최종 반영됩니다</div>
+                </div>
+              </div>
+              <span style="font-size:12px; font-weight:700; color:#BE185D; background:#FFFFFF; border:1px solid #F9A8D4; padding:5px 10px; border-radius:9999px; white-space:nowrap;">취소</span>
+            </button>`
+          : `<button type="button" onclick="toggleStudentVote(${b.id})" style="width:100%; margin:0 0 14px; padding:12px 14px; border-radius:16px; border:1.5px solid #FBCFE8; background:#FFF8FA; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:10px; text-align:left; box-shadow:0 2px 8px rgba(236,72,153,0.08);">
+              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <span style="width:36px; height:36px; border-radius:50%; background:#FCE7F3; color:#EC4899; display:inline-flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0;">❤️</span>
+                <div style="min-width:0;">
+                  <div style="font-size:14.5px; font-weight:800; color:#1E293B; line-height:1.25;">이 동아리, 마음에 드셨나요?</div>
+                  <div style="font-size:12px; color:#64748B; margin-top:2px;">하트를 눌러 투표 바구니에 담기 (${studentVotes.size}/5)</div>
+                </div>
+              </div>
+              <span style="font-size:12.5px; font-weight:800; color:#FFFFFF; background:#EC4899; padding:6px 12px; border-radius:9999px; white-space:nowrap;">찜하기</span>
+            </button>`;
       } else if (userSession?.role !== "judge") {
         voteBannerHtml = `
-          <button type="button" onclick="openStudentLoginFromBooth(${b.id})" style="width:100%; margin:0 0 12px; padding:13px 16px; border-radius:14px; border:none; cursor:pointer; font-size:15px; font-weight:800; letter-spacing:-0.02em; display:flex; align-items:center; justify-content:center; gap:8px; background:linear-gradient(120deg, #FF4D4F, #F59E0B); color:#FFFFFF; box-shadow:0 6px 16px rgba(255,77,79,0.28);">
-            ❤️ 이 동아리 행사가 마음에 드셨다면 투표해 주세요!
+          <button type="button" onclick="openStudentLoginFromBooth(${b.id})" style="width:100%; margin:0 0 14px; padding:12px 14px; border-radius:16px; border:1.5px solid #FBCFE8; background:#FFF8FA; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:10px; text-align:left; box-shadow:0 2px 8px rgba(236,72,153,0.08);">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <span style="width:36px; height:36px; border-radius:50%; background:#FCE7F3; color:#EC4899; display:inline-flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0;">❤️</span>
+              <div style="min-width:0;">
+                <div style="font-size:14.5px; font-weight:800; color:#1E293B; line-height:1.25;">이 동아리, 마음에 드셨나요?</div>
+                <div style="font-size:12px; color:#64748B; margin-top:2px;">로그인하고 하트 투표에 참여해 보세요</div>
+              </div>
+            </div>
+            <span style="font-size:12.5px; font-weight:800; color:#FFFFFF; background:#EC4899; padding:6px 12px; border-radius:9999px; white-space:nowrap;">투표하기</span>
           </button>`;
       }
 
