@@ -1251,7 +1251,7 @@
         <div class="role-grid">
           <button type="button" id="btnChooseStudent" class="role-choice-card" onclick="switchLoginTab('student')">
             <div class="role-choice-title">🎓 학생입니다</div>
-            <div class="role-choice-desc">하트 5개 투표 (65% 반영)</div>
+            <div class="role-choice-desc">최대 5개 하트 투표 · 즉석 찜 &amp; 수정 가능</div>
           </button>
           <button type="button" id="btnChooseTeacher" class="role-choice-card" onclick="switchLoginTab('teacher')">
             <div class="role-choice-title">👩‍🏫 교사입니다</div>
@@ -1267,6 +1267,11 @@
           <div>
             <label class="field-label" for="loginStudentName">성명</label>
             <input id="loginStudentName" class="field-input" type="text" placeholder="이름 입력">
+          </div>
+          <div style="background:#FFF8EB; border:1px solid #F3D9A4; border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.5; color:#7A4D00;">
+            <strong>🔒 구글 계정 1인 1회 인증 투표</strong><br>
+            • 부스 앞에서 바로 ❤️ 찜(1~5개)하고, 더 좋은 곳이 나오면 언제든 교체할 수 있습니다.<br>
+            • 최종 제출 시 <strong>본인 구글 이메일·제출 시각이 자동 기록</strong>되며, 타인 학번 도용·부계정 중복 투표 적발 시 <strong>해당 표 무효 및 생활지도</strong> 처리됩니다.
           </div>
           <div id="studentLoginError" class="field-error"></div>
           <button type="button" class="btn-pill-primary" style="width:100%; justify-content:center; height:44px;" onclick="submitStudentLogin()">학생으로 입장하기</button>
@@ -2033,12 +2038,17 @@
         err.textContent = "이름을 2글자 이상 입력해 주세요.";
         return;
       }
+      const prevSid = localStorage.getItem("uny_device_voted_sid_v1");
+      if (prevSid && prevSid !== sid) {
+        err.textContent = `이 기기에서는 이미 다른 학번(${prevSid})으로 투표가 제출되었습니다. 본인 기기와 본인 구글 계정으로 참여해 주세요.`;
+        return;
+      }
       err.textContent = "";
       userSession = { role: "student", studentId: sid, name: sname };
       localStorage.setItem("uny_user_session_v1", JSON.stringify(userSession));
       document.getElementById("roleDialog").close();
       applySessionUI();
-      showToast(`🎉 ${sid} ${sname}님, 부스 5곳에 하트를 눌러주세요!`);
+      showToast(`🎉 ${sid} ${sname}님 입장! 체험한 부스에 바로 ❤️ 눌러주세요 (최대 5개·교체 가능)`);
     }
 
     function enterGeneralTeacher() {
@@ -2137,17 +2147,29 @@
         return b ? `<span class="vote-mini-chip" onclick="toggleStudentVote(${id})">${b.emoji} ${escapeHtml(b.name)} ×</span>` : "";
       }).join("");
       const btn = document.getElementById("voteSubmitBtn");
-      btn.classList.toggle("ready", cnt === 5);
-      btn.textContent = cnt === 5 ? "🚀 구글 폼 제출" : `${cnt}/5 선택됨`;
+      const alreadySubmitted = Boolean(localStorage.getItem("uny_device_voted_sid_v1"));
+      btn.classList.toggle("ready", cnt >= 1);
+      if (cnt === 0) {
+        btn.textContent = "❤️ 부스 찜 (0/5)";
+      } else if (alreadySubmitted) {
+        btn.textContent = `✏️ 구글 수정 (${cnt}/5)`;
+      } else {
+        btn.textContent = `🚀 구글 제출 (${cnt}/5)`;
+      }
     }
 
     function submitStudentVoteToForm() {
-      if (studentVotes.size !== 5) {
-        showToast(`현재 ${studentVotes.size}개 선택됨 — 정확히 5개를 선택해 주세요.`);
+      if (studentVotes.size < 1) {
+        showToast("먼저 마음에 드는 동아리 부스에 ❤️ 하트를 1개 이상 눌러주세요! (최대 5개)");
+        return;
+      }
+      if (studentVotes.size > 5) {
+        showToast("하트는 최대 5개까지만 선택할 수 있습니다.");
         return;
       }
       if (!FORM_CONFIG.studentFormUrl) {
-        showToast("구글 폼 연결 대기 중입니다. (5개 하트 선택 임시 저장 완료)");
+        const names = [...studentVotes].map(id => BOOTHS.find(x => x.id === id)?.name).filter(Boolean).join(", ");
+        showToast(`❤️ ${studentVotes.size}개 임시 저장됨(${names}) · 구글 설문지 링크 연결 대기 중`);
         return;
       }
       const params = new URLSearchParams({ usp: "pp_url" });
@@ -2157,7 +2179,10 @@
         const b = BOOTHS.find(x => x.id === id);
         if (b && FORM_CONFIG.studentEntries.clubs) params.append(FORM_CONFIG.studentEntries.clubs, b.name);
       });
+      localStorage.setItem("uny_device_voted_sid_v1", userSession.studentId);
+      renderVoteTray();
       window.open(`${FORM_CONFIG.studentFormUrl.split("?")[0]}?${params.toString()}`, "_blank");
+      showToast("구글 설문지가 열렸습니다. 본인 구글 계정으로 [제출]을 눌러 완료하세요! (마감 전 수정 가능)");
     }
 
     function openJudgeDialog(boothId) {
