@@ -1379,12 +1379,12 @@
             <input id="loginStudentName" class="field-input" type="text" placeholder="이름 입력">
           </div>
           <div>
-            <label class="field-label" for="loginStudentPin4">본인 휴대폰 뒤 4자리 (비밀번호)</label>
-            <input id="loginStudentPin4" class="field-input" type="password" inputmode="numeric" maxlength="4" placeholder="예: 1234">
+            <label class="field-label" for="loginStudentPin4">4자리 투표 인증코드 (문자로 받은 번호)</label>
+            <input id="loginStudentPin4" class="field-input" type="password" inputmode="numeric" maxlength="4" placeholder="문자로 받은 4자리 숫자">
           </div>
           <div style="background:#FFF8EB; border:1px solid #F3D9A4; border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.5; color:#7A4D00;">
-            <strong>🔒 비공개 서버 3중 실명 인증</strong><br>
-            • 학번 · 성명 · 본인 휴대폰 뒤 4자리 3가지가 모두 일치해야 입장됩니다.<br>
+            <strong>🔒 개인별 4자리 인증코드 투표</strong><br>
+            • 학번 · 성명 · 문자로 받은 <strong>4자리 투표 인증코드</strong>가 모두 일치해야 입장됩니다.<br>
             • <strong>5회 오답 시 15분간 자동 잠금</strong>되며, 부스 찜(1~5개) 후 하단 제출 버튼을 누르면 실시간 저장·수정됩니다.
           </div>
           <div id="studentLoginError" class="field-error"></div>
@@ -2319,7 +2319,7 @@
         return;
       }
       if (pin4.length !== 4) {
-        err.textContent = "본인 휴대폰 번호 뒤 4자리를 입력해 주세요.";
+        err.textContent = "문자로 받은 4자리 투표 인증코드를 입력해 주세요.";
         return;
       }
 
@@ -2475,7 +2475,7 @@
 
     async function submitStudentVoteToForm() {
       if (!userSession || userSession.role !== "student" || !userSession.token) {
-        showToast("먼저 학생 로그인(학번·성명·뒤 4자리)을 해주세요.");
+        showToast("먼저 학생 로그인(학번·성명·4자리 인증코드)을 해주세요.");
         openRoleDialog();
         return;
       }
