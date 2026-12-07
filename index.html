@@ -1378,13 +1378,17 @@
             <label class="field-label" for="loginStudentName">성명</label>
             <input id="loginStudentName" class="field-input" type="text" placeholder="이름 입력">
           </div>
+          <div>
+            <label class="field-label" for="loginStudentPin4">본인 휴대폰 뒤 4자리 (비밀번호)</label>
+            <input id="loginStudentPin4" class="field-input" type="password" inputmode="numeric" maxlength="4" placeholder="예: 1234">
+          </div>
           <div style="background:#FFF8EB; border:1px solid #F3D9A4; border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.5; color:#7A4D00;">
-            <strong>🔒 구글 계정 1인 1회 인증 투표</strong><br>
-            • 부스 앞에서 바로 ❤️ 찜(1~5개)하고, 더 좋은 곳이 나오면 언제든 교체할 수 있습니다.<br>
-            • 최종 제출 시 <strong>본인 구글 이메일·제출 시각이 자동 기록</strong>되며, 타인 학번 도용·부계정 중복 투표 적발 시 <strong>해당 표 무효 및 생활지도</strong> 처리됩니다.
+            <strong>🔒 비공개 서버 3중 실명 인증</strong><br>
+            • 학번 · 성명 · 본인 휴대폰 뒤 4자리 3가지가 모두 일치해야 입장됩니다.<br>
+            • <strong>5회 오답 시 15분간 자동 잠금</strong>되며, 부스 찜(1~5개) 후 하단 제출 버튼을 누르면 실시간 저장·수정됩니다.
           </div>
           <div id="studentLoginError" class="field-error"></div>
-          <button type="button" class="btn-pill-primary" style="width:100%; justify-content:center; height:44px;" onclick="submitStudentLogin()">학생으로 입장하기</button>
+          <button type="button" id="studentLoginSubmitBtn" class="btn-pill-primary" style="width:100%; justify-content:center; height:44px;" onclick="submitStudentLogin()">학생 인증 후 입장하기</button>
         </div>
 
         <div id="teacherLoginPanel" class="dlg-panel">
@@ -1498,12 +1502,7 @@
     };
 
     const JUDGE_PIN = "3249";
-    const STUDENT_HASH_SALT = "uny2026-club-";
-    const VALID_STUDENT_HASHES = new Set(["007726235607", "00ad0ebed058", "0102b8b02e87", "017bf8c88262", "01d777d55f6c", "01dce938a3d9", "02103c78304b", "028e9ba25ed1", "03101b191619", "036fe0698077", "03a18a825e9b", "03c0c55ee6f9", "03ea9c0d5fc7", "0433614ee0af", "047455cc641d", "04971a0a6b01", "04b758568a0d", "056fc9d601fb", "057c4292360b", "058b305f841a", "059bbeed54e9", "05a7d38f05e8", "063cc211203c", "065152b287fc", "0672ad85bb38", "072411a2e87e", "07422a52578b", "07763a990088", "0809f72c6c20", "084aa113bc59", "088c6810af94", "088ecd634016", "0899be234544", "08cfd896f62a", "0930c3d17492", "09f74decd8dc", "0a2c4553ca99", "0ae7fb6812fd", "0b89c54754b9", "0ba1d9e1ce0e", "0bbc4cc22a7b", "0bddfae925d1", "0bfd6486decc", "0c0f3ff5f2ff", "0c4fad1fe039", "0c7145060fb1", "0c9351791925", "0d348fafde28", "0d76b8426931", "0dc32baefd46", "0e021bc1cb7f", "0e851a710ae1", "0ec0bc7be0dd", "0ec9f87041b0", "0ed2b14615c4", "0ee40e621f56", "0f21e3c5abe1", "0f90b2da428d", "0fbb27f08be7", "10642c0cd2e5", "10984175ccb4", "10b6c1494de6", "10d8b977c712", "118fd252706f", "11e8ba78b183", "11fb2bf4543b", "128d5bdddfe0", "1293a50780c0", "12babe6761f8", "12c29929cc20", "12e2e8795247", "12edde39a285", "1345bd0df4b6", "135213f563f5", "13f3e18866e7", "13f73418db7e", "140379bb480f", "143f3e052dab", "14e06bdcd449", "14fa86cdc14f", "153e63d486bd", "1563d982a853", "158d60b100e1", "15aa0232e80d", "15b4a64704b8", "15eae9becf2a", "15eef5ca4fdd", "16425b8b481c", "166de3f335b0", "1727748735aa", "17545a5d4e5f", "180201d93d22", "181ff78e2316", "18629e39b39e", "18b6d2c67c5b", "1910f4c781b6", "1924f7023324", "19633d2d804e", "19b7ff6619d3", "19e26b493038", "19e26b5459d6", "19fa184a0a6a", "1a02533271e4", "1a6535fb0bf3", "1b4b32c4b9fd", "1b6b2494c67c", "1b7481ff3041", "1b821a6064ac", "1b8dfa09bbb7", "1baf0df61d6b", "1bb899ccaf32", "1c06325662a1", "1c3cacf3d46d", "1d0d109bd9e7", "1d798c421069", "1d9e504651e9", "1db891cda872", "1dfa56e0a364", "1e4de49f621e", "1e5427ffcc76", "1efb1b55a27e", "1f616ea29484", "1fb2295999d3", "1fe58f0f1c3b", "2009730b1ef6", "20505ff881d0", "20a9645f15b7", "2145b1a3ffb3", "214ef83b1448", "21808db21338", "2193801f910b", "22293d8dc6d9", "225bc4195b7c", "22932346f3a5", "22a13005b5b2", "22d3bc457066", "2334d68771cb", "23b12863b525", "23d3b3e15514", "24052ac5d74c", "241e6da8aa51", "24362947b726", "246a5becd64a", "24a46094b821", "24f840bc6177", "250a132c4ec4", "252d28f5f518", "25605992e8f1", "25be722b4a84", "25fbf8d0ff45", "260a6ba21e15", "263431548b3a", "266ca7f8364c", "26ad4963dd23", "26c3f176744b", "276d88588cd8", "2780773384b6", "278e844a1771", "27bcd318b5d1", "27f810fb20a5", "282927ed4e70", "2849ac7f78f3", "2869198cf81c", "28cfb642bfc2", "295e46af67a7", "296a0143d7c8", "29935743673a", "29c77c531e08", "2a00bb11031a", "2a4610465a69", "2ba2cdfbe04c", "2c4bbe3287ce", "2d0fd9741714", "2d67ef7f481a", "2dab5b97ade4", "2dd5363a34f6", "2dee5e8157fa", "2e20c1ca9750", "2e2a636eaec0", "2e80a541dab7", "2f0000ed7670", "2f68aadf1cc5", "2fd41e40613f", "3022904a038f", "30412a0f8054", "30508f93d0eb", "31b84c37a563", "31e784f1b9d6", "320a57bce502", "3241b116af0b", "32f0a0a15779", "333bcb0da421", "3349edacdb0f", "335c66a29e53", "33f9f774704b", "341cda854eb7", "344361be1869", "346b5ece420a", "34895260c8d1", "3494cf3dc3cc", "34ed9877976c", "35352f9f53a2", "354a65f9f529", "3582f89ca491", "35cb1ab7769a", "364f0e049796", "369ff1dce64e", "3727fd16c3e9", "375aa9b35d5a", "37cf84248600", "37ff770a6003", "39090841bf39", "391edfb3fa69", "39b6f61331ff", "39c0ce3bcda5", "39e1b3d0540b", "39f4a9c46477", "39f7cf8673a2", "3a147aeb09e0", "3a27b52e5dd6", "3a3e6522b30a", "3a4a6ee0fb58", "3a558efa1c05", "3a7f7b82e5f3", "3aaa31876df1", "3aabd908791f", "3afc17929bef", "3b7c2b86c003", "3beba67b3efc", "3bf30626ef09", "3c01272496c8", "3c12e69bc71d", "3c4002928c8c", "3c7bd5b7612e", "3c7da8c52627", "3c8bc8874a32", "3c9028d9d434", "3d4878c73222", "3dfe8a409cf7", "3e104c890fdd", "3e13d4a0b19b", "3e51818493be", "3e5ca9004619", "3f2acba423ff", "3f37cc50eb55", "3f40d58c71b3", "3f661b4f17a3", "4088afb43b6b", "40bd4d6d864d", "40c5fbd9f73d", "40dbbed51ef0", "41a03d55c7f8", "41bd6d79085a", "41c85451033a", "41d00b91a288", "42097ecbea91", "4253a61f98f3", "432a214fccb9", "434c75203900", "4361c25b7862", "43906e9534b8", "43999d789f78", "4417eae0e8fb", "448fc96f16de", "44931d5a6e30", "44f09fb8c1d7", "44fd958f3219", "454afaf00717", "45aa287fa7d1", "45d329865bec", "4648a44f47b7", "468aa2d0ae55", "46b43f65b3a8", "47019fff133e", "4765ed76ab95", "4770d428af18", "477556348b7c", "485aa80ddab4", "48c2fdf6c344", "496d3594ee7b", "49a25cc3915c", "4a3480555cb6", "4ab27421da2c", "4b4fb20f216c", "4b763f4701e6", "4bbe9c1dc552", "4c753d7c35e8", "4ccb7b521459", "4ceae516d199", "4d9686885e67", "4e300de5ef3c", "4e5230ee1341", "4e8f3b7c7fa5", "4eabd0edba45", "4eb82b173e99", "4ec74f770d50", "4ed603109089", "4ee64d7ae35e", "4efba6dd215c", "4f63c5b5cacd", "4fd60d561b56", "502077816e41", "5127bde56f81", "51575d91ed0c", "51aaf26c946b", "51aee004b72a", "51d90081961a", "5275253f3225", "532ddb9b7e4c", "53607a815f15", "53792e48a1b5", "53b7d13d4946", "53bba03dfba6", "53c0c246910f", "53cdcc30428e", "53d5fdfe0255", "541d47febe26", "5449894dc9a4", "54ae3f276355", "54db8c8b761d", "54f5415e809c", "54fb965cded7", "552bcf277c51", "56410c59480b", "56afb5425133", "57000d098043", "575cbdd95522", "57f0f45761de", "583ae3d446ad", "58798225ff3c", "58b931961818", "58cd83244bab", "58ea1086bdd0", "59113358a270", "595a6760bfbb", "5a7e205e99e6", "5a8b5680e6cf", "5adad0386c03", "5ae805cd12b5", "5b265a249348", "5b3de5ec8029", "5b5a728816ea", "5b5b94a257c2", "5b86b146197a", "5b88309ad806", "5bc58b8c87f4", "5c36428abc7f", "5c78c681766d", "5ca577164f11", "5cc4c2f2906b", "5cf44137ddd1", "5d9fdb54456a", "5db76bc0e283", "5dfb7af5f62f", "5e194e441c8e", "5ee66a136e53", "5efe08505ff6", "5f18d67452a8", "5fb7a7b3a492", "5fc23f97b842", "5fe3e3c01711", "6018793bcdfb", "609c3f2ec1cf", "609c70f2bdcf", "60abf10309dd", "60c98127c336", "60ceb4cc71bc", "60e14f2e0a08", "6104a94cbf81", "611e0b951728", "61b76816bc12", "625ce1be930b", "62888bef28bf", "62f6785adde1", "62fd9d20a085", "631487dc9f51", "631bf6ec6474", "642eff287042", "64cdaa7efcec", "6525fc5be4ad", "652d0c223223", "658dc4b187ae", "659fb74c1adf", "65b83272bb41", "664a20da7e70", "6660f655199a", "6681946b90e7", "66b6bb9cf5d8", "66e360b38163", "685d3eda43bb", "6901c2ec747c", "69591d8fa993", "696c4a20dec7", "699af6c9ce70", "69cdfd045a7b", "6a6a8f809c03", "6a8b36b37394", "6af202180ff6", "6be1650bcf74", "6c1023a07398", "6ceef9aaebdc", "6d39e3e8d3c8", "6d5f76794941", "6dabd8b62d37", "6ea6e911f80a", "6ee912e8af09", "6eff865670d7", "6f1f80fa1f1d", "6fc81528d00f", "710aa0e14074", "712ba1a0566b", "7135d6319369", "7148cdbbcb74", "7161deee1daf", "7173acea3439", "71ceb7bad1d5", "7217c42a3783", "726296c46a32", "726ec2b3a2bc", "7275fd455901", "72f44784fefa", "7331c40840fa", "73346a992608", "737f2c2d3c9b", "741e87e22b04", "74560c801f08", "74ee2f53996d", "75393f13768f", "75d803885bdd", "75dceafca05e", "75f977ce8f40", "761657767fb3", "764e9bcdde4c", "7670396af438", "768afea25c6c", "76feb9e48921", "7703bb75b287", "7725a0c9ed59", "7787d3d6fcca", "77aa9cff132b", "77baab93e899", "77ec0c39c09a", "781a4f5df081", "78554dc009a1", "785d61116b53", "78b3f13b7cb3", "790309ca4f03", "79bae453d05a", "79dc34e3925d", "7a048481f2c1", "7a224910600f", "7a31ec6ba50b", "7a3701a71c4d", "7a44fa6fb422", "7b05d1acb683", "7b0921e37894", "7b4e83e08f74", "7b6e3e6a6ee6", "7b7f0159708e", "7beff2388ca5", "7c1c721089c7", "7c33101d6664", "7ce850e1ac91", "7d0a047ea4c4", "7d8daa2bbff7", "7d972f718f12", "7e15655ae1fe", "7e3b8f22da46", "7ef921be9099", "7f0d0d4aa4f1", "7f1e9bf9f0c4", "7f5c82a572d3", "7fae33e173d9", "7fc555e682bd", "803f3f684e99", "80a782180a89", "80c68bcd9212", "80d107048bc1", "81313a1d8349", "817853debf95", "81e1719b8192", "81eb91a56dbe", "8244dd178eee", "82b4d49f6424", "82e9b23968bd", "8328ea6854b8", "83a9cdea429f", "8424efd6e34a", "8425d4bb4c44", "84520bb18bb6", "84d66f667b8a", "8535ee200678", "8562667ab9c2", "8605148ca7f1", "868d71cb907e", "86e427258bcf", "870924f15348", "8744efb15cb2", "87a1f22ae5c9", "882a267b3b84", "889d8ccd9e96", "88e8b4920b29", "88f21fbda488", "891e19ff3175", "895e51ba1252", "8961ade4861e", "896226d4e33f", "8a3cb283ecb7", "8aca225df5f4", "8af86f2102e3", "8b285a717c9b", "8b3744d88602", "8b8f2f63a8fb", "8bb3ed7c9579", "8bc53d21345c", "8bd4969e49aa", "8bf769dade8d", "8c0ca5ede69c", "8c40b9aff0f3", "8c620a7c9b7a", "8c620cb4348a", "8cea1915f540", "8d10ce4753dd", "8d2b2a129453", "8d2d18f00c74", "8d3d4e7ad187", "8d4b0a77c3ba", "8d5f83d5de75", "8dfcff4b215d", "8e1ceddf549e", "8e2a783ea4b8", "8ea0200b2b47", "8f189d72be1b", "8f4bfa91f233", "8f5644c78e29", "8f5c50bfc581", "8f6dfd191e83", "9015c9a32ee9", "90cbfe6de792", "90edb117b889", "9119dd0e9724", "9137c18afbee", "9174af793af7", "91cebfda723c", "923d28519719", "92766d65b196", "9299cc4e753c", "92a4d9403998", "92af289954db", "92af2c024236", "92b66fa4df9e", "9352706fdc6b", "93629de6b241", "9367ab0889c1", "9387740da20f", "939202a8f9f5", "93b9107f815c", "93eb2e5d00e3", "93f6c31f5474", "946903635964", "9488f107a56d", "94a0823b5065", "94aceb8c8ba4", "94b712cfb29b", "94b91d89e9f9", "94e11c202ce3", "954aff5d1ada", "95699f53c0c4", "9612e026bcbb", "96bc1890b3f4", "96f86d504a06", "97013569d7c9", "9751cb40ec44", "9755b796961e", "98045e69704c", "981e74f5559f", "9841d8885dda", "9856cfc16aa1", "98ed432ec5dd", "9905be53dfaf", "99acfdea9ac3", "99dfd188c8b7", "9aa0e8c00f83", "9ae9499d6dd4", "9b1a05a9d522", "9ba4e4fcf2b6", "9bdad082d1b6", "9c5171c3bfad", "9ca7a8931aa1", "9d6f92f4f242", "9db4211cf5b3", "9dcbe89480a3", "9de5b90aa09b", "9f09e59fd347", "9f1dfee981cd", "9f951142f5c7", "a009281ddc70", "a0255b66dcca", "a0339adfd231", "a0593128eb0e", "a0739d52bcf0", "a0f037736076", "a0f36a379536", "a105623260f9", "a108cc27f338", "a13bda57a3c2", "a1757bcb0fd9", "a1896b1b1000", "a18ebd873d1f", "a24453a93110", "a2da7a2c499b", "a2e1b8c88e62", "a301524da96c", "a30c53fa4727", "a31f9ac6496d", "a385a2181b2a", "a3fa9de602b5", "a408b047c29d", "a4232c3bad6e", "a4346986168d", "a55ee9b6a4eb", "a5ae1e47dc87", "a5bf82920431", "a60a97ffcdb1", "a61a396d1e81", "a63c01ec4bbf", "a64338e59af2", "a68866b2e2f8", "a6e70ede3c8e", "a723f86bb0f3", "a75092311597", "a7519a21cf8e", "a7c65edd6658", "a82443ecce66", "a8cc4720b51c", "a8e2fd3278fa", "a8f1878c9683", "a9585dd3fc6e", "aa266150a752", "aa4787142115", "ab4214c34718", "ab6fef1d8c73", "ab9c97d02f30", "ac028155bf1f", "ac52a9fb3fd0", "ac6b467f0b35", "ac6daa24b283", "ac96ef525d68", "acf94e454f73", "ad13bd91a87e", "ad78128159b4", "ad7c3891e87a", "adc910154d25", "af26ae321a90", "af9565961d0a", "afb05470f810", "afc59a6ab741", "afd3a6751ae0", "b01797bfae52", "b07d64da1a4e", "b080c3985e34", "b0c34c39c347", "b0d9cfbd3820", "b12b61587a21", "b18586271cac", "b1dff8bfc500", "b1ebf504f1b9", "b29a067727d7", "b2fb2d45fd09", "b3a06d82f4aa", "b3c85200494b", "b3deff6ae155", "b44f51d0fe79", "b4d69fba9b10", "b58c66f74136", "b59615e74068", "b5ac1865c457", "b5aca6c265ff", "b5bdce0d4645", "b66a69f95a70", "b671a3076af7", "b67b8e538dd6", "b701ba10ef13", "b716358d920b", "b754fa2c91c5", "b7581fec08cc", "b78d0a0df63f", "b803a4795634", "b8242319c01f", "b851f84a9c32", "b8c953743af5", "b94753306824", "b97ad23c61c3", "b985a5254d4b", "ba4fbc3ce9de", "ba50b3765715", "ba74e8b71388", "ba8bf8a86113", "bacb9d3de41a", "bace2260b137", "baf77870ef89", "bafb0b0e6327", "bb92b278246e", "bbbbc80c028a", "bbd241c490e8", "bc18a6a05770", "bc74f9b2296f", "bc76a5e211fd", "bca3dfbf332a", "bce81a7c409a", "bcf6ca1317e1", "bcfea4d32251", "bdb54bf685f3", "be0335ea0b95", "bee7c3f53a89", "bf14e3b77bb4", "bf2601ee81a0", "bf3112426fe5", "bf4cf697dfd8", "bfc1ff5dedbc", "bff4d10c87e4", "c03507a3deb7", "c0c70dfcc055", "c0dad7cdddea", "c0f35d29846c", "c1630c847883", "c184793f7464", "c197865b02ea", "c20e4ebeb599", "c21270623708", "c2e060ede4e7", "c2f7bdd35745", "c2fea945dda6", "c32f0c3f4bb7", "c34c4c009084", "c37bc53de1ab", "c38eb13c6395", "c3dd922834d8", "c4e6a1654143", "c502386ebc65", "c5762c53432e", "c57f3375f3a7", "c5b57c7d5bc1", "c621bcde5735", "c624fa38b046", "c65bbdeb2b02", "c6602eb8fce8", "c66c497fdae2", "c67e51a61ae1", "c6e0048676e8", "c6e01e49cabf", "c758206e220e", "c75f6f5ab3e9", "c78418f5abe6", "c7affd980d2c", "c81a52f2f36f", "c84856af8fa7", "c84e2327798b", "c85eecdfe407", "c8670b6a7036", "c8755ecbbf41", "c957d6fc864e", "c958a3562aa4", "c99c5e6a8eb1", "c9d5778b801b", "c9d6fbee8a61", "ca434fa0bf14", "ca66ca8b97d3", "caa959c9d2a0", "cadf6e86f650", "cae0f971a277", "cb38ee22c976", "cb678f617a0c", "cb7d7887d727", "cbf5b5b5a07f", "cc12d3a58c17", "cc2f45c3387b", "cd283a48b699", "cd2aa717e729", "cd33cd27128e", "cd3a9915a3b8", "cda84ce014d9", "cdd543daa90f", "cdd832bfe0b7", "ce448e9a1d69", "cefa59485a22", "cefdcf4853fd", "cf17610b1681", "cf75083f3a57", "cf89507e35f9", "d0348f047ae6", "d0402725ce6b", "d0ca871e1afc", "d0eb0577b817", "d14c90facfe4", "d162902d8caa", "d17fcae2d688", "d190a1cadcd2", "d1f512b0c53b", "d21119fd18f9", "d22c9f1a79f2", "d2f796b85245", "d32fd64afde2", "d35d8b4e10ac", "d3972fce3933", "d42524b041f2", "d457caabdfb3", "d4a90a4973ad", "d51e7b7350f6", "d5484bcc2372", "d56b292a4391", "d61e6532f443", "d64790692c28", "d6f8d3757773", "d6f8dc59e8f4", "d6ff9996918d", "d7412094d3b8", "d7555e6a88f2", "d78cdc083af0", "d78cecc723b4", "d81b17964a31", "d823ebd7c52d", "d82f728ff763", "d869b4d3d112", "d8da06b17a3f", "d9b3f6292f2d", "d9c152cf7a44", "d9c3c757e5a3", "d9c541c6e561", "da0f95b025a1", "da1f419c91a8", "db2eb371553e", "db42b9823f7e", "db4dd575e288", "db612987bfd8", "db6e0e94c2e6", "dbb64f4cecdb", "dc07dc87da31", "dc0f82f50d98", "dc2eb8dcdf9f", "dc51ddff5b49", "dc710c7ef064", "dc9c6f6cff7c", "dd4e12e7237b", "ddb7be566929", "ddb98f9feaf7", "ddc74a16da94", "dddf6e8f1aff", "dddff993e416", "dea67dabd5e4", "def780b8f33e", "df82919981fa", "dfe12210cbc6", "dff4c1ffe959", "e018cf013031", "e0f855a64723", "e111530f5187", "e147afcc8812", "e18602d4f661", "e1c80a9e3d16", "e1d4e1db6324", "e1f196a44f01", "e203602e94dd", "e251ea89f842", "e2590c5a4266", "e29730d9a7a4", "e2ddab0b0e7d", "e2e81b8b4798", "e327e2ca1270", "e38afdfed125", "e3c4f9d9f169", "e450ed112214", "e47b2dfe44f3", "e51d270c39a0", "e5e4df19a1d3", "e6691f6c059e", "e69b80c75d29", "e69ba7d36dc2", "e6bfc64b6071", "e79974bdb0f6", "e7b3d6b5c2ef", "e7b699f94be6", "e80eb2449d7c", "e84612047579", "e8a03f3616a2", "e917ddf482c2", "e91b07d8b80c", "e94485d8ae57", "e9ae4e79a021", "ea24f901053c", "ea43f979a09e", "ea55aaa9d813", "ea911536fb8b", "eaa22545e3d2", "eab70965ccd9", "eb056d332e58", "eb8e836f05db", "ebaaa653b18c", "ebbb7e2c1e11", "ec1026e6d7f9", "ec3b9464e2fe", "ec603bb3c17a", "ec63fe49ca43", "ec68b6aabc18", "ec8035934216", "ec96b482639a", "ed0d3dc66f0d", "ed1d9c292f4b", "edad8a19b58a", "eddded614b7b", "ee507e12ea68", "ee5669f7ece9", "ee9737524cb3", "ef203f215c05", "ef4c993bb303", "ef65a8ecff2b", "efd28e8ea36e", "efd6dbfa066b", "f09473cdb3b9", "f09743f90cf5", "f09b8ca86484", "f16e170ebc4b", "f1dea9e2fc98", "f23f84e37d71", "f25a15c85147", "f2ae4e19af06", "f30005ce6bff", "f334d0004e50", "f3ace24f1e48", "f404ee1cb236", "f42e298c42bf", "f4525b19edfd", "f4533cc3b084", "f48446862275", "f48cbc6c69aa", "f48fcd7435a9", "f4d5210e30b0", "f50923f74e52", "f519b1f009e0", "f5506c9b152a", "f55f87ad2a8d", "f568d094dfbf", "f5b64904be0d", "f5d3f765ec25", "f6023ad20361", "f61f8ad55f61", "f632d54e28db", "f6bf299ef557", "f7e2de821fd7", "f80f18843b60", "f81950a126a2", "f85f5b36befe", "f8fdc096258f", "f9020683dfa9", "f984b6697017", "f9a4d5b3c79e", "f9d7a9b54a72", "fab8c1e6be8d", "fb8cc86989f3", "fba5c4e249b9", "fbcb11f60adf", "fbec2c95ddce", "fc1ba6439e85", "fca36920a7b1", "fca91407c14e", "fcd07fef685f", "fcdf5cfed415", "fd0452d7ab98", "fd2b28981053", "fd40ac5052e1", "fd73a3e7fb9a", "fd7928992894", "fdaa765bc37f", "fdb1eff4ffde", "fe30e55c51ca", "fe77a246b800", "ff0859075a59", "ff2e2fa764e8"]);
-    async function sha256Short(str) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 12);
-    }
+    const SECURE_API_URL = "https://script.google.com/macros/s/AKfycbzKs4cPkE_5JqIgZRyxsCrWFnsLFNXaC1UjS8nl8BqmLtHnyOCCl3zNbX-kWsI2Lyp9/exec";
     const JUDGE_CRITERIA = [
       { key: "relevance", label: "1. 관련성 (주제 적합성)" },
       { key: "completeness", label: "2. 완성도 (준비·구성)" },
@@ -1530,7 +1529,7 @@
     let camX = 0, camY = 0, camScale = 1;
     let suppressClickUntil = 0;
 
-    let userSession = JSON.parse(localStorage.getItem("uny_user_session_v2") || "null");
+    let userSession = JSON.parse(localStorage.getItem("uny_user_session_v3") || "null");
     let studentVotes = new Set(JSON.parse(localStorage.getItem("uny_student_votes_v1") || "[]"));
     let judgeScoredMap = JSON.parse(localStorage.getItem("uny_judge_scored_v1") || "{}");
     let bookmarks = new Set(JSON.parse(localStorage.getItem("uny_bookmarks_v1") || "[]"));
@@ -2123,7 +2122,7 @@
         const voted = studentVotes.has(b.id);
         voteBannerHtml = `
           <button type="button" onclick="toggleStudentVote(${b.id})" style="width:100%; margin:0 0 12px; padding:13px 16px; border-radius:14px; border:none; cursor:pointer; font-size:15px; font-weight:800; letter-spacing:-0.02em; display:flex; align-items:center; justify-content:center; gap:8px; ${voted ? "background:#FFF1F2; color:#E11D48; border:1.5px solid #FDA4AF;" : "background:linear-gradient(120deg, #FF4D4F, #F59E0B); color:#FFFFFF; box-shadow:0 6px 16px rgba(255,77,79,0.28);"}">
-            ${voted ? `💖 찜 바구니에 담김 (하단 [🚀 구글 제출] 필수 · ${studentVotes.size}/5)` : `❤️ 이 동아리 행사가 마음에 드셨다면 찜하기! (${studentVotes.size}/5)`}
+            ${voted ? `💖 찜 바구니에 담김 (하단 [🚀 투표 제출] 필수 · ${studentVotes.size}/5)` : `❤️ 이 동아리 행사가 마음에 드셨다면 찜하기! (${studentVotes.size}/5)`}
           </button>`;
       } else if (userSession?.role !== "judge") {
         voteBannerHtml = `
@@ -2262,7 +2261,7 @@
 
     function logoutSession() {
       userSession = null;
-      localStorage.removeItem("uny_user_session_v2");
+      localStorage.removeItem("uny_user_session_v3");
       localStorage.removeItem("uny_user_session_v1");
       document.getElementById("roleDialog").close();
       applySessionUI();
@@ -2295,10 +2294,22 @@
       switchLoginTab("student");
     }
 
+    async function callSecureApi(payload) {
+      const resp = await fetch(SECURE_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await resp.json();
+    }
+
     async function submitStudentLogin() {
       const sid = document.getElementById("loginStudentId").value.trim();
       const sname = document.getElementById("loginStudentName").value.replace(/\s+/g, "").trim();
+      const pin4 = document.getElementById("loginStudentPin4").value.replace(/\D/g, "").trim();
       const err = document.getElementById("studentLoginError");
+      const btn = document.getElementById("studentLoginSubmitBtn");
+
       if (!/^[1-3][0-1][0-9][0-3][0-9]$/.test(sid)) {
         err.textContent = "5자리 학번을 정확히 입력해 주세요. (예: 20101)";
         return;
@@ -2307,41 +2318,54 @@
         err.textContent = "이름을 2글자 이상 입력해 주세요.";
         return;
       }
-      if (window.crypto && crypto.subtle) {
-        const digest = await sha256Short(`${STUDENT_HASH_SALT}${sid}|${sname}`);
-        if (!VALID_STUDENT_HASHES.has(digest)) {
-          err.textContent = "❌ 2026학년도 운양고 재학생(1~3학년) 명단과 일치하지 않습니다. 학번과 성명을 정확히 입력해 주세요.";
-          return;
-        }
-      }
-      const prevSid = localStorage.getItem("uny_device_voted_sid_v1");
-      if (prevSid && prevSid !== sid) {
-        err.textContent = `이 기기에서는 이미 다른 학번(${prevSid})으로 투표가 제출되었습니다. 본인 기기와 본인 구글 계정으로 참여해 주세요.`;
+      if (pin4.length !== 4) {
+        err.textContent = "본인 휴대폰 번호 뒤 4자리를 입력해 주세요.";
         return;
       }
+
       err.textContent = "";
-      userSession = { role: "student", studentId: sid, name: sname };
-      localStorage.setItem("uny_user_session_v2", JSON.stringify(userSession));
-      document.getElementById("roleDialog").close();
-      if (pendingVoteBoothId != null) {
-        const targetId = pendingVoteBoothId;
-        pendingVoteBoothId = null;
-        if (!studentVotes.has(targetId) && studentVotes.size < 5) {
-          studentVotes.add(targetId);
-          localStorage.setItem("uny_student_votes_v1", JSON.stringify([...studentVotes]));
-          const b = BOOTHS.find(x => x.id === targetId);
-          applySessionUI();
-          showToast(`❤️ ${sid} ${sname}님 로그인 완료! '${b ? b.name : "선택 부스"}'에 바로 투표되었습니다 (${studentVotes.size}/5)`);
+      if (btn) { btn.disabled = true; btn.textContent = "🔒 서버 실명 인증 중..."; }
+      try {
+        const res = await callSecureApi({ action: "login", studentId: sid, name: sname, pin4 });
+        if (!res.ok) {
+          err.textContent = res.error || "인증에 실패했습니다.";
           return;
         }
+        userSession = { role: "student", studentId: res.studentId, name: res.name, token: res.token };
+        localStorage.setItem("uny_user_session_v3", JSON.stringify(userSession));
+        if (Array.isArray(res.existingClubs) && res.existingClubs.length > 0) {
+          const restoredIds = res.existingClubs
+            .map(nm => BOOTHS.find(b => b.name === nm)?.id)
+            .filter(Boolean);
+          studentVotes = new Set(restoredIds);
+          localStorage.setItem("uny_student_votes_v1", JSON.stringify([...studentVotes]));
+          localStorage.setItem("uny_device_voted_sid_v1", res.studentId);
+        }
+        document.getElementById("roleDialog").close();
+        if (pendingVoteBoothId != null) {
+          const targetId = pendingVoteBoothId;
+          pendingVoteBoothId = null;
+          if (!studentVotes.has(targetId) && studentVotes.size < 5) {
+            studentVotes.add(targetId);
+            localStorage.setItem("uny_student_votes_v1", JSON.stringify([...studentVotes]));
+            const b = BOOTHS.find(x => x.id === targetId);
+            applySessionUI();
+            showToast(`❤️ ${sid} ${sname}님 인증 완료! '${b ? b.name : "선택 부스"}' 찜 완료 — 하단 [🚀 투표 제출]을 눌러 저장하세요!`);
+            return;
+          }
+        }
+        applySessionUI();
+        showToast(`🎉 ${sid} ${sname}님 인증 완료! 마음에 드는 부스에 ❤️ 찜하고 제출해 주세요.`);
+      } catch (e) {
+        err.textContent = "서버 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.";
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "학생 인증 후 입장하기"; }
       }
-      applySessionUI();
-      showToast(`🎉 ${sid} ${sname}님 입장! 체험한 부스에 바로 ❤️ 눌러주세요 (최대 5개·교체 가능)`);
     }
 
     function enterGeneralTeacher() {
       userSession = { role: "teacher", name: "선생님" };
-      localStorage.setItem("uny_user_session_v2", JSON.stringify(userSession));
+      localStorage.setItem("uny_user_session_v3", JSON.stringify(userSession));
       document.getElementById("roleDialog").close();
       applySessionUI();
       showToast("일반 선생님 참관 모드로 전환했습니다.");
@@ -2361,7 +2385,7 @@
       }
       err.textContent = "";
       userSession = { role: "judge", name: jname };
-      localStorage.setItem("uny_user_session_v2", JSON.stringify(userSession));
+      localStorage.setItem("uny_user_session_v3", JSON.stringify(userSession));
       document.getElementById("roleDialog").close();
       applySessionUI();
       showToast(`⚖️ ${jname} 심사위원님 인증 완료 (전 부스 공통 심사)`);
@@ -2443,13 +2467,18 @@
       if (cnt === 0) {
         btn.textContent = "❤️ 부스 찜 (0/5)";
       } else if (alreadySubmitted) {
-        btn.textContent = `✏️ 구글 수정 (${cnt}/5)`;
+        btn.textContent = `✏️ 투표 수정 (${cnt}/5)`;
       } else {
-        btn.textContent = `🚀 구글 제출 (${cnt}/5)`;
+        btn.textContent = `🚀 투표 제출 (${cnt}/5)`;
       }
     }
 
-    function submitStudentVoteToForm() {
+    async function submitStudentVoteToForm() {
+      if (!userSession || userSession.role !== "student" || !userSession.token) {
+        showToast("먼저 학생 로그인(학번·성명·뒤 4자리)을 해주세요.");
+        openRoleDialog();
+        return;
+      }
       if (studentVotes.size < 1) {
         showToast("먼저 마음에 드는 동아리 부스에 ❤️ 하트를 1개 이상 눌러주세요! (최대 5개)");
         return;
@@ -2458,22 +2487,31 @@
         showToast("하트는 최대 5개까지만 선택할 수 있습니다.");
         return;
       }
-      if (!FORM_CONFIG.studentFormUrl) {
-        const names = [...studentVotes].map(id => BOOTHS.find(x => x.id === id)?.name).filter(Boolean).join(", ");
-        showToast(`❤️ ${studentVotes.size}개 임시 저장됨(${names}) · 구글 설문지 링크 연결 대기 중`);
-        return;
+      const clubs = [...studentVotes].map(id => BOOTHS.find(x => x.id === id)?.name).filter(Boolean);
+      const btn = document.getElementById("voteSubmitBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "저장 중..."; }
+      try {
+        const res = await callSecureApi({
+          action: "vote",
+          studentId: userSession.studentId,
+          name: userSession.name,
+          token: userSession.token,
+          clubs
+        });
+        if (!res.ok) {
+          showToast(res.error || "투표 저장에 실패했습니다.");
+          return;
+        }
+        localStorage.setItem("uny_device_voted_sid_v1", userSession.studentId);
+        showToast(res.updated
+          ? `✅ 투표가 실시간으로 수정 반영되었습니다! (${res.count}개 · 마감 전 수정 가능)`
+          : `🎉 투표가 안전하게 저장되었습니다! (${res.count}개 반영 · 마감 전 수정 가능)`);
+      } catch (e) {
+        showToast("네트워크 오류가 발생했습니다. 잠시 후 다시 눌러주세요.");
+      } finally {
+        if (btn) btn.disabled = false;
+        renderVoteTray();
       }
-      const params = new URLSearchParams({ usp: "pp_url" });
-      if (FORM_CONFIG.studentEntries.studentId) params.set(FORM_CONFIG.studentEntries.studentId, userSession.studentId);
-      if (FORM_CONFIG.studentEntries.studentName) params.set(FORM_CONFIG.studentEntries.studentName, userSession.name);
-      studentVotes.forEach(id => {
-        const b = BOOTHS.find(x => x.id === id);
-        if (b && FORM_CONFIG.studentEntries.clubs) params.append(FORM_CONFIG.studentEntries.clubs, b.name);
-      });
-      localStorage.setItem("uny_device_voted_sid_v1", userSession.studentId);
-      renderVoteTray();
-      window.open(`${FORM_CONFIG.studentFormUrl.split("?")[0]}?${params.toString()}`, "_blank");
-      showToast("구글 설문지가 열렸습니다. 본인 구글 계정으로 [제출]을 눌러 완료하세요! (마감 전 수정 가능)");
     }
 
     function openJudgeDialog(boothId) {
@@ -2521,30 +2559,34 @@
       document.getElementById("judgeTotalVal").textContent = `${total}점`;
     }
 
-    function submitJudgeScore() {
+    async function submitJudgeScore() {
       if (!currentJudgeTargetBooth) return;
       const total = Object.values(judgeCurrentScores).reduce((a, b) => a + b, 0);
+      const memo = document.getElementById("judgeMemoInput").value.trim();
       judgeScoredMap[currentJudgeTargetBooth.id] = total;
       localStorage.setItem("uny_judge_scored_v1", JSON.stringify(judgeScoredMap));
       document.getElementById("judgeDialog").close();
       applySessionUI();
 
-      if (!FORM_CONFIG.judgeFormUrl) {
-        showToast(`✅ ${currentJudgeTargetBooth.name} (${total}점) 저장 완료`);
-        return;
+      try {
+        const res = await callSecureApi({
+          action: "judge",
+          pin: JUDGE_PIN,
+          judgeName: userSession.name,
+          clubName: currentJudgeTargetBooth.name,
+          relevance: judgeCurrentScores.relevance,
+          completeness: judgeCurrentScores.completeness,
+          participation: judgeCurrentScores.participation,
+          sustainability: judgeCurrentScores.sustainability,
+          responsiveness: judgeCurrentScores.responsiveness,
+          memo
+        });
+        showToast(res.ok
+          ? `✅ ${currentJudgeTargetBooth.name} (${total}점) 서버 시트 실시간 저장 완료!`
+          : `⚠️ 로컬 저장됨 (서버 응답: ${res.error || "오류"})`);
+      } catch (e) {
+        showToast(`✅ ${currentJudgeTargetBooth.name} (${total}점) 임시 저장됨 (네트워크 확인 필요)`);
       }
-      const params = new URLSearchParams({ usp: "pp_url" });
-      const je = FORM_CONFIG.judgeEntries;
-      if (je.judgeName) params.set(je.judgeName, userSession.name);
-      if (je.clubName) params.set(je.clubName, currentJudgeTargetBooth.name);
-      if (je.relevance) params.set(je.relevance, String(judgeCurrentScores.relevance));
-      if (je.completeness) params.set(je.completeness, String(judgeCurrentScores.completeness));
-      if (je.participation) params.set(je.participation, String(judgeCurrentScores.participation));
-      if (je.sustainability) params.set(je.sustainability, String(judgeCurrentScores.sustainability));
-      if (je.responsiveness) params.set(je.responsiveness, String(judgeCurrentScores.responsiveness));
-      const memo = document.getElementById("judgeMemoInput").value.trim();
-      if (je.memo && memo) params.set(je.memo, memo);
-      window.open(`${FORM_CONFIG.judgeFormUrl.split("?")[0]}?${params.toString()}`, "_blank");
     }
 
     let _lastMobileState = isMobile();
