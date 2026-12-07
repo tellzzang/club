@@ -84,11 +84,10 @@
 
     #mapPanLayer {
       transform-origin: center center;
-      will-change: transform;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     #mapPanLayer.dragging {
@@ -105,11 +104,10 @@
     }
 
     .floor-svg {
-      height: min(86vh, 920px);
-      width: auto;
-      max-width: 96vw;
       display: block;
-      filter: drop-shadow(0 12px 28px rgba(15, 23, 42, 0.10));
+      overflow: visible;
+      shape-rendering: geometricPrecision;
+      text-rendering: geometricPrecision;
       user-select: none;
     }
 
@@ -161,7 +159,11 @@
 
     .room-label {
       font-family: var(--font-sans);
-      font-weight: 600;
+      font-weight: 700;
+      paint-order: stroke;
+      stroke: rgba(255, 255, 255, 0.88);
+      stroke-width: 3px;
+      stroke-linejoin: round;
       pointer-events: none;
     }
 
@@ -1574,21 +1576,21 @@
         svg += `<rect x="${wg.x}" y="${wg.y}" width="${wg.w}" height="${wg.h}" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>`;
       }
 
-      // Facilities & Regular Classrooms
+      // Facilities & Regular Classrooms (Oversized for crisp readability)
       for (const fac of plan.facilities) {
-        let fill = "#F8FAFC", stroke = "#CBD5E1", txtColor = "#475569", fSize = mobileMode ? 17.5 : 15;
+        let fill = "#F8FAFC", stroke = "#CBD5E1", txtColor = "#334155", fSize = 23;
         if (fac.kind === "office") {
-          fill = "#FFF7ED"; stroke = "#FDBA74"; txtColor = "#9A3412"; fSize = mobileMode ? 16.5 : 14.5;
+          fill = "#FFF7ED"; stroke = "#FDBA74"; txtColor = "#9A3412"; fSize = 21.5;
         } else if (fac.kind === "util") {
-          fill = "#F1F5F9"; stroke = "#E2E8F0"; txtColor = "#64748B"; fSize = mobileMode ? 14.5 : 12.5;
+          fill = "#F1F5F9"; stroke = "#E2E8F0"; txtColor = "#475569"; fSize = 18.5;
         } else if (fac.kind === "outdoor") {
-          fill = "#ECFDF5"; stroke = "#A7F3D0"; txtColor = "#065F46"; fSize = mobileMode ? 22 : 19;
+          fill = "#ECFDF5"; stroke = "#A7F3D0"; txtColor = "#065F46"; fSize = 30;
         }
 
         const cx = fac.x + fac.w / 2;
         const cy = fac.y + fac.h / 2;
-        if (fac.w < 74 && fac.title.length > 3) fSize = mobileMode ? 13.5 : 11.5;
-        if (fac.w < 46 && fac.title.length > 2) fSize = 11.5;
+        if (fac.w < 74 && fac.title.length > 3) fSize = 17.5;
+        if (fac.w < 46 && fac.title.length > 2) fSize = 15;
 
         svg += `<g class="facility-block" onclick="onFacilityTap('${fac.fullTitle.replace(/'/g, "\\'")}')">`;
         svg += `<rect x="${fac.x}" y="${fac.y}" width="${fac.w}" height="${fac.h}" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`;
@@ -1616,27 +1618,25 @@
         }
         svg += `<rect class="block-top" x="${blk.x}" y="${blk.y}" width="${blk.w}" height="${blk.h}" rx="8" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="${isSelected ? 4 : 2.2}"/>`;
 
-        // Adaptive Extra-Large Typography + Event Emoji
-        let titleSize = mobileMode
-          ? (blk.w >= 160 ? 30 : (blk.w >= 100 ? 26 : 23))
-          : (blk.w >= 180 ? 28 : (blk.w >= 130 ? 24 : 21));
-        if (blk.lines.length === 1 && blk.lines[0].length >= 4 && blk.w < 86) titleSize = 19.5;
-        if (blk.lines.some(l => l.length >= 6) && blk.w < 86) titleSize = 17.5;
-        const emojiSize = blk.h >= 95 ? (mobileMode ? 27 : 24) : 21;
-        const tagSize = mobileMode ? 15.5 : 14.5;
+        // Super-Large Map POI Typography + Event Emoji (with crisp white halo)
+        let titleSize = blk.w >= 160 ? 40 : (blk.w >= 100 ? 35 : 32);
+        if (blk.lines.length === 1 && blk.lines[0].length >= 4 && blk.w < 86) titleSize = 27;
+        if (blk.lines.some(l => l.length >= 6) && blk.w < 86) titleSize = 24;
+        const emojiSize = blk.h >= 95 ? 36 : 28;
+        const tagSize = 21;
 
         const showEmoji = blk.h >= 78;
-        const lineGap = titleSize + 4;
-        const blockContentH = (showEmoji ? emojiSize + 4 : 0) + (blk.roomTag ? tagSize + 5 : 0) + blk.lines.length * lineGap;
+        const lineGap = titleSize + 5;
+        const blockContentH = (showEmoji ? emojiSize + 4 : 0) + (blk.roomTag ? tagSize + 6 : 0) + blk.lines.length * lineGap;
         let curY = cy - blockContentH / 2 + (showEmoji ? emojiSize * 0.85 : titleSize * 0.75);
 
         if (showEmoji) {
           svg += `<text x="${cx}" y="${curY}" text-anchor="middle" font-size="${emojiSize}" style="pointer-events:none;">${blk.emoji}</text>`;
-          curY += tagSize + 7;
+          curY += tagSize + 9;
         }
         if (blk.roomTag) {
           svg += `<text x="${cx}" y="${curY}" text-anchor="middle" font-size="${tagSize}" fill="${pal.badge}" class="map-sublabel">${blk.roomTag}</text>`;
-          curY += titleSize + 5;
+          curY += titleSize + 7;
         }
         blk.lines.forEach((ln, idx) => {
           const textLine = (!showEmoji && idx === 0) ? `${blk.emoji} ${ln}` : ln;
@@ -1669,6 +1669,7 @@
 
       svg += `</svg>`;
       container.innerHTML = svg;
+      applyCameraTransform();
       updateFloorDots(matchedIds, filterActive);
     }
 
@@ -1695,11 +1696,11 @@
       if (!isMobile()) return { x: 0, y: 0, s: 1.0 };
       // 90-deg rotated vertical plan fits phone width naturally! Default zoom 1.25x centers cleanly on booths with large fonts
       const focusMapV = {
-        1: { x: 25,  y: 120, s: 1.25 },
-        2: { x: -10, y: 80,  s: 1.22 },
-        3: { x: -15, y: -40, s: 1.25 },
-        4: { x: -20, y: -55, s: 1.25 },
-        5: { x: -10, y: 0,   s: 1.20 }
+        1: { x: 25,  y: 120, s: 1.38 },
+        2: { x: -10, y: 80,  s: 1.34 },
+        3: { x: -15, y: -40, s: 1.38 },
+        4: { x: -20, y: -55, s: 1.38 },
+        5: { x: -10, y: 0,   s: 1.32 }
       };
       return focusMapV[fl] || { x: 0, y: 0, s: 1.2 };
     }
@@ -1722,9 +1723,28 @@
       renderMap();
     }
 
+    function getBaseSvgSize() {
+      const plan = getActivePlan(currentFloor);
+      const parts = (plan ? plan.viewBox : "0 0 640 1215").split(" ").map(Number);
+      const vbW = parts[2] || 640;
+      const vbH = parts[3] || 1215;
+      if (isMobile()) {
+        const w = Math.min(window.innerWidth * 0.96, 400);
+        return { w, h: w * (vbH / vbW) };
+      }
+      const h = Math.min(window.innerHeight * 0.90, 960);
+      return { w: h * (vbW / vbH), h };
+    }
+
     function applyCameraTransform() {
       const layer = document.getElementById("mapPanLayer");
-      layer.style.transform = `translate(${camX}px, ${camY}px) scale(${camScale})`;
+      const svgEl = document.querySelector(".floor-svg");
+      if (svgEl) {
+        const base = getBaseSvgSize();
+        svgEl.style.width = `${Math.round(base.w * camScale)}px`;
+        svgEl.style.height = `${Math.round(base.h * camScale)}px`;
+      }
+      layer.style.transform = `translate(${Math.round(camX)}px, ${Math.round(camY)}px)`;
     }
 
     function zoomBy(factor) {
