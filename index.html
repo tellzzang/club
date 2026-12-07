@@ -1583,6 +1583,31 @@
       }
     }
 
+    function calcTextUnits(str) {
+      let u = 0;
+      for (const ch of String(str || "")) {
+        if (ch === " ") u += 0.35;
+        else if (/[0-9A-Za-z·.\-~()/]/.test(ch)) u += 0.62;
+        else u += 1.02;
+      }
+      return Math.max(1, u);
+    }
+
+    function updateResponsiveMapFonts() {
+      const svgEl = document.querySelector(".floor-svg");
+      if (!svgEl) return;
+      // Gently adapt SVG font scale to current zoom so text stays comfortably readable at any zoom
+      const factor = Math.max(0.84, Math.min(1.12, 1 / Math.pow(Math.max(0.65, camScale), 0.18)));
+      svgEl.querySelectorAll("text[data-base-fs]").forEach(el => {
+        const baseFs = parseFloat(el.dataset.baseFs);
+        const maxFs = parseFloat(el.dataset.maxFs || baseFs);
+        if (!isNaN(baseFs)) {
+          const nextFs = Math.min(maxFs, +(baseFs * factor).toFixed(1));
+          el.setAttribute("font-size", String(nextFs));
+        }
+      });
+    }
+
     function renderMap() {
       applyFloorBackground(currentFloor);
       const plan = getActivePlan(currentFloor);
@@ -1602,25 +1627,28 @@
         svg += `<rect x="${wg.x}" y="${wg.y}" width="${wg.w}" height="${wg.h}" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>`;
       }
 
-      // Facilities & Regular Classrooms (Oversized for crisp readability)
+      // Facilities & Regular Classrooms (Mathematically auto-fitted inside each room box)
       for (const fac of plan.facilities) {
-        let fill = "#F8FAFC", stroke = "#CBD5E1", txtColor = "#334155", fSize = 23;
+        let fill = "#F8FAFC", stroke = "#CBD5E1", txtColor = "#334155", capFs = 19;
         if (fac.kind === "office") {
-          fill = "#FFF7ED"; stroke = "#FDBA74"; txtColor = "#9A3412"; fSize = 21.5;
+          fill = "#FFF7ED"; stroke = "#FDBA74"; txtColor = "#9A3412"; capFs = 18;
         } else if (fac.kind === "util") {
-          fill = "#F1F5F9"; stroke = "#E2E8F0"; txtColor = "#475569"; fSize = 18.5;
+          fill = "#F1F5F9"; stroke = "#E2E8F0"; txtColor = "#475569"; capFs = 15;
         } else if (fac.kind === "outdoor") {
-          fill = "#ECFDF5"; stroke = "#A7F3D0"; txtColor = "#065F46"; fSize = 30;
+          fill = "#ECFDF5"; stroke = "#A7F3D0"; txtColor = "#065F46"; capFs = 26;
         }
 
         const cx = fac.x + fac.w / 2;
         const cy = fac.y + fac.h / 2;
-        if (fac.w < 74 && fac.title.length > 3) fSize = 17.5;
-        if (fac.w < 46 && fac.title.length > 2) fSize = 15;
+        const u = calcTextUnits(fac.title);
+        const fitW = (fac.w - 8) / u;
+        const fitH = (fac.h - 6) * 0.62;
+        const fSize = +Math.max(9.5, Math.min(capFs, fitW, fitH)).toFixed(1);
+        const maxFs = +Math.min(capFs * 1.08, fitW * 1.03, fitH * 1.05).toFixed(1);
 
         svg += `<g class="facility-block" onclick="onFacilityTap('${fac.fullTitle.replace(/'/g, "\\'")}')">`;
         svg += `<rect x="${fac.x}" y="${fac.y}" width="${fac.w}" height="${fac.h}" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`;
-        svg += `<text x="${cx}" y="${cy + fSize * 0.35}" text-anchor="middle" font-size="${fSize}" fill="${txtColor}" class="room-label">${fac.title}</text>`;
+        svg += `<text x="${cx}" y="${cy}" dominant-baseline="central" text-anchor="middle" font-size="${fSize}" data-base-fs="${fSize}" data-max-fs="${maxFs}" fill="${txtColor}" class="room-label">${fac.title}</text>`;
         svg += `</g>`;
       }
 
@@ -1644,29 +1672,50 @@
         }
         svg += `<rect class="block-top" x="${blk.x}" y="${blk.y}" width="${blk.w}" height="${blk.h}" rx="8" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="${isSelected ? 4 : 2.2}"/>`;
 
-        // Super-Large Map POI Typography + Event Emoji (with crisp white halo)
-        let titleSize = blk.w >= 160 ? 40 : (blk.w >= 100 ? 35 : 32);
-        if (blk.lines.length === 1 && blk.lines[0].length >= 4 && blk.w < 86) titleSize = 27;
-        if (blk.lines.some(l => l.length >= 6) && blk.w < 86) titleSize = 24;
-        const emojiSize = blk.h >= 95 ? 36 : 28;
-        const tagSize = 21;
+        // Box-Aware Auto-Fit Typography + Event Emoji (Zero clipping or spillover)
+        const showEmoji = blk.h >= 72;
+        const maxLineUnits = Math.max(...blk.lines.map((ln, idx) => calcTextUnits((!showEmoji && idx === 0) ? `${blk.emoji} ${ln}` : ln)));
+        const availW = Math.max(40, blk.w - 10);
+        const availH = Math.max(44, blk.h - 10);
 
-        const showEmoji = blk.h >= 78;
-        const lineGap = titleSize + 5;
-        const blockContentH = (showEmoji ? emojiSize + 4 : 0) + (blk.roomTag ? tagSize + 6 : 0) + blk.lines.length * lineGap;
-        let curY = cy - blockContentH / 2 + (showEmoji ? emojiSize * 0.85 : titleSize * 0.75);
+        let titleSize = Math.min(28, availW / maxLineUnits);
+        let tagSize = blk.roomTag ? Math.min(16, availW / calcTextUnits(blk.roomTag)) : 0;
+        let emojiSize = showEmoji ? Math.min(26, availW * 0.34, availH * 0.28) : 0;
+
+        const gap1 = showEmoji && blk.roomTag ? 3 : 0;
+        const gap2 = (showEmoji || blk.roomTag) ? 4 : 0;
+        const lineHeight = 1.18;
+        const totalStackH = emojiSize + gap1 + tagSize + gap2 + blk.lines.length * (titleSize * lineHeight);
+        if (totalStackH > availH) {
+          const shrink = availH / totalStackH;
+          titleSize *= shrink;
+          tagSize *= shrink;
+          emojiSize *= shrink;
+        }
+
+        titleSize = +Math.max(12, titleSize).toFixed(1);
+        tagSize = +(tagSize ? Math.max(10, tagSize) : 0).toFixed(1);
+        emojiSize = +(emojiSize ? Math.max(14, emojiSize) : 0).toFixed(1);
+
+        const maxTitleFs = +Math.min(titleSize * 1.06, availW / maxLineUnits).toFixed(1);
+        const maxTagFs = +(tagSize ? Math.min(tagSize * 1.06, availW / calcTextUnits(blk.roomTag)) : 0).toFixed(1);
+
+        const lineStep = +(titleSize * lineHeight).toFixed(1);
+        const finalH = emojiSize + gap1 + tagSize + gap2 + blk.lines.length * lineStep;
+        let cursorY = cy - finalH / 2;
 
         if (showEmoji) {
-          svg += `<text x="${cx}" y="${curY}" text-anchor="middle" font-size="${emojiSize}" style="pointer-events:none;">${blk.emoji}</text>`;
-          curY += tagSize + 9;
+          svg += `<text x="${cx}" y="${(cursorY + emojiSize / 2).toFixed(1)}" dominant-baseline="central" text-anchor="middle" font-size="${emojiSize}" data-base-fs="${emojiSize}" data-max-fs="${emojiSize}" style="pointer-events:none;">${blk.emoji}</text>`;
+          cursorY += emojiSize + gap1;
         }
         if (blk.roomTag) {
-          svg += `<text x="${cx}" y="${curY}" text-anchor="middle" font-size="${tagSize}" fill="${pal.badge}" class="map-sublabel">${blk.roomTag}</text>`;
-          curY += titleSize + 7;
+          svg += `<text x="${cx}" y="${(cursorY + tagSize / 2).toFixed(1)}" dominant-baseline="central" text-anchor="middle" font-size="${tagSize}" data-base-fs="${tagSize}" data-max-fs="${maxTagFs}" fill="${pal.badge}" class="map-sublabel">${blk.roomTag}</text>`;
+          cursorY += tagSize + gap2;
         }
         blk.lines.forEach((ln, idx) => {
           const textLine = (!showEmoji && idx === 0) ? `${blk.emoji} ${ln}` : ln;
-          svg += `<text x="${cx}" y="${curY + idx * lineGap}" text-anchor="middle" font-size="${titleSize}" fill="${pal.text}" class="map-label">${textLine}</text>`;
+          const ly = (cursorY + idx * lineStep + lineStep / 2).toFixed(1);
+          svg += `<text x="${cx}" y="${ly}" dominant-baseline="central" text-anchor="middle" font-size="${titleSize}" data-base-fs="${titleSize}" data-max-fs="${maxTitleFs}" fill="${pal.text}" class="map-label">${textLine}</text>`;
         });
 
         const isVoted = blk.ids.some(id => studentVotes.has(id));
@@ -1769,6 +1818,7 @@
         const base = getBaseSvgSize();
         svgEl.style.width = `${Math.round(base.w * camScale)}px`;
         svgEl.style.height = `${Math.round(base.h * camScale)}px`;
+        updateResponsiveMapFonts();
       }
       layer.style.transform = `translate(${Math.round(camX)}px, ${Math.round(camY)}px)`;
     }
