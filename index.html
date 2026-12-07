@@ -1348,7 +1348,7 @@
 
     <dialog id="roleDialog" closedby="any" aria-labelledby="roleDialogTitle">
       <div class="dlg-header">
-        <h2 id="roleDialogTitle" class="dlg-title">🎉 청운제 참여자 확인 (학생 65% · 교사 35%)</h2>
+        <h2 id="roleDialogTitle" class="dlg-title">🎓 청운제 학생 투표 로그인</h2>
         <button type="button" class="list-close-btn" onclick="document.getElementById('roleDialog').close()" aria-label="닫기">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -1358,18 +1358,8 @@
           <span id="currentSessionText" style="font-weight:700; color:var(--text-primary);"></span>
           <button type="button" onclick="logoutSession()" style="border:1px solid #FCA5A5; background:#FFF1F2; color:#E11D48; font-weight:700; font-size:12.5px; padding:5px 10px; border-radius:9999px; cursor:pointer; white-space:nowrap;">로그아웃</button>
         </div>
-        <div class="role-grid">
-          <button type="button" id="btnChooseStudent" class="role-choice-card" onclick="switchLoginTab('student')">
-            <div class="role-choice-title">🎓 학생입니다</div>
-            <div class="role-choice-desc">최대 5개 하트 투표 · 즉석 찜 &amp; 수정 가능</div>
-          </button>
-          <button type="button" id="btnChooseTeacher" class="role-choice-card" onclick="switchLoginTab('teacher')">
-            <div class="role-choice-title">👩‍🏫 교사입니다</div>
-            <div class="role-choice-desc">심사위원 채점 (35%) · 참관</div>
-          </button>
-        </div>
 
-        <div id="studentLoginPanel" class="dlg-panel">
+        <div id="studentLoginPanel" class="dlg-panel open">
           <div>
             <label class="field-label" for="loginStudentId">학번 (5자리)</label>
             <input id="loginStudentId" class="field-input" type="text" inputmode="numeric" maxlength="5" placeholder="예: 20101">
@@ -1389,43 +1379,6 @@
           </div>
           <div id="studentLoginError" class="field-error"></div>
           <button type="button" id="studentLoginSubmitBtn" class="btn-pill-primary" style="width:100%; justify-content:center; height:44px;" onclick="submitStudentLogin()">학생 인증 후 입장하기</button>
-        </div>
-
-        <div id="teacherLoginPanel" class="dlg-panel">
-          <div class="role-grid" style="margin-bottom:4px;">
-            <button type="button" id="btnSubGeneral" class="role-choice-card" onclick="enterGeneralTeacher()">
-              <div class="role-choice-title">일반 교사 참관</div>
-              <div class="role-choice-desc">부스 안내 및 동선 확인</div>
-            </button>
-            <button type="button" id="btnSubJudge" class="role-choice-card" onclick="showJudgeSubForm()">
-              <div class="role-choice-title">심사위원</div>
-              <div class="role-choice-desc">전 부스 100점 공통 심사</div>
-            </button>
-          </div>
-          <div id="judgeSubPanel" style="display:none; flex-direction:column; gap:10px;">
-            <div>
-              <span class="field-label">심사위원 성함 선택</span>
-              <div class="preset-chips">
-                <button type="button" class="preset-chip" onclick="pickJudgeName('민선기')">민선기</button>
-                <button type="button" class="preset-chip" onclick="pickJudgeName('유보경')">유보경</button>
-                <button type="button" class="preset-chip" onclick="pickJudgeName('손현자')">손현자</button>
-                <button type="button" class="preset-chip" onclick="pickJudgeName('백윤숙')">백윤숙</button>
-                <button type="button" class="preset-chip" onclick="pickJudgeName('류재권')">류재권</button>
-                <button type="button" class="preset-chip" onclick="pickJudgeName('신성철')">신성철</button>
-                <button type="button" class="preset-chip" onclick="pickJudgeName('조호묵')">조호묵</button>
-              </div>
-            </div>
-            <div>
-              <label class="field-label" for="loginJudgeName">성함</label>
-              <input id="loginJudgeName" class="field-input" type="text" placeholder="심사위원 성함">
-            </div>
-            <div>
-              <label class="field-label" for="loginJudgePin">심사위원 비밀번호</label>
-              <input id="loginJudgePin" class="field-input" type="password" inputmode="numeric" maxlength="6" placeholder="비밀번호 4자리">
-            </div>
-            <div id="judgeLoginError" class="field-error"></div>
-            <button type="button" class="btn-pill-primary" style="width:100%; justify-content:center; height:44px;" onclick="submitJudgeLogin()">심사위원 인증하기</button>
-          </div>
         </div>
       </div>
     </dialog>
@@ -2257,6 +2210,7 @@
         }
       }
       document.getElementById("roleDialog").showModal();
+      setTimeout(() => document.getElementById("loginStudentId")?.focus(), 100);
     }
 
     function logoutSession() {
@@ -2268,30 +2222,9 @@
       showToast("로그아웃되었습니다.");
     }
 
-    function switchLoginTab(role) {
-      document.getElementById("btnChooseStudent").classList.toggle("selected", role === "student");
-      document.getElementById("btnChooseTeacher").classList.toggle("selected", role === "teacher");
-      document.getElementById("studentLoginPanel").classList.toggle("open", role === "student");
-      document.getElementById("teacherLoginPanel").classList.toggle("open", role === "teacher");
-      if (role === "student") setTimeout(() => document.getElementById("loginStudentId").focus(), 100);
-    }
-
-    function showJudgeSubForm() {
-      document.getElementById("btnSubJudge").classList.add("selected");
-      document.getElementById("btnSubGeneral").classList.remove("selected");
-      document.getElementById("judgeSubPanel").style.display = "flex";
-      setTimeout(() => document.getElementById("loginJudgeName").focus(), 100);
-    }
-
-    function pickJudgeName(name) {
-      document.getElementById("loginJudgeName").value = name;
-      document.getElementById("loginJudgePin").focus();
-    }
-
     function openStudentLoginFromBooth(boothId) {
       pendingVoteBoothId = boothId;
       openRoleDialog();
-      switchLoginTab("student");
     }
 
     async function callSecureApi(payload) {
