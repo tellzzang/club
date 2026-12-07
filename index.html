@@ -1354,6 +1354,10 @@
         </button>
       </div>
       <div class="dlg-body">
+        <div id="currentSessionBanner" style="display:none; align-items:center; justify-content:space-between; gap:10px; background:#F8FAFC; border:1px solid var(--border-default); border-radius:12px; padding:10px 12px; margin-bottom:12px; font-size:13.5px;">
+          <span id="currentSessionText" style="font-weight:700; color:var(--text-primary);"></span>
+          <button type="button" onclick="logoutSession()" style="border:1px solid #FCA5A5; background:#FFF1F2; color:#E11D48; font-weight:700; font-size:12.5px; padding:5px 10px; border-radius:9999px; cursor:pointer; white-space:nowrap;">로그아웃</button>
+        </div>
         <div class="role-grid">
           <button type="button" id="btnChooseStudent" class="role-choice-card" onclick="switchLoginTab('student')">
             <div class="role-choice-title">🎓 학생입니다</div>
@@ -1526,7 +1530,7 @@
     let camX = 0, camY = 0, camScale = 1;
     let suppressClickUntil = 0;
 
-    let userSession = JSON.parse(localStorage.getItem("uny_user_session_v1") || "null");
+    let userSession = JSON.parse(localStorage.getItem("uny_user_session_v2") || "null");
     let studentVotes = new Set(JSON.parse(localStorage.getItem("uny_student_votes_v1") || "[]"));
     let judgeScoredMap = JSON.parse(localStorage.getItem("uny_judge_scored_v1") || "{}");
     let bookmarks = new Set(JSON.parse(localStorage.getItem("uny_bookmarks_v1") || "[]"));
@@ -2241,7 +2245,28 @@
     }
 
     function openRoleDialog() {
+      const banner = document.getElementById("currentSessionBanner");
+      const txt = document.getElementById("currentSessionText");
+      if (banner && txt) {
+        if (userSession) {
+          banner.style.display = "flex";
+          txt.textContent = userSession.role === "student"
+            ? `현재 로그인: 🎓 ${userSession.studentId} ${userSession.name}`
+            : (userSession.role === "judge" ? `현재 로그인: ⚖️ ${userSession.name} 심사위원` : "현재 모드: 👩‍🏫 일반 교사 참관");
+        } else {
+          banner.style.display = "none";
+        }
+      }
       document.getElementById("roleDialog").showModal();
+    }
+
+    function logoutSession() {
+      userSession = null;
+      localStorage.removeItem("uny_user_session_v2");
+      localStorage.removeItem("uny_user_session_v1");
+      document.getElementById("roleDialog").close();
+      applySessionUI();
+      showToast("로그아웃되었습니다.");
     }
 
     function switchLoginTab(role) {
@@ -2296,7 +2321,7 @@
       }
       err.textContent = "";
       userSession = { role: "student", studentId: sid, name: sname };
-      localStorage.setItem("uny_user_session_v1", JSON.stringify(userSession));
+      localStorage.setItem("uny_user_session_v2", JSON.stringify(userSession));
       document.getElementById("roleDialog").close();
       if (pendingVoteBoothId != null) {
         const targetId = pendingVoteBoothId;
@@ -2316,7 +2341,7 @@
 
     function enterGeneralTeacher() {
       userSession = { role: "teacher", name: "선생님" };
-      localStorage.setItem("uny_user_session_v1", JSON.stringify(userSession));
+      localStorage.setItem("uny_user_session_v2", JSON.stringify(userSession));
       document.getElementById("roleDialog").close();
       applySessionUI();
       showToast("일반 선생님 참관 모드로 전환했습니다.");
@@ -2336,7 +2361,7 @@
       }
       err.textContent = "";
       userSession = { role: "judge", name: jname };
-      localStorage.setItem("uny_user_session_v1", JSON.stringify(userSession));
+      localStorage.setItem("uny_user_session_v2", JSON.stringify(userSession));
       document.getElementById("roleDialog").close();
       applySessionUI();
       showToast(`⚖️ ${jname} 심사위원님 인증 완료 (전 부스 공통 심사)`);
