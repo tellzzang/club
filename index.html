@@ -1497,7 +1497,7 @@
       parents: { fill: "#FCE7F3", side: "#F472B6", stroke: "#DB2777", badge: "#DB2777", text: "#831843" }
     };
 
-    let currentFloor = 1;
+    let currentFloor = 3;
     let currentCat = "all";
     let searchQuery = "";
     let selectedBoothId = null;
@@ -1855,7 +1855,7 @@
       const vp = document.getElementById("mapViewport");
       const layer = document.getElementById("mapPanLayer");
       const ptrs = new Map();
-      let mode = null, startX = 0, startY = 0, origX = 0, origY = 0, moved = false;
+      let mode = null, startX = 0, startY = 0, origX = 0, origY = 0, moved = false, downTarget = null;
       let pinchStartDist = 0, pinchStartScale = 1, lastTapTime = 0;
 
       function dist(p1, p2) {
@@ -1867,6 +1867,7 @@
         if (ptrs.size === 1) {
           mode = "pan";
           moved = false;
+          downTarget = e.target;
           startX = e.clientX;
           startY = e.clientY;
           origX = camX;
@@ -1916,11 +1917,19 @@
 
       function endPointer(e) {
         if (!ptrs.has(e.pointerId)) return;
+        const wasPanTap = (mode === "pan" && !moved && ptrs.size === 1);
         ptrs.delete(e.pointerId);
         if (moved) suppressClickUntil = Date.now() + 140;
         if (ptrs.size === 0) {
           mode = null;
           layer.classList.remove("dragging");
+          if (wasPanTap && downTarget && !downTarget.closest(".booth-block")) {
+            const detailOpen = document.getElementById("detailSheet").classList.contains("open");
+            const listOpen = document.getElementById("listDrawer").classList.contains("open");
+            if (detailOpen) closeDetailSheet();
+            if (listOpen) closeListDrawer();
+          }
+          downTarget = null;
         } else if (ptrs.size === 1) {
           const rem = [...ptrs.values()][0];
           mode = "pan";
