@@ -99,7 +99,7 @@
 
     #mapPerspective {
       transform-origin: center center;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
 
     #mapPerspective.is-3d {
@@ -495,6 +495,55 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--text-secondary);
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .compass-btn:active, .rotate-btn:active {
+      transform: scale(0.94);
+    }
+
+    .rotate-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .rotate-btn.is-rotated {
+      border-color: #1677FF;
+      background: #EFF6FF;
+      color: #1677FF;
+    }
+
+    .compass-dial-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #BFDBFE;
+      background: #FFFFFF;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform 0.14s ease, opacity 0.18s ease;
+    }
+
+    .compass-dial-btn.visible {
+      display: inline-flex;
+    }
+
+    .compass-dial-btn:active {
+      transform: scale(0.94);
     }
 
     .dim-toggle-btn {
@@ -1311,6 +1360,20 @@
     </nav>
 
     <div class="map-controls">
+      <button type="button" id="compassDialBtn" class="compass-dial-btn" onclick="resetRotation()" title="지도 정방향으로 되돌리기" aria-label="지도 정방향으로 되돌리기">
+        <svg id="compassNeedleSvg" width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">
+          <circle cx="14" cy="14" r="12" fill="none" stroke="#E2E8F0" stroke-width="1.4"/>
+          <polygon points="14,4 17.5,14 10.5,14" fill="#EF4444"/>
+          <polygon points="14,24 17.5,14 10.5,14" fill="#94A3B8"/>
+          <circle cx="14" cy="14" r="2.2" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
+        </svg>
+      </button>
+      <button type="button" id="rotateMapBtn" class="rotate-btn" onclick="rotateMapBy(90)" title="지도 90° 회전 (글자 고정)" aria-label="지도 90도 회전">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+          <polyline points="21 3 21 9 15 9"/>
+        </svg>
+      </button>
       <div class="zoom-stack" aria-label="지도 확대 축소">
         <button type="button" class="zoom-btn" onclick="zoomBy(1.28)" title="확대" aria-label="지도 확대">+</button>
         <div class="zoom-divider"></div>
@@ -1475,7 +1538,8 @@
     let searchQuery = "";
     let selectedBoothId = null;
     let is3D = false;
-    let camX = 0, camY = 0, camScale = 1;
+    let camX = 0, camY = 0, camScale = 1, camRot = 0;
+    let rotAnimFrame = null;
     let suppressClickUntil = 0;
 
     let userSession = JSON.parse(localStorage.getItem("uny_user_session_v3") || "null");
@@ -1569,16 +1633,118 @@
     function updateResponsiveMapFonts() {
       const svgEl = document.querySelector(".floor-svg");
       if (!svgEl) return;
-      // Gently adapt SVG font scale to current zoom so text stays comfortably readable at any zoom
-      const factor = Math.max(0.84, Math.min(1.12, 1 / Math.pow(Math.max(0.65, camScale), 0.18)));
+      // Gently adapt SVG font scale to current zoom AND rotation so upright text stays neatly inside rotated room boxes
+      const zoomFactor = Math.max(0.84, Math.min(1.12, 1 / Math.pow(Math.max(0.65, camScale), 0.18)));
+      const rad = (camRot * Math.PI) / 180;
+      const absCos = Math.abs(Math.cos(rad));
+      const absSin = Math.abs(Math.sin(rad));
+
       svgEl.querySelectorAll("text[data-base-fs]").forEach(el => {
         const baseFs = parseFloat(el.dataset.baseFs);
         const maxFs = parseFloat(el.dataset.maxFs || baseFs);
-        if (!isNaN(baseFs)) {
-          const nextFs = Math.min(maxFs, +(baseFs * factor).toFixed(1));
-          el.setAttribute("font-size", String(nextFs));
+        if (isNaN(baseFs)) return;
+
+        let rotFactor = 1;
+        const grp = el.closest(".keep-upright[data-bw]");
+        if (grp) {
+          const bw = parseFloat(grp.dataset.bw);
+          const bh = parseFloat(grp.dataset.bh);
+          if (bw > 0 && bh > 0) {
+            const effW = bw * absCos + bh * absSin;
+            const effH = bh * absCos + bw * absSin;
+            rotFactor = Math.max(0.64, Math.min(1, effW / bw, effH / bh));
+          }
         }
+        const nextFs = Math.max(8.5, Math.min(maxFs, +(baseFs * zoomFactor * rotFactor).toFixed(1)));
+        el.setAttribute("font-size", String(nextFs));
       });
+    }
+
+    function applyRotationVisuals() {
+      const persp = document.getElementById("mapPerspective");
+      if (persp) {
+        if (is3D) {
+          persp.style.transform = `perspective(1500px) rotateX(26deg) rotateZ(${(-7 + camRot).toFixed(2)}deg) scale(0.95)`;
+        } else {
+          persp.style.transform = `rotate(${camRot.toFixed(2)}deg)`;
+        }
+      }
+
+      const svgEl = document.querySelector(".floor-svg");
+      if (svgEl) {
+        const invRot = -camRot;
+        svgEl.querySelectorAll(".keep-upright").forEach(g => {
+          const cx = g.dataset.cx;
+          const cy = g.dataset.cy;
+          if (cx != null && cy != null) {
+            g.setAttribute("transform", `rotate(${invRot.toFixed(2)} ${cx} ${cy})`);
+          }
+        });
+      }
+
+      const norm = ((camRot % 360) + 360) % 360;
+      const isRotated = Math.min(norm, 360 - norm) > 1;
+      const compassBtn = document.getElementById("compassDialBtn");
+      const compassNeedle = document.getElementById("compassNeedleSvg");
+      const rotBtn = document.getElementById("rotateMapBtn");
+      if (compassBtn) compassBtn.classList.toggle("visible", isRotated);
+      if (compassNeedle) compassNeedle.style.transform = `rotate(${camRot.toFixed(1)}deg)`;
+      if (rotBtn) rotBtn.classList.toggle("is-rotated", isRotated);
+    }
+
+    function animateRotationTo(targetAngle, onDone) {
+      if (rotAnimFrame) cancelAnimationFrame(rotAnimFrame);
+      const startAngle = camRot;
+      const delta = targetAngle - startAngle;
+      if (Math.abs(delta) < 0.1) {
+        camRot = targetAngle;
+        applyRotationVisuals();
+        updateResponsiveMapFonts();
+        if (onDone) onDone();
+        return;
+      }
+      const duration = 300;
+      const startTime = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        camRot = startAngle + delta * eased;
+        applyRotationVisuals();
+        updateResponsiveMapFonts();
+        if (t < 1) {
+          rotAnimFrame = requestAnimationFrame(step);
+        } else {
+          rotAnimFrame = null;
+          camRot = targetAngle;
+          // Normalize exact 0/360 multiples cleanly at rest
+          const snapped = Math.round(camRot / 90) * 90;
+          if (Math.abs(camRot - snapped) < 0.05) {
+            camRot = ((snapped % 360) + 360) % 360;
+          }
+          applyRotationVisuals();
+          updateResponsiveMapFonts();
+          if (onDone) onDone();
+        }
+      }
+      rotAnimFrame = requestAnimationFrame(step);
+    }
+
+    function rotateMapBy(deg) {
+      const base = Math.round(camRot / 90) * 90;
+      const target = base + deg;
+      const displayDeg = ((target % 360) + 360) % 360;
+      animateRotationTo(target);
+      showToast(displayDeg === 0 ? "지도 정방향(0°)" : `지도 ${displayDeg}° 회전 (글자 고정)`);
+    }
+
+    function resetRotation() {
+      const target = Math.round(camRot / 360) * 360;
+      animateRotationTo(target, () => {
+        camRot = 0;
+        applyRotationVisuals();
+        updateResponsiveMapFonts();
+      });
+      showToast("지도 정방향 복귀");
     }
 
     function renderMap() {
@@ -1621,7 +1787,9 @@
 
         svg += `<g class="facility-block" onclick="onFacilityTap('${fac.fullTitle.replace(/'/g, "\\'")}')">`;
         svg += `<rect x="${fac.x}" y="${fac.y}" width="${fac.w}" height="${fac.h}" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`;
+        svg += `<g class="keep-upright" data-cx="${cx}" data-cy="${cy}" data-bw="${fac.w}" data-bh="${fac.h}" transform="rotate(${(-camRot).toFixed(2)} ${cx} ${cy})">`;
         svg += `<text x="${cx}" y="${cy}" dominant-baseline="central" text-anchor="middle" font-size="${fSize}" data-base-fs="${fSize}" data-max-fs="${maxFs}" fill="${txtColor}" class="room-label">${fac.title}</text>`;
+        svg += `</g>`;
         svg += `</g>`;
       }
 
@@ -1682,6 +1850,7 @@
         const finalH = emojiSize + gap1 + tagSize + gap2 + blk.lines.length * lineStep;
         let cursorY = cy - finalH / 2;
 
+        svg += `<g class="keep-upright" data-cx="${cx}" data-cy="${cy}" data-bw="${blk.w}" data-bh="${blk.h}" transform="rotate(${(-camRot).toFixed(2)} ${cx} ${cy})">`;
         if (showEmoji) {
           svg += `<text x="${cx}" y="${(cursorY + emojiSize / 2).toFixed(1)}" dominant-baseline="central" text-anchor="middle" font-size="${emojiSize}" data-base-fs="${emojiSize}" data-max-fs="${emojiSize}" style="pointer-events:none;">${blk.emoji}</text>`;
           cursorY += emojiSize + gap1;
@@ -1695,26 +1864,37 @@
           const ly = (cursorY + idx * lineStep + lineStep / 2).toFixed(1);
           svg += `<text x="${cx}" y="${ly}" dominant-baseline="central" text-anchor="middle" font-size="${titleSize}" data-base-fs="${titleSize}" data-max-fs="${maxTitleFs}" fill="${pal.text}" class="map-label">${textLine}</text>`;
         });
+        svg += `</g>`;
 
         if (isHearted) {
           const hx = blk.x + blk.w - 13;
           const hy = blk.y + 13;
+          svg += `<g class="keep-upright" data-cx="${hx}" data-cy="${hy}" transform="rotate(${(-camRot).toFixed(2)} ${hx} ${hy})">`;
           svg += `<circle cx="${hx}" cy="${hy}" r="13.5" fill="#EC4899" stroke="#FFFFFF" stroke-width="2.4"/>`;
           svg += `<path d="M${hx - 5.2} ${hy - 1.5}c1.6-2.5 4.8-1.6 5.2.8.4-2.4 3.6-3.3 5.2-.8 1.5 2.5-1.6 5.5-5.2 8-3.6-2.5-6.7-5.5-5.2-8z" fill="#FFFFFF"/>`;
+          svg += `</g>`;
         } else if (isScored) {
-          svg += `<circle cx="${blk.x + blk.w - 14}" cy="${blk.y + 14}" r="11" fill="#4CAF50" stroke="#FFFFFF" stroke-width="2"/>`;
-          svg += `<polyline points="${blk.x + blk.w - 19},${blk.y + 14} ${blk.x + blk.w - 15},${blk.y + 18} ${blk.x + blk.w - 9},${blk.y + 10}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+          const sx = blk.x + blk.w - 14;
+          const sy = blk.y + 14;
+          svg += `<g class="keep-upright" data-cx="${sx}" data-cy="${sy}" transform="rotate(${(-camRot).toFixed(2)} ${sx} ${sy})">`;
+          svg += `<circle cx="${sx}" cy="${sy}" r="11" fill="#4CAF50" stroke="#FFFFFF" stroke-width="2"/>`;
+          svg += `<polyline points="${sx - 5},${sy} ${sx - 1},${sy + 4} ${sx + 5},${sy - 4}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+          svg += `</g>`;
         }
 
         if (isSelected) {
           const py = blk.y + 2;
+          svg += `<g class="keep-upright" data-cx="${cx}" data-cy="${py}" transform="rotate(${(-camRot).toFixed(2)} ${cx} ${py})">`;
           svg += `<circle cx="${cx}" cy="${py}" r="15" fill="rgba(22,119,255,0.35)" class="pin-pulse"/>`;
           svg += `<path d="M${cx} ${py + 6}c-7.5-9-11.5-15-11.5-20.5a11.5 11.5 0 1 1 23 0c0 5.5-4 11.5-11.5 20.5z" fill="#1677FF" stroke="#FFFFFF" stroke-width="2.4"/>`;
           svg += `<circle cx="${cx}" cy="${py - 14.5}" r="4.2" fill="#FFFFFF"/>`;
+          svg += `</g>`;
         } else if (filterActive && hasMatch) {
           const py = blk.y + 4;
+          svg += `<g class="keep-upright" data-cx="${cx}" data-cy="${py}" transform="rotate(${(-camRot).toFixed(2)} ${cx} ${py})">`;
           svg += `<path d="M${cx} ${py + 4}c-6-7-9-11-9-15.5a9 9 0 1 1 18 0c0 4.5-3 8.5-9 15.5z" fill="#14B8A6" stroke="#FFFFFF" stroke-width="2"/>`;
           svg += `<circle cx="${cx}" cy="${py - 11.5}" r="3.2" fill="#FFFFFF"/>`;
+          svg += `</g>`;
         }
 
         svg += `</g>`;
@@ -1799,6 +1979,7 @@
         updateResponsiveMapFonts();
       }
       layer.style.transform = `translate(${Math.round(camX)}px, ${Math.round(camY)}px)`;
+      applyRotationVisuals();
     }
 
     function zoomBy(factor) {
@@ -1811,6 +1992,10 @@
       camY = isMobile() ? 22 : 0;
       camScale = isMobile() ? 0.94 : 1.0;
       applyCameraTransform();
+      if (Math.abs(((camRot % 360) + 360) % 360) > 0.5) {
+        const target = Math.round(camRot / 360) * 360;
+        animateRotationTo(target, () => { camRot = 0; applyRotationVisuals(); updateResponsiveMapFonts(); });
+      }
       showToast(`${currentFloor}층 전체 배치도 보기`);
     }
 
@@ -1825,6 +2010,7 @@
       closeDetailSheet();
       const cam = getDefaultFloorCamera(currentFloor);
       camX = cam.x; camY = cam.y; camScale = cam.s;
+      camRot = 0;
       applyCameraTransform();
       renderMap();
     }
@@ -1834,15 +2020,44 @@
       const layer = document.getElementById("mapPanLayer");
       const ptrs = new Map();
       let mode = null, startX = 0, startY = 0, origX = 0, origY = 0, moved = false, downTarget = null;
-      let pinchStartDist = 0, pinchStartScale = 1, lastTapTime = 0;
+      let pinchStartDist = 0, pinchStartScale = 1, pinchStartAngle = 0, pinchStartRot = 0, rotEngaged = false, hadRotationInGesture = false;
+      let shiftStartAngle = 0, shiftStartRot = 0;
+      let lastTapTime = 0;
 
       function dist(p1, p2) {
         return Math.hypot(p1.x - p2.x, p1.y - p2.y);
       }
 
+      function angleDeg(p1, p2) {
+        return Math.atan2(p2.y - p1.y, p2.x - p1.x) * (180 / Math.PI);
+      }
+
+      function shortestAngleDelta(curr, start) {
+        let d = curr - start;
+        while (d > 180) d -= 360;
+        while (d < -180) d += 360;
+        return d;
+      }
+
       vp.addEventListener("pointerdown", (e) => {
+        if (rotAnimFrame) {
+          cancelAnimationFrame(rotAnimFrame);
+          rotAnimFrame = null;
+        }
         ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
         if (ptrs.size === 1) {
+          if (e.shiftKey && e.pointerType === "mouse") {
+            mode = "rotate";
+            moved = false;
+            downTarget = e.target;
+            const rect = vp.getBoundingClientRect();
+            const vcx = rect.left + rect.width / 2 + camX;
+            const vcy = rect.top + rect.height / 2 + camY;
+            shiftStartAngle = Math.atan2(e.clientY - vcy, e.clientX - vcx) * (180 / Math.PI);
+            shiftStartRot = camRot;
+            layer.classList.add("dragging");
+            return;
+          }
           mode = "pan";
           moved = false;
           downTarget = e.target;
@@ -1865,6 +2080,9 @@
           const pts = [...ptrs.values()];
           pinchStartDist = Math.max(10, dist(pts[0], pts[1]));
           pinchStartScale = camScale;
+          pinchStartAngle = angleDeg(pts[0], pts[1]);
+          pinchStartRot = camRot;
+          rotEngaged = false;
           layer.classList.add("dragging");
         }
       });
@@ -1877,15 +2095,37 @@
           const pts = [...ptrs.values()];
           const d = dist(pts[0], pts[1]);
           camScale = Math.max(0.55, Math.min(3.8, +(pinchStartScale * (d / pinchStartDist)).toFixed(2)));
+          const da = shortestAngleDelta(angleDeg(pts[0], pts[1]), pinchStartAngle);
+          if (!rotEngaged && Math.abs(da) > 6) {
+            rotEngaged = true;
+            hadRotationInGesture = true;
+            pinchStartAngle = angleDeg(pts[0], pts[1]);
+            pinchStartRot = camRot;
+          } else if (rotEngaged) {
+            camRot = pinchStartRot + da;
+          }
           applyCameraTransform();
           moved = true;
+        } else if (mode === "rotate" && ptrs.size === 1) {
+          const rect = vp.getBoundingClientRect();
+          const vcx = rect.left + rect.width / 2 + camX;
+          const vcy = rect.top + rect.height / 2 + camY;
+          const curA = Math.atan2(e.clientY - vcy, e.clientX - vcx) * (180 / Math.PI);
+          const da = shortestAngleDelta(curA, shiftStartAngle);
+          if (Math.abs(da) > 2) {
+            moved = true;
+            hadRotationInGesture = true;
+          }
+          camRot = shiftStartRot + da;
+          applyRotationVisuals();
+          updateResponsiveMapFonts();
         } else if (mode === "pan" && ptrs.size === 1) {
           const dx = e.clientX - startX;
           const dy = e.clientY - startY;
           if (Math.hypot(dx, dy) > 6) moved = true;
           if (moved) {
-            const limitX = 360 * Math.max(1, camScale);
-            const limitY = 460 * Math.max(1, camScale);
+            const limitX = 520 * Math.max(1, camScale);
+            const limitY = 520 * Math.max(1, camScale);
             camX = Math.max(-limitX, Math.min(limitX, origX + dx));
             camY = Math.max(-limitY, Math.min(limitY, origY + dy));
             applyCameraTransform();
@@ -1900,7 +2140,15 @@
         if (moved) suppressClickUntil = Date.now() + 140;
         if (ptrs.size === 0) {
           mode = null;
+          rotEngaged = false;
           layer.classList.remove("dragging");
+          if (hadRotationInGesture) {
+            hadRotationInGesture = false;
+            const nearest90 = Math.round(camRot / 90) * 90;
+            if (Math.abs(camRot - nearest90) <= 8) {
+              animateRotationTo(nearest90);
+            }
+          }
           if (wasPanTap && downTarget && !downTarget.closest(".booth-block")) {
             const detailOpen = document.getElementById("detailSheet").classList.contains("open");
             const listOpen = document.getElementById("listDrawer").classList.contains("open");
@@ -1911,6 +2159,7 @@
         } else if (ptrs.size === 1) {
           const rem = [...ptrs.values()][0];
           mode = "pan";
+          rotEngaged = false;
           startX = rem.x;
           startY = rem.y;
           origX = camX;
@@ -2021,8 +2270,11 @@
         camScale = 1.32;
         const dx = (0.5 - cx / vbW) * w * camScale;
         const dy = (0.5 - cy / vbH) * h * camScale;
-        camX = Math.round(dx);
-        camY = Math.round(dy - window.innerHeight * 0.21);
+        const rad = (camRot * Math.PI) / 180;
+        const rdx = dx * Math.cos(rad) - dy * Math.sin(rad);
+        const rdy = dx * Math.sin(rad) + dy * Math.cos(rad);
+        camX = Math.round(rdx);
+        camY = Math.round(rdy - window.innerHeight * 0.21);
         applyCameraTransform();
       } else {
         camX = 0; camY = 0; camScale = 1.0;
