@@ -2591,8 +2591,8 @@
       err.textContent = "";
       if (btn) { btn.disabled = true; btn.textContent = "🔒 서버 실명 인증 중..."; }
       const slowHintTimer = setTimeout(() => {
-        if (btn && btn.disabled) btn.textContent = "⏳ 서버 깨우는 중... 잠시만 기다려 주세요";
-      }, 3500);
+        if (btn && btn.disabled) btn.textContent = "⏳ 조금만 기다려 주세요... 거의 다 됐어요";
+      }, 6000);
       try {
         const res = await callSecureApi({ action: "login", studentId: sid, name: sname, pin4 }, 16000);
         if (!res.ok) {
@@ -2891,6 +2891,7 @@
       camX = cam.x; camY = cam.y; camScale = cam.s;
       applyCameraTransform();
       applySessionUI();
+      setTimeout(warmSecureServer, 1200);
     });
   </script>
 </body>
