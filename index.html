@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>2026 운양고 동아리 발표회 청운제 지도 · 채점</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
     :root {
@@ -2468,7 +2470,16 @@
       }
     }
 
+    let _serverWarmedAt = 0;
+    function warmSecureServer() {
+      const now = Date.now();
+      if (now - _serverWarmedAt < 180000) return;
+      _serverWarmedAt = now;
+      fetch(SECURE_API_URL + "?ping=1", { method: "GET", mode: "no-cors", keepalive: true }).catch(() => {});
+    }
+
     function openRoleDialog() {
+      warmSecureServer();
       const banner = document.getElementById("currentSessionBanner");
       const txt = document.getElementById("currentSessionText");
       if (banner && txt) {
@@ -2499,13 +2510,20 @@
       openRoleDialog();
     }
 
-    async function callSecureApi(payload) {
-      const resp = await fetch(SECURE_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      return await resp.json();
+    async function callSecureApi(payload, timeoutMs = 15000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const resp = await fetch(SECURE_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+          signal: ctrl.signal
+        });
+        return await resp.json();
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
     async function submitStudentLogin() {
@@ -2530,8 +2548,11 @@
 
       err.textContent = "";
       if (btn) { btn.disabled = true; btn.textContent = "🔒 서버 실명 인증 중..."; }
+      const slowHintTimer = setTimeout(() => {
+        if (btn && btn.disabled) btn.textContent = "⏳ 서버 깨우는 중... 잠시만 기다려 주세요";
+      }, 3500);
       try {
-        const res = await callSecureApi({ action: "login", studentId: sid, name: sname, pin4 });
+        const res = await callSecureApi({ action: "login", studentId: sid, name: sname, pin4 }, 16000);
         if (!res.ok) {
           err.textContent = res.error || "인증에 실패했습니다.";
           return;
@@ -2562,8 +2583,11 @@
         applySessionUI();
         showToast(`🎉 ${sid} ${sname}님 인증 완료! 마음에 드는 부스에 ❤️ 찜하고 제출해 주세요.`);
       } catch (e) {
-        err.textContent = "서버 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.";
+        err.textContent = (e && e.name === "AbortError")
+          ? "⏱️ 서버 응답이 지연되고 있습니다. 다시 한 번 눌러 주세요."
+          : "서버 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.";
       } finally {
+        clearTimeout(slowHintTimer);
         if (btn) { btn.disabled = false; btn.textContent = "학생 인증 후 입장하기"; }
       }
     }
