@@ -2517,7 +2517,14 @@
       const now = Date.now();
       if (now - _serverWarmedAt < 180000) return;
       _serverWarmedAt = now;
-      fetch(SECURE_API_URL + "?ping=1", { method: "GET", mode: "no-cors", keepalive: true }).catch(() => {});
+      fetch(SECURE_API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        credentials: "omit",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: '{"action":"warm"}',
+        keepalive: true
+      }).catch(() => {});
     }
 
     function openRoleDialog() {
@@ -2558,6 +2565,7 @@
       try {
         const resp = await fetch(SECURE_API_URL, {
           method: "POST",
+          credentials: "omit",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload),
           signal: ctrl.signal
