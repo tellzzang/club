@@ -2271,7 +2271,9 @@
       }
       body.innerHTML = list.map(b => {
         let badge = `<span class="list-badge">${b.floor}F</span>`;
-        if (userSession?.role === "student" && studentVotes.has(b.id)) {
+        if (isMyOwnClub(b)) {
+          badge = `<span class="list-badge" style="background:#FEE2E2; color:#B91C1C;">🚫 내 동아리</span>`;
+        } else if (userSession?.role === "student" && studentVotes.has(b.id)) {
           badge = `<span class="list-badge voted">🗳️ 투표함</span>`;
         } else if (userSession?.role === "judge" && judgeScoredMap[b.id] != null) {
           badge = `<span class="list-badge scored">${judgeScoredMap[b.id]}점</span>`;
@@ -2364,6 +2366,19 @@
 
       let voteBannerHtml = "";
       if (userSession?.role === "student") {
+        if (isMyOwnClub(b)) {
+          voteBannerHtml = `
+            <div style="width:100%; margin:0 0 14px; padding:12px 14px; border-radius:16px; border:1.5px solid #FECACA; background:#FEF2F2; display:flex; align-items:center; justify-content:space-between; gap:10px; text-align:left;">
+              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <span style="width:38px; height:38px; border-radius:50%; background:#FEE2E2; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; font-size:18px;">🚫</span>
+                <div style="min-width:0;">
+                  <div style="font-size:14.5px; font-weight:800; color:#991B1B; line-height:1.25;">본인 소속 동아리 (투표 불가)</div>
+                  <div style="font-size:12px; color:#B91C1C; margin-top:2px;">공정한 심사를 위해 내가 속한 동아리에는 투표할 수 없어요</div>
+                </div>
+              </div>
+              <span style="font-size:12px; font-weight:800; color:#B91C1C; background:#FFFFFF; border:1px solid #FCA5A5; padding:5px 10px; border-radius:9999px; white-space:nowrap;">투표 제한</span>
+            </div>`;
+        } else {
         const voted = studentVotes.has(b.id);
         voteBannerHtml = voted
           ? `<button type="button" onclick="toggleStudentVote(${b.id})" style="width:100%; margin:0 0 14px; padding:12px 14px; border-radius:16px; border:1.5px solid #60A5FA; background:#EFF6FF; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:10px; text-align:left;">
@@ -2386,6 +2401,7 @@
               </div>
               <span style="font-size:12.5px; font-weight:800; color:#FFFFFF; background:#2563EB; padding:6px 12px; border-radius:9999px; white-space:nowrap;">투표하기</span>
             </button>`;
+        }
       } else if (userSession?.role !== "judge") {
         voteBannerHtml = `
           <button type="button" onclick="openStudentLoginFromBooth(${b.id})" style="width:100%; margin:0 0 14px; padding:12px 14px; border-radius:16px; border:1.5px solid #BFDBFE; background:#F8FAFF; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:10px; text-align:left; box-shadow:0 2px 8px rgba(37,99,235,0.08);">
@@ -2607,7 +2623,8 @@
           err.textContent = res.error || "인증에 실패했습니다.";
           return;
         }
-        userSession = { role: "student", studentId: res.studentId, name: res.name, token: res.token };
+        const myClubs = Array.isArray(res.myClubs) ? res.myClubs : [];
+        userSession = { role: "student", studentId: res.studentId, name: res.name, token: res.token, myClubs };
         localStorage.setItem("uny_user_session_v3", JSON.stringify(userSession));
         if (Array.isArray(res.existingClubs) && res.existingClubs.length > 0) {
           const restoredIds = res.existingClubs
@@ -2617,14 +2634,32 @@
           localStorage.setItem("uny_student_votes_v1", JSON.stringify([...studentVotes]));
           localStorage.setItem("uny_device_voted_sid_v1", res.studentId);
         }
+        // 기존에 담겨 있던 본인 소속 동아리 자동 제외
+        if (myClubs.length > 0) {
+          const mySet = new Set(myClubs);
+          let pruned = false;
+          for (const vid of [...studentVotes]) {
+            const vb = BOOTHS.find(x => x.id === vid);
+            if (vb && mySet.has(vb.name)) {
+              studentVotes.delete(vid);
+              pruned = true;
+            }
+          }
+          if (pruned) localStorage.setItem("uny_student_votes_v1", JSON.stringify([...studentVotes]));
+        }
         document.getElementById("roleDialog").close();
         if (pendingVoteBoothId != null) {
           const targetId = pendingVoteBoothId;
           pendingVoteBoothId = null;
+          const b = BOOTHS.find(x => x.id === targetId);
+          if (isMyOwnClub(b)) {
+            applySessionUI();
+            showToast(`🚫 ${sid} ${sname}님 인증 완료! 본인 소속 동아리(${b.name})에는 투표할 수 없습니다.`);
+            return;
+          }
           if (!studentVotes.has(targetId) && studentVotes.size < 5) {
             studentVotes.add(targetId);
             localStorage.setItem("uny_student_votes_v1", JSON.stringify([...studentVotes]));
-            const b = BOOTHS.find(x => x.id === targetId);
             applySessionUI();
             showToast(`🗳️ ${sid} ${sname}님 인증 완료! '${b ? b.name : "선택 부스"}' 투표함 담기 완료 — 하단 [🗳️ 투표 제출]을 눌러 저장하세요!`);
             return;
@@ -2732,7 +2767,18 @@
       showToast(added ? "⭐ 내 찜 목록에 추가했습니다." : "찜 목록에서 해제했습니다.");
     }
 
+    function isMyOwnClub(booth) {
+      if (!userSession || userSession.role !== "student" || !booth) return false;
+      const myClubs = Array.isArray(userSession.myClubs) ? userSession.myClubs : [];
+      return myClubs.includes(booth.name);
+    }
+
     function toggleStudentVote(id) {
+      const targetBooth = BOOTHS.find(x => x.id === id);
+      if (isMyOwnClub(targetBooth)) {
+        showToast(`🚫 본인 소속 동아리(${targetBooth.name})에는 투표할 수 없습니다.`);
+        return;
+      }
       if (studentVotes.has(id)) {
         studentVotes.delete(id);
       } else {
