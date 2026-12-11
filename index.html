@@ -2563,8 +2563,11 @@
 
     function logoutSession() {
       userSession = null;
+      studentVotes.clear();
       localStorage.removeItem("uny_user_session_v3");
       localStorage.removeItem("uny_user_session_v1");
+      localStorage.removeItem("uny_student_votes_v1");
+      localStorage.removeItem("uny_device_voted_sid_v1");
       document.getElementById("roleDialog").close();
       applySessionUI();
       showToast("로그아웃되었습니다.");
