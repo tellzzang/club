@@ -878,7 +878,7 @@
       left: 50%;
       bottom: 16px;
       transform: translateX(-50%);
-      z-index: 26;
+      z-index: 45;
       background: var(--bg-surface);
       border: 1px solid var(--border-default);
       border-radius: 9999px;
@@ -1280,8 +1280,8 @@
 
     .login-callout {
       position: absolute;
-      top: calc(100% + 10px);
-      right: 0;
+      top: 5px;
+      left: calc(100% + 12px);
       z-index: 60;
       display: none;
       align-items: center;
@@ -1307,11 +1307,28 @@
     .login-callout::before {
       content: "";
       position: absolute;
-      top: -9px;
-      right: 26px;
-      border-left: 8px solid transparent;
-      border-right: 8px solid transparent;
-      border-bottom: 9px solid #FF6B3D;
+      left: -9px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+      border-right: 9px solid #FF5A48;
+    }
+
+    @media (max-width: 767px) {
+      .login-callout {
+        position: fixed;
+        top: auto;
+        left: 50%;
+        right: auto;
+        bottom: 20px;
+        transform: translateX(-50%);
+        animation: shimmerSweep 2.6s infinite linear;
+        box-shadow: 0 8px 22px rgba(255, 77, 79, 0.42);
+      }
+      .login-callout::before {
+        display: none;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
