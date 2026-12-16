@@ -1548,6 +1548,7 @@
       localStorage.removeItem("uny_user_session_v3");
     }
     let studentVotes = new Set(JSON.parse(localStorage.getItem("uny_student_votes_v1") || "[]"));
+    let lastSubmittedVotes = new Set(JSON.parse(localStorage.getItem("uny_submitted_votes_v1") || "[]"));
     let bookmarks = new Set(JSON.parse(localStorage.getItem("uny_bookmarks_v1") || "[]"));
 
     let pendingVoteBoothId = null;
@@ -2349,13 +2350,17 @@
         } else {
         const voted = studentVotes.has(b.id);
         const alreadySubmitted = Boolean(localStorage.getItem("uny_device_voted_sid_v1"));
+        const isSavedOnServer = alreadySubmitted && lastSubmittedVotes.has(b.id);
+        const voteSubText = isSavedOnServer
+          ? "투표 반영 완료 · 변경 시 하단 [✏️ 투표 수정]을 눌러주세요"
+          : (alreadySubmitted ? "새로 담김 · 하단 [✏️ 투표 수정]을 눌러야 최종 반영됩니다" : "하단 [🗳️ 투표 제출]을 눌러야 최종 반영됩니다");
         voteBannerHtml = voted
           ? `<button type="button" onclick="toggleStudentVote(${b.id})" style="width:100%; margin:0 0 14px; padding:12px 14px; border-radius:16px; border:1.5px solid #60A5FA; background:#EFF6FF; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:10px; text-align:left;">
               <div style="display:flex; align-items:center; gap:10px; min-width:0;">
                 <span style="width:38px; height:38px; border-radius:50%; background:#2563EB; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">${ballotIconSvg(true)}</span>
                 <div style="min-width:0;">
                   <div style="font-size:14.5px; font-weight:800; color:#1E40AF; line-height:1.25;">공식 투표함에 담김 (${studentVotes.size}/5)</div>
-                  <div style="font-size:12px; color:#1D4ED8; margin-top:2px;">${alreadySubmitted ? "투표 반영 완료 · 변경 시 하단 [✏️ 투표 수정]을 눌러주세요" : "하단 [🗳️ 투표 제출]을 눌러야 최종 반영됩니다"}</div>
+                  <div style="font-size:12px; color:#1D4ED8; margin-top:2px;">${voteSubText}</div>
                 </div>
               </div>
               <span style="font-size:12px; font-weight:700; color:#1D4ED8; background:#FFFFFF; border:1px solid #93C5FD; padding:5px 10px; border-radius:9999px; white-space:nowrap;">담기 취소</span>
@@ -2536,9 +2541,11 @@
     function logoutSession() {
       userSession = null;
       studentVotes.clear();
+      lastSubmittedVotes.clear();
       localStorage.removeItem("uny_user_session_v3");
       localStorage.removeItem("uny_user_session_v1");
       localStorage.removeItem("uny_student_votes_v1");
+      localStorage.removeItem("uny_submitted_votes_v1");
       localStorage.removeItem("uny_device_voted_sid_v1");
       document.getElementById("roleDialog").close();
       applySessionUI();
@@ -2606,7 +2613,9 @@
             .map(nm => BOOTHS.find(b => b.name === nm)?.id)
             .filter(Boolean);
           studentVotes = new Set(restoredIds);
+          lastSubmittedVotes = new Set(restoredIds);
           localStorage.setItem("uny_student_votes_v1", JSON.stringify([...studentVotes]));
+          localStorage.setItem("uny_submitted_votes_v1", JSON.stringify([...lastSubmittedVotes]));
           localStorage.setItem("uny_device_voted_sid_v1", res.studentId);
         }
         // 기존에 담겨 있던 본인 소속 동아리 자동 제외
@@ -2790,7 +2799,13 @@
           showToast(res.error || "투표 저장에 실패했습니다.");
           return;
         }
+        lastSubmittedVotes = new Set(studentVotes);
+        localStorage.setItem("uny_submitted_votes_v1", JSON.stringify([...lastSubmittedVotes]));
         localStorage.setItem("uny_device_voted_sid_v1", userSession.studentId);
+        if (selectedBoothId) {
+          const sb = BOOTHS.find(x => x.id === selectedBoothId);
+          if (sb) renderDetailSheet(sb);
+        }
         showToast(res.updated
           ? `✅ 투표가 실시간으로 수정 반영되었습니다! (${res.count}개 · 마감 전 수정 가능)`
           : `🎉 투표가 안전하게 저장되었습니다! (${res.count}개 반영 · 마감 전 수정 가능)`);
