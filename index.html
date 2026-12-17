@@ -2240,7 +2240,9 @@
     function renderListDrawer() {
       const list = getFilteredBooths();
       const q = searchQuery.trim();
-      document.getElementById("listTitle").textContent = `검색 결과 (${list.length})`;
+      document.getElementById("listTitle").textContent = currentCat === "voted"
+        ? `🗳️ 내 투표함 (${list.length}/5)`
+        : (currentCat === "bookmarked" ? `⭐ 내 찜 (${list.length})` : `검색 결과 (${list.length})`);
       const body = document.getElementById("listBody");
       if (!list.length) {
         body.innerHTML = `<div style="padding:36px 20px; text-align:center; color:var(--text-muted);">조건에 맞는 동아리가 없습니다.</div>`;
@@ -2248,10 +2250,10 @@
       }
       body.innerHTML = list.map(b => {
         let badge = `<span class="list-badge">${b.floor}F</span>`;
-        if (isMyOwnClub(b)) {
+        if (userSession?.role === "student" && studentVotes.has(b.id)) {
+          badge = `<button type="button" class="list-badge voted" onclick="event.stopPropagation(); toggleStudentVote(${b.id})" title="투표함에서 취소" style="border:1px solid #93C5FD; cursor:pointer;">🗳️ 취소 ×</button>`;
+        } else if (isMyOwnClub(b)) {
           badge = `<span class="list-badge" style="background:#FEE2E2; color:#B91C1C;">🚫 내 동아리</span>`;
-        } else if (userSession?.role === "student" && studentVotes.has(b.id)) {
-          badge = `<span class="list-badge voted">🗳️ 투표함</span>`;
         } else if (bookmarks.has(b.id)) {
           badge = `<span class="list-badge bookmarked">⭐ 찜함</span>`;
         }
@@ -2733,19 +2735,25 @@
 
     function toggleStudentVote(id) {
       const targetBooth = BOOTHS.find(x => x.id === id);
+      if (studentVotes.has(id)) {
+        studentVotes.delete(id);
+        localStorage.setItem("uny_student_votes_v1", JSON.stringify([...studentVotes]));
+        applySessionUI();
+        const alreadySubmitted = Boolean(localStorage.getItem("uny_device_voted_sid_v1"));
+        showToast(alreadySubmitted
+          ? `🗑️ '${targetBooth ? targetBooth.name : "선택 부스"}' 투표 취소됨 — 하단 [✏️ 투표 수정]을 눌러 반영하세요`
+          : `🗑️ '${targetBooth ? targetBooth.name : "선택 부스"}'을(를) 투표함에서 뺐습니다.`);
+        return;
+      }
       if (isMyOwnClub(targetBooth)) {
         showToast(`🚫 본인 소속 동아리(${targetBooth.name})에는 투표할 수 없습니다.`);
         return;
       }
-      if (studentVotes.has(id)) {
-        studentVotes.delete(id);
-      } else {
-        if (studentVotes.size >= 5) {
-          showToast("투표함에는 최대 5개 동아리까지만 담을 수 있습니다.");
-          return;
-        }
-        studentVotes.add(id);
+      if (studentVotes.size >= 5) {
+        showToast("투표함에는 최대 5개 동아리까지만 담을 수 있습니다.");
+        return;
       }
+      studentVotes.add(id);
       localStorage.setItem("uny_student_votes_v1", JSON.stringify([...studentVotes]));
       applySessionUI();
     }
@@ -2830,6 +2838,18 @@
     });
 
     window.addEventListener("DOMContentLoaded", () => {
+      if (userSession?.role === "student" && Array.isArray(userSession.myClubs) && userSession.myClubs.length > 0) {
+        const mySet = new Set(userSession.myClubs);
+        let pruned = false;
+        for (const vid of [...studentVotes]) {
+          const vb = BOOTHS.find(x => x.id === vid);
+          if (vb && mySet.has(vb.name)) {
+            studentVotes.delete(vid);
+            pruned = true;
+          }
+        }
+        if (pruned) localStorage.setItem("uny_student_votes_v1", JSON.stringify([...studentVotes]));
+      }
       const cam = getDefaultFloorCamera(currentFloor);
       camX = cam.x; camY = cam.y; camScale = cam.s;
       applyCameraTransform();
