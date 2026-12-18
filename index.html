@@ -1473,15 +1473,15 @@
         <div id="studentLoginPanel" class="dlg-panel open">
           <div>
             <label class="field-label" for="loginStudentId">학번 (5자리)</label>
-            <input id="loginStudentId" class="field-input" type="text" inputmode="numeric" maxlength="5" placeholder="예: 20101">
+            <input id="loginStudentId" class="field-input" type="text" inputmode="numeric" maxlength="5" placeholder="예: 20101" onkeydown="if(event.key==='Enter'){event.preventDefault();submitStudentLogin();}">
           </div>
           <div>
             <label class="field-label" for="loginStudentName">성명</label>
-            <input id="loginStudentName" class="field-input" type="text" placeholder="이름 입력">
+            <input id="loginStudentName" class="field-input" type="text" placeholder="이름 입력" onkeydown="if(event.key==='Enter'){event.preventDefault();submitStudentLogin();}">
           </div>
           <div>
             <label class="field-label" for="loginStudentPin4">4자리 투표 인증코드 (문자로 받은 번호)</label>
-            <input id="loginStudentPin4" class="field-input" type="password" inputmode="numeric" maxlength="4" placeholder="문자로 받은 4자리 숫자">
+            <input id="loginStudentPin4" class="field-input" type="password" inputmode="numeric" maxlength="4" placeholder="문자로 받은 4자리 숫자" onkeydown="if(event.key==='Enter'){event.preventDefault();submitStudentLogin();}">
           </div>
           <div style="background:#FFF8EB; border:1px solid #F3D9A4; border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.5; color:#7A4D00;">
             <strong>🔒 개인별 4자리 난수 인증코드 투표</strong><br>
@@ -2521,12 +2521,10 @@
       const now = Date.now();
       if (now - _serverWarmedAt < 180000) return;
       _serverWarmedAt = now;
-      fetch(SECURE_API_URL, {
-        method: "POST",
+      fetch(SECURE_API_URL + "?ping=1", {
+        method: "GET",
         mode: "no-cors",
         credentials: "omit",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: '{"action":"warm"}',
         keepalive: true
       }).catch(() => {});
     }
@@ -2631,6 +2629,13 @@
           localStorage.setItem("uny_student_votes_v1", JSON.stringify([...studentVotes]));
           localStorage.setItem("uny_submitted_votes_v1", JSON.stringify([...lastSubmittedVotes]));
           localStorage.setItem("uny_device_voted_sid_v1", res.studentId);
+        } else {
+          // 공용 기기에서 이전 학생의 투표함이 다음 학생에게 남지 않도록 완전 초기화
+          studentVotes.clear();
+          lastSubmittedVotes.clear();
+          localStorage.removeItem("uny_student_votes_v1");
+          localStorage.removeItem("uny_submitted_votes_v1");
+          localStorage.removeItem("uny_device_voted_sid_v1");
         }
         // 기존에 담겨 있던 본인 소속 동아리 자동 제외
         if (myClubs.length > 0) {
@@ -2793,7 +2798,9 @@
       btn.classList.toggle("ready", cnt >= 1 && !unsaved);
       btn.classList.toggle("unsaved", unsaved);
       if (cnt === 0) {
-        btn.textContent = "부스 선택 (0/5)";
+        btn.textContent = (alreadySubmitted && lastSubmittedVotes.size > 0)
+          ? `기존 ${lastSubmittedVotes.size}개 유지 중 (1개+ 선택)`
+          : "부스 선택 (0/5)";
       } else if (unsaved && alreadySubmitted) {
         btn.textContent = `⚠️ 변경사항 저장 (${cnt}/5)`;
       } else if (unsaved) {
