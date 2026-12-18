@@ -946,6 +946,17 @@
       color: #FFFFFF;
     }
 
+    @keyframes voteUnsavedPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(217, 119, 6, 0); }
+    }
+
+    .vote-submit-pill.unsaved {
+      background: #D97706;
+      color: #FFFFFF;
+      animation: voteUnsavedPulse 1.8s ease-in-out infinite;
+    }
+
     .club-toast {
       position: fixed;
       top: 66px;
@@ -1475,7 +1486,7 @@
           <div style="background:#FFF8EB; border:1px solid #F3D9A4; border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.5; color:#7A4D00;">
             <strong>🔒 개인별 4자리 난수 인증코드 투표</strong><br>
             • 학번 · 성명 · 문자로 받은 <strong>4자리 투표 인증코드</strong>가 모두 일치해야 입장됩니다.<br>
-            • <strong>본인 소속 동아리에는 투표할 수 없으며</strong>, 타 동아리 1~5개를 투표함에 담은 뒤 하단 제출 버튼을 누르면 실시간 저장·수정됩니다. (5회 오답 시 15분 잠금)
+            • <strong>본인 소속 동아리에는 투표할 수 없으며</strong>, 타 동아리 1~5개를 투표함에 담은 뒤 하단 제출 버튼을 누르면 실시간 저장·수정됩니다. (5회 오답 시 15분 잠금 · 문의: <strong>5층 미래교육정보부 본부</strong>)
           </div>
           <div id="studentLoginError" class="field-error"></div>
           <button type="button" id="studentLoginSubmitBtn" class="btn-pill-primary" style="width:100%; justify-content:center; height:44px;" onclick="submitStudentLogin()">학생 인증 후 입장하기</button>
@@ -2496,9 +2507,10 @@
     function shareBooth(id) {
       const b = BOOTHS.find(x => x.id === id);
       if (!b) return;
+      const url = `${location.origin}${location.pathname}?booth=${b.id}`;
       const text = `[2026 운양고 동아리 발표회] ${b.emoji} ${b.name} (${b.floor}F ${b.room})`;
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(`${text} - ${location.href}`).then(() => showToast("부스 위치 정보를 복사했습니다."));
+        navigator.clipboard.writeText(`${text} - ${url}`).then(() => showToast("부스 바로가기 링크를 복사했습니다."));
       } else {
         showToast(text);
       }
@@ -2758,6 +2770,15 @@
       applySessionUI();
     }
 
+    function hasUnsavedVoteChanges() {
+      if (!userSession || userSession.role !== "student") return false;
+      if (studentVotes.size !== lastSubmittedVotes.size) return true;
+      for (const id of studentVotes) {
+        if (!lastSubmittedVotes.has(id)) return true;
+      }
+      return false;
+    }
+
     function renderVoteTray() {
       const cnt = studentVotes.size;
       document.getElementById("voteCountNum").textContent = cnt;
@@ -2768,15 +2789,28 @@
       }).join("");
       const btn = document.getElementById("voteSubmitBtn");
       const alreadySubmitted = Boolean(localStorage.getItem("uny_device_voted_sid_v1"));
-      btn.classList.toggle("ready", cnt >= 1);
+      const unsaved = cnt >= 1 && hasUnsavedVoteChanges();
+      btn.classList.toggle("ready", cnt >= 1 && !unsaved);
+      btn.classList.toggle("unsaved", unsaved);
       if (cnt === 0) {
         btn.textContent = "부스 선택 (0/5)";
+      } else if (unsaved && alreadySubmitted) {
+        btn.textContent = `⚠️ 변경사항 저장 (${cnt}/5)`;
+      } else if (unsaved) {
+        btn.textContent = `🗳️ 투표 제출 (${cnt}/5) · 미저장`;
       } else if (alreadySubmitted) {
         btn.textContent = `✏️ 투표 수정 (${cnt}/5)`;
       } else {
         btn.textContent = `🗳️ 투표 제출 (${cnt}/5)`;
       }
     }
+
+    window.addEventListener("beforeunload", (e) => {
+      if (hasUnsavedVoteChanges() && studentVotes.size >= 1) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
 
     async function submitStudentVoteToForm() {
       if (!userSession || userSession.role !== "student" || !userSession.token) {
@@ -2854,6 +2888,14 @@
       camX = cam.x; camY = cam.y; camScale = cam.s;
       applyCameraTransform();
       applySessionUI();
+
+      // ?booth=ID 딥링크 지원 (QR 코드 스캔 시 해당 부스 즉시 오픈)
+      const params = new URLSearchParams(location.search);
+      const qBooth = Number(params.get("booth"));
+      if (qBooth && BOOTHS.some(b => b.id === qBooth)) {
+        setTimeout(() => selectBooth(qBooth), 120);
+      }
+
       setTimeout(warmSecureServer, 1200);
     });
   </script>
