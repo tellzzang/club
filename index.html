@@ -134,11 +134,6 @@
       stroke-width: 4.5;
     }
 
-    .booth-block.bookmarked .block-top {
-      stroke: #F59E0B;
-      stroke-width: 4.5;
-    }
-
     .booth-block.voted .block-top {
       stroke: #2563EB;
       stroke-width: 5.5;
@@ -687,11 +682,6 @@
     .list-badge.voted {
       background: #EFF6FF;
       color: #1D4ED8;
-    }
-
-    .list-badge.bookmarked {
-      background: #FEF3C7;
-      color: #B45309;
     }
 
     .list-badge.scored {
@@ -1390,7 +1380,6 @@
         <button type="button" class="filter-chip" data-cat="game" onclick="selectCategory('game')">🏆 게임·체육</button>
         <button type="button" class="filter-chip" data-cat="horror" onclick="selectCategory('horror')">🔐 방탈출·추리</button>
         <button type="button" class="filter-chip" data-cat="romance" onclick="selectCategory('romance')">☕ 인문·경제</button>
-        <button type="button" class="filter-chip" data-cat="bookmarked" onclick="selectCategory('bookmarked')">⭐ 내 찜 (0)</button>
         <button type="button" class="filter-chip" data-cat="voted" onclick="selectCategory('voted')">🗳️ 내 투표함</button>
       </div>
     </header>
@@ -1560,7 +1549,6 @@
     }
     let studentVotes = new Set(JSON.parse(localStorage.getItem("uny_student_votes_v1") || "[]"));
     let lastSubmittedVotes = new Set(JSON.parse(localStorage.getItem("uny_submitted_votes_v1") || "[]"));
-    let bookmarks = new Set(JSON.parse(localStorage.getItem("uny_bookmarks_v1") || "[]"));
 
     let pendingVoteBoothId = null;
 
@@ -1599,9 +1587,7 @@
     function getFilteredBooths() {
       const q = searchQuery.trim().toLowerCase();
       return BOOTHS.filter(b => {
-        if (currentCat === "bookmarked") {
-          if (!bookmarks.has(b.id)) return false;
-        } else if (currentCat === "voted") {
+        if (currentCat === "voted") {
           if (userSession?.role === "student") {
             if (!studentVotes.has(b.id)) return false;
           } else {
@@ -1811,7 +1797,6 @@
         const pal = PALETTE[blk.cat] || PALETTE.romance;
         const isSelected = blk.ids.includes(selectedBoothId);
         const isVoted = blk.ids.some(id => studentVotes.has(id));
-        const isBookmarked = blk.ids.some(id => bookmarks.has(id));
         const isMyClub = userSession?.role === "student" && blk.ids.some(id => isMyOwnClub(BOOTHS.find(x => x.id === id)));
         const hasMatch = blk.ids.some(id => matchedIds.has(id));
         const cx = blk.x + blk.w / 2;
@@ -1822,12 +1807,12 @@
               ? `onBoothTap(() => openMultiBooths([${blk.ids.join(",")}], '${blk.multiTitle}'))`
               : `onBoothTap(() => selectBooth(${blk.ids[0]}))`);
 
-        svg += `<g class="booth-block ${isVoted ? "voted" : (isBookmarked ? "bookmarked" : "")} ${isSelected ? "selected" : ""}" onclick="${clickHandler}">`;
+        svg += `<g class="booth-block ${isVoted ? "voted" : ""} ${isSelected ? "selected" : ""}" onclick="${clickHandler}">`;
         if (is3D) {
           svg += `<rect x="${blk.x}" y="${blk.y + depth}" width="${blk.w}" height="${blk.h}" rx="8" fill="${pal.side}"/>`;
         }
-        const rectStroke = isVoted ? "#2563EB" : (isSelected ? "#1677FF" : (isBookmarked ? "#F59E0B" : pal.stroke));
-        const rectStrokeW = isVoted ? 5.5 : (isSelected ? 4.5 : (isBookmarked ? 4.2 : 2.2));
+        const rectStroke = isVoted ? "#2563EB" : (isSelected ? "#1677FF" : pal.stroke);
+        const rectStrokeW = isVoted ? 5.5 : (isSelected ? 4.5 : 2.2);
         svg += `<rect class="block-top" x="${blk.x}" y="${blk.y}" width="${blk.w}" height="${blk.h}" rx="8" fill="${pal.fill}" stroke="${rectStroke}" stroke-width="${rectStrokeW}"/>`;
 
         // Box-Aware Auto-Fit Typography + Event Emoji (Zero clipping or spillover)
@@ -1894,15 +1879,6 @@
           svg += `<circle cx="${mx}" cy="${my}" r="12.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.2"/>`;
           svg += `<circle cx="${mx}" cy="${my}" r="6.2" fill="none" stroke="#FFFFFF" stroke-width="2"/>`;
           svg += `<line x1="${mx - 4.4}" y1="${my - 4.4}" x2="${mx + 4.4}" y2="${my + 4.4}" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>`;
-          svg += `</g>`;
-        }
-
-        if (isBookmarked) {
-          const bx = (isVoted || isMyClub) ? (blk.x + blk.w - 39) : (blk.x + blk.w - 13);
-          const by = blk.y + 13;
-          svg += `<g class="keep-upright" data-cx="${bx}" data-cy="${by}" transform="rotate(${(-camRot).toFixed(2)} ${bx} ${by})">`;
-          svg += `<circle cx="${bx}" cy="${by}" r="11.5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>`;
-          svg += `<polygon points="${bx},${by - 6} ${bx + 1.9},${by - 1.8} ${bx + 6.4},${by - 1.4} ${bx + 3},${by + 1.6} ${bx + 4},${by + 6} ${bx},${by + 3.6} ${bx - 4},${by + 6} ${bx - 3},${by + 1.6} ${bx - 6.4},${by - 1.4} ${bx - 1.9},${by - 1.8}" fill="#FFFFFF"/>`;
           svg += `</g>`;
         }
 
@@ -2253,7 +2229,7 @@
       const q = searchQuery.trim();
       document.getElementById("listTitle").textContent = currentCat === "voted"
         ? `🗳️ 내 투표함 (${list.length}/5)`
-        : (currentCat === "bookmarked" ? `⭐ 내 찜 (${list.length})` : `검색 결과 (${list.length})`);
+        : `검색 결과 (${list.length})`;
       const body = document.getElementById("listBody");
       if (!list.length) {
         body.innerHTML = `<div style="padding:36px 20px; text-align:center; color:var(--text-muted);">조건에 맞는 동아리가 없습니다.</div>`;
@@ -2265,8 +2241,6 @@
           badge = `<button type="button" class="list-badge voted" onclick="event.stopPropagation(); toggleStudentVote(${b.id})" title="투표함에서 취소" style="border:1px solid #93C5FD; cursor:pointer;">🗳️ 취소 ×</button>`;
         } else if (isMyOwnClub(b)) {
           badge = `<span class="list-badge" style="background:#FEE2E2; color:#B91C1C;">🚫 내 동아리</span>`;
-        } else if (bookmarks.has(b.id)) {
-          badge = `<span class="list-badge bookmarked">⭐ 찜함</span>`;
         }
         return `
           <div class="list-item ${b.id === selectedBoothId ? "active" : ""}" onclick="selectBooth(${b.id}, true)">
@@ -2332,9 +2306,6 @@
     function renderDetailSheet(b) {
       const sheet = document.getElementById("detailSheet");
       const content = document.getElementById("detailContent");
-
-      const bm = bookmarks.has(b.id);
-      const primaryBtn = `<button type="button" class="btn-pill-outline" onclick="toggleBookmark(${b.id})" style="${bm ? "border-color:#F59E0B; background:#FFFBEB; color:#B45309;" : ""}">${bm ? "★ 찜함" : "☆ 찜하기"}</button>`;
 
       const timesHtml = b.timetable_lines.map(line => `<li>${escapeHtml(line)}</li>`).join("");
 
@@ -2419,7 +2390,6 @@
 
         <div class="detail-actions">
           <div class="detail-actions-left">
-            ${primaryBtn}
             <button type="button" class="btn-pill-outline" onclick="focusOnBooth(${b.floor}, ${b.id})">${b.floor}F 위치 보기</button>
           </div>
           <div class="detail-actions-right">
@@ -2696,17 +2666,11 @@
       const label = document.getElementById("rolePillLabel");
       const callout = document.getElementById("loginCallout");
       const tray = document.getElementById("voteTray");
-      const bookmarkedChip = document.querySelector('.filter-chip[data-cat="bookmarked"]');
       const votedChip = document.querySelector('.filter-chip[data-cat="voted"]');
 
       pill.classList.remove("active-student", "active-judge", "needs-login");
       if (callout) callout.classList.toggle("visible", !userSession);
       if (!userSession) pill.classList.add("needs-login");
-
-      if (bookmarkedChip) {
-        bookmarkedChip.style.display = "";
-        bookmarkedChip.textContent = `⭐ 내 찜 (${bookmarks.size})`;
-      }
 
       if (userSession?.role === "student") {
         pill.classList.add("active-student");
@@ -2733,15 +2697,6 @@
         const b = BOOTHS.find(x => x.id === selectedBoothId);
         if (b) renderDetailSheet(b);
       }
-    }
-
-    function toggleBookmark(id) {
-      const added = !bookmarks.has(id);
-      if (added) bookmarks.add(id);
-      else bookmarks.delete(id);
-      localStorage.setItem("uny_bookmarks_v1", JSON.stringify([...bookmarks]));
-      applySessionUI();
-      showToast(added ? "⭐ 내 찜 목록에 추가했습니다." : "찜 목록에서 해제했습니다.");
     }
 
     function isMyOwnClub(booth) {
