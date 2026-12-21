@@ -1480,12 +1480,12 @@
             <input id="loginStudentName" class="field-input" type="text" placeholder="이름 입력" onkeydown="if(event.key==='Enter'){event.preventDefault();submitStudentLogin();}">
           </div>
           <div>
-            <label class="field-label" for="loginStudentPin4">4자리 투표 인증코드 (문자로 받은 번호)</label>
-            <input id="loginStudentPin4" class="field-input" type="password" inputmode="numeric" maxlength="4" placeholder="문자로 받은 4자리 숫자" onkeydown="if(event.key==='Enter'){event.preventDefault();submitStudentLogin();}">
+            <label class="field-label" for="loginStudentPin4">로그인 비밀번호 (4자리)</label>
+            <input id="loginStudentPin4" class="field-input" type="password" inputmode="numeric" maxlength="4" placeholder="문자로 받은 4자리 비밀번호" onkeydown="if(event.key==='Enter'){event.preventDefault();submitStudentLogin();}">
           </div>
           <div style="background:#FFF8EB; border:1px solid #F3D9A4; border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.5; color:#7A4D00;">
-            <strong>🔒 개인별 4자리 난수 인증코드 투표</strong><br>
-            • 학번 · 성명 · 문자로 받은 <strong>4자리 투표 인증코드</strong>가 모두 일치해야 입장됩니다.<br>
+            <strong>🔒 개인별 로그인 비밀번호 안내</strong><br>
+            • 학번 · 성명 · 문자로 받은 <strong>로그인 비밀번호(4자리)</strong>가 모두 일치해야 입장됩니다.<br>
             • <strong>본인 소속 동아리에는 투표할 수 없으며</strong>, 타 동아리 1~5개를 투표함에 담은 뒤 하단 제출 버튼을 누르면 실시간 저장·수정됩니다. (5회 오답 시 15분 잠금 · 문의: <strong>5층 미래교육정보부 본부</strong>)
           </div>
           <div id="studentLoginError" class="field-error"></div>
@@ -2602,7 +2602,7 @@
         return;
       }
       if (pin4.length !== 4) {
-        err.textContent = "문자로 받은 4자리 투표 인증코드를 입력해 주세요.";
+        err.textContent = "문자로 받은 4자리 로그인 비밀번호를 입력해 주세요.";
         return;
       }
 
@@ -2821,7 +2821,7 @@
 
     async function submitStudentVoteToForm() {
       if (!userSession || userSession.role !== "student" || !userSession.token) {
-        showToast("먼저 학생 로그인(학번·성명·4자리 인증코드)을 해주세요.");
+        showToast("먼저 학생 로그인(학번·성명·로그인 비밀번호)을 해주세요.");
         openRoleDialog();
         return;
       }
