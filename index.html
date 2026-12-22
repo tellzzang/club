@@ -1548,7 +1548,11 @@
 
     let userSession = JSON.parse(localStorage.getItem("uny_user_session_v3") || "null");
     if (userSession && userSession.studentId && DISPLAY_NAME_OVERRIDES[userSession.studentId]) {
-      userSession.name = DISPLAY_NAME_OVERRIDES[userSession.studentId];
+      const krName = DISPLAY_NAME_OVERRIDES[userSession.studentId];
+      if (!userSession.serverName && userSession.name && userSession.name !== krName) {
+        userSession.serverName = userSession.name;
+      }
+      userSession.name = krName;
     }
     if (userSession && userSession.role === "judge") {
       userSession = null;
@@ -2589,7 +2593,7 @@
         }
         const sname = DISPLAY_NAME_OVERRIDES[res.studentId] || DISPLAY_NAME_OVERRIDES[sid] || res.name || sid;
         const myClubs = Array.isArray(res.myClubs) ? res.myClubs : [];
-        userSession = { role: "student", studentId: res.studentId, name: sname, token: res.token, myClubs };
+        userSession = { role: "student", studentId: res.studentId, name: sname, serverName: res.name, token: res.token, myClubs };
         localStorage.setItem("uny_user_session_v3", JSON.stringify(userSession));
         if (Array.isArray(res.existingClubs) && res.existingClubs.length > 0) {
           const restoredIds = res.existingClubs
@@ -2780,7 +2784,7 @@
         const res = await callSecureApi({
           action: "vote",
           studentId: userSession.studentId,
-          name: userSession.name,
+          name: userSession.serverName || userSession.name,
           token: userSession.token,
           clubs
         });
