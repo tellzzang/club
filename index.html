@@ -1538,7 +1538,18 @@
     let rotAnimFrame = null;
     let suppressClickUntil = 0;
 
+    const DISPLAY_NAME_OVERRIDES = {
+      "10833": "홍지아",
+      "11024": "정리나",
+      "20314": "방진화",
+      "20527": "전예림",
+      "30812": "라완",
+    };
+
     let userSession = JSON.parse(localStorage.getItem("uny_user_session_v3") || "null");
+    if (userSession && userSession.studentId && DISPLAY_NAME_OVERRIDES[userSession.studentId]) {
+      userSession.name = DISPLAY_NAME_OVERRIDES[userSession.studentId];
+    }
     if (userSession && userSession.role === "judge") {
       userSession = null;
       localStorage.removeItem("uny_user_session_v3");
@@ -2576,9 +2587,9 @@
           err.textContent = res.error || "인증에 실패했습니다.";
           return;
         }
-        const sname = res.name || sid;
+        const sname = DISPLAY_NAME_OVERRIDES[res.studentId] || DISPLAY_NAME_OVERRIDES[sid] || res.name || sid;
         const myClubs = Array.isArray(res.myClubs) ? res.myClubs : [];
-        userSession = { role: "student", studentId: res.studentId, name: res.name, token: res.token, myClubs };
+        userSession = { role: "student", studentId: res.studentId, name: sname, token: res.token, myClubs };
         localStorage.setItem("uny_user_session_v3", JSON.stringify(userSession));
         if (Array.isArray(res.existingClubs) && res.existingClubs.length > 0) {
           const restoredIds = res.existingClubs
